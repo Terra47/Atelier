@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Design tokens. Every value used in App.jsx comes from here. */
+@theme {
+  --color-bg: #f6f6f3;
+  --color-surface: #ffffff;
+  --color-text: #1c1b22;
+  --color-text-2: #55535f;
+  --color-text-3: #6e6c78;
+  --color-border: color-mix(in srgb, #1c1b22 12%, transparent);
+  --color-accent: #4b3fc4;
+  --color-accent-hover: #3d32a8;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: color-mix(in srgb, #4b3fc4 8%, transparent);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --spacing: 4px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-raised: 0 1px 2px rgb(28 27 34 / 0.06);
+
+  --ease-product: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { background: var(--color-bg); }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Signature: a short ruled mark before section labels. */
+.rule-label::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  margin-right: 12px;
+  vertical-align: middle;
+  background: var(--color-accent);
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.enter { animation: enter 400ms var(--ease-product) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .enter { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}

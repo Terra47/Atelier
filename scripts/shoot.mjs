@@ -24,7 +24,8 @@ const prefix = args.filter((a) => !a.startsWith('--'))[1] || path.join(path.dirn
 const heights = (args.find((a) => a.startsWith('--heights='))?.slice(10) || '4200,6800').split(',').map(Number);
 const bin = CANDIDATES.find((b) => fs.existsSync(b));
 if (!bin) { console.error('No Edge or Chrome found. Set BROWSER_BIN.'); process.exit(2); }
-const url = pathToFileURL(path.resolve(file)).href;
+// A file path or an http(s) URL. Built apps that use module scripts need a local server, not file://.
+const url = /^https?:\/\//.test(file) ? file : pathToFileURL(path.resolve(file)).href;
 
 // Headless Edge and Chrome refuse windows narrower than about 500px, so the 390px view is the page
 // inside a 390px iframe, which gives the page a true 390px viewport for its media queries.

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Newsreader:wght@500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* Direction: Ledgerly. Product: invoicing that sends, chases and tracks.
+   Character: dry, exact, bookish. Dials: density 3, shape 2, contrast 3, tone 2.
+   World: paper ledgers and ink. Accent: ledger green. Signature: the ruled line. */
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+  --radius-sm: 4px; --radius-md: 8px;
+
+  --bg: #f6f3ec; --surface: #fbf9f4; --raised: #ffffff;
+  --text: #1f2a24; --text-2: #46514a; --text-3: #5b655e;
+  --border: color-mix(in srgb, var(--text) 12%, transparent);
+  --accent: #1f5c45; --accent-hover: #174a37; --accent-ink: #fbf9f4;
+  --focus: #1f5c45;
+
+  --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 150ms; --dur-base: 240ms;
+
+  /* Bootstrap themed through its own variables */
+  --bs-body-font-family: var(--font-ui);
+  --bs-body-font-size: 1rem;
+  --bs-body-line-height: 1.6;
+  --bs-body-color: var(--text);
+  --bs-body-bg: var(--bg);
+  --bs-border-color: var(--border);
+  --bs-border-radius: var(--radius-md);
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--accent-hover);
+  --bs-primary: var(--accent);
+  --bs-primary-rgb: 31, 92, 69;
+  --bs-heading-color: var(--text);
+}
+
+body { font-feature-settings: "tnum"; }
+h1, h2, h3, h4, h5, h6 { font-weight: 500; }
+
+/* Buttons: one shape, all states */
+.btn {
+  --bs-btn-padding-x: var(--space-6);
+  --bs-btn-padding-y: var(--space-3);
+  --bs-btn-font-size: 1rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-border-radius: var(--radius-md);
+  --bs-btn-focus-box-shadow: none;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: none; }
+.btn-primary {
+  --bs-btn-color: var(--accent-ink); --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--accent-ink); --bs-btn-hover-bg: var(--accent-hover); --bs-btn-hover-border-color: var(--accent-hover);
+  --bs-btn-active-color: var(--accent-ink); --bs-btn-active-bg: var(--accent-hover); --bs-btn-active-border-color: var(--accent-hover);
+  --bs-btn-disabled-color: var(--accent-ink); --bs-btn-disabled-bg: var(--accent); --bs-btn-disabled-border-color: var(--accent);
+}
+.btn-outline-ink {
+  --bs-btn-color: var(--text); --bs-btn-bg: transparent; --bs-btn-border-color: color-mix(in srgb, var(--text) 30%, transparent);
+  --bs-btn-hover-color: var(--text); --bs-btn-hover-bg: color-mix(in srgb, var(--text) 6%, transparent); --bs-btn-hover-border-color: var(--text);
+  --bs-btn-active-color: var(--text); --bs-btn-active-bg: color-mix(in srgb, var(--text) 10%, transparent); --bs-btn-active-border-color: var(--text);
+  --bs-btn-disabled-color: var(--text-3); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: var(--border);
+}
+.btn-lg { --bs-btn-padding-x: var(--space-8); --bs-btn-padding-y: var(--space-4); --bs-btn-font-size: 1.125rem; --bs-btn-border-radius: var(--radius-md); }
+
+/* Nav */
+.site-nav { background: var(--bg); border-bottom: 1px solid var(--border); padding-block: var(--space-4); }
+.site-nav .navbar-brand { font-family: var(--font-display); font-weight: 500; font-size: 1.375rem; color: var(--text); letter-spacing: 0; }
+.nav-link-quiet {
+  color: var(--text-2); font-weight: 500; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
+  text-decoration: none; transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.nav-link-quiet:hover { color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.nav-link-quiet:active { background: color-mix(in srgb, var(--text) 10%, transparent); }
+.nav-link-quiet:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.nav-link-sign { color: var(--text); border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); }
+
+/* Hero */
+.hero { padding-block: var(--space-24) var(--space-16); }
+.hero h1 {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(2.5rem, 1.6rem + 4.2vw, 4rem); line-height: 1.1; letter-spacing: -0.02em;
+  max-width: 20ch; margin-bottom: var(--space-6);
+}
+.hero .lead { font-size: 1.125rem; font-weight: 400; color: var(--text-2); max-width: 52ch; margin-bottom: var(--space-8); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Signature: the ruled line, double like an accountant's total */
+.rule { border: 0; height: 5px; margin: 0; opacity: 1; background:
+  linear-gradient(var(--text), var(--text)) 0 0 / 100% 1px no-repeat,
+  linear-gradient(var(--text), var(--text)) 0 4px / 100% 1px no-repeat; }
+
+/* Features */
+.features { padding-block: var(--space-12) var(--space-24); }
+.feature { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); height: 100%; box-shadow: none; display: flex; flex-direction: column; padding: var(--space-8); }
+.feature-no { font-family: var(--font-display); font-size: 1.125rem; color: var(--text-3); margin-bottom: var(--space-6); display: block; padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); }
+.feature h2 { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.2; margin-bottom: var(--space-3); }
+.feature p { color: var(--text-2); margin-bottom: var(--space-6); flex-grow: 1; }
+.feature-link { font-weight: 500; color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); align-self: flex-start; padding-bottom: 2px; transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.feature-link:hover { color: var(--accent-hover); border-color: var(--accent-hover); }
+.feature-link:active { color: var(--text); }
+.feature-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-sm); }
+
+/* Footer */
+.site-footer { background: var(--text); color: #e9e5da; padding-block: var(--space-8); font-size: 0.875rem; }
+.site-footer .container { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.site-footer .footer-name { font-family: var(--font-display); font-size: 1.125rem; color: #fbf9f4; }
+
+@media (max-width: 767.98px) {
+  .hero { padding-block: var(--space-12) var(--space-8); }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .features { padding-block: var(--space-8) var(--space-16); }
+  .feature { padding: var(--space-6); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<nav class="site-nav navbar">
+  <div class="container">
+    <a class="navbar-brand" href="#">Ledgerly</a>
+    <div class="d-flex align-items-center gap-2">
+      <a class="nav-link-quiet" href="#">Pricing</a>
+      <a class="nav-link-quiet nav-link-sign" href="#">Sign in</a>
+    </div>
+  </div>
+</nav>
+<header class="hero">
+  <div class="container">
+    <h1>Invoicing made easy</h1>
+    <p class="lead">Ledgerly sends invoices, chases late payers and shows you who owes what.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="#">Start free trial</a>
+      <a class="btn btn-outline-ink btn-lg" href="#">See pricing</a>
+    </div>
+  </div>
+</header>
+<div class="container"><hr class="rule" aria-hidden="true"></div>
+<main class="features">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4"><article class="feature"><span class="feature-no" aria-hidden="true">01</span><h2>Send</h2><p>Create an invoice in under a minute and email it to your client.</p><a href="#" class="feature-link">Learn more</a></article></div>
+      <div class="col-md-4"><article class="feature"><span class="feature-no" aria-hidden="true">02</span><h2>Chase</h2><p>Automatic reminders go out when an invoice is late.</p><a href="#" class="feature-link">Learn more</a></article></div>
+      <div class="col-md-4"><article class="feature"><span class="feature-no" aria-hidden="true">03</span><h2>Track</h2><p>See paid, due and overdue amounts on one screen.</p><a href="#" class="feature-link">Learn more</a></article></div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container"><span class="footer-name">Ledgerly</span><span>© 2026 Ledgerly</span></div>
+</footer>
+</body>
+</html>

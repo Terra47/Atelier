@@ -1,0 +1,16 @@
+{
+  "name": "flowai-svelte-vite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "svelte": "^4.2.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "@sveltejs/vite-plugin-svelte": "^3.1.0"
+  }
+}
