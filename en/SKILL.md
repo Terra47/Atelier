@@ -28,9 +28,18 @@ Match the effort to the request. Reading everything for a small job wastes the u
 
 Keep the output lean: the smallest markup and CSS that carry the design. No unused tokens, components or sections.
 
+**Quick sheet for small jobs** (enough to start without opening other files):
+
+- Direction in five lines: product, three concrete adjectives, neutral tint, one accent, one signature detail.
+- Spacing 4, 8, 12, 16, 24, 32, 48, 64, 96. Radius 4, 8, 12, 16. Type 12, 14, 16, 18, 22, 28, 36, 48, 64 with weights 400 and 500. One easing curve.
+- A tinted neutral ramp, three text roles, one accent, borders at about 10 percent of the text color, text at 4.5 to 1 or better.
+- One primary action per view. Every control has hover, focus-visible, active and disabled. Every data view has empty, loading and error.
+- Never: hue-to-hue gradients, gradient text, glows, emoji icons, hype copy, invented claims, `transition: all`, looping motion, uppercase tracked labels, missing `alt`, links to files that do not exist.
+- Finish with `verify.mjs`, then look at the page at 1440 and 390 wide.
+
 ## Workflow
 
-1. **Understand.** Say in one sentence what the user wants. Look at the screen or the code before judging it. Render it if you can.
+1. **Understand.** Say in one sentence what the user wants. Look at the screen or the code before judging it. Render it if you can. Detect the stack with `references/stacks/detect.md` and read only the stack files it points to.
 2. **Audit** (Redesign and Repair). List every defect with its location, using `references/audit.md`. Mark each P0, P1 or P2.
 3. **Direction** (all modes). Fill the direction card from `references/direction.md`: product, audience, three concrete adjectives, four dials, palette, type, one signature detail. Show it to the user and wait for approval. Skip the wait only if the user said to just go ahead.
 4. **System.** Write the tokens as one file of CSS custom properties (or the project's own token format). Values come from `references/foundations.md`, moved by the dials. No value used in the build may live outside this file.
@@ -60,12 +69,15 @@ Read a file once, when its step starts. Do not read all of them up front.
 | Page composition | `references/layouts.md` |
 | Text | `references/copy.md` |
 | Images and icons | `references/visuals.md` |
+| Stack and tooling | `references/stacks/detect.md`, then the matching stack file, then `stacks/tokens-formats.md` when writing tokens |
+| Justifying a choice or finding a problem | `references/methods.md` |
 | Final gate | `references/accessibility.md` |
 
 ## Hard rules
 
 - Decide before you draw. No code is written before the direction card is approved, unless the user waived it.
 - Tokens only. Every color, size, space, radius, shadow and duration comes from the token file.
+- Use the project's stack. Build in its framework, styling method and component library, theme the library instead of overriding it, and add no framework or dependency without asking.
 - Keep what is real. Existing brand colors, logos, content, features and section order stay unless the user asks otherwise. A brand color is an anchor, not a suggestion.
 - One accent, used with intent. Richness goes into one or two moments that matter, never into the chrome.
 - Every interactive element has all of its states: default, hover, focus-visible, active, disabled. Every data view has empty, loading and error states.

@@ -28,9 +28,18 @@ Ajusta el esfuerzo a la solicitud. Leerlo todo para un trabajo pequeño desperdi
 
 Mantén la salida ligera: el menor HTML y CSS que sostenga el diseño. Nada de tokens, componentes ni secciones sin uso.
 
+**Ficha rápida para trabajos pequeños** (suficiente para empezar sin abrir otros archivos):
+
+- Dirección en cinco líneas: producto, tres adjetivos concretos, tinte neutro, un acento, un detalle distintivo.
+- Espaciado 4, 8, 12, 16, 24, 32, 48, 64, 96. Radio 4, 8, 12, 16. Tipografía 12, 14, 16, 18, 22, 28, 36, 48, 64 con pesos 400 y 500. Una sola curva de easing.
+- Una rampa de neutros con tinte, tres roles de texto, un acento, bordes a cerca del 10 por ciento del color del texto, texto con contraste de 4.5 a 1 o mejor.
+- Una acción primaria por vista. Todo control tiene hover, focus-visible, active y disabled. Toda vista de datos tiene estados vacío, de carga y de error.
+- Nunca: degradados de un tono a otro, texto con degradado, resplandores, emojis como íconos, textos de bombo, afirmaciones inventadas, `transition: all`, movimiento en bucle, etiquetas en mayúsculas con espaciado amplio, `alt` faltante, enlaces a archivos que no existen.
+- Termina con `verify.mjs` y luego mira la página a 1440 y 390 de ancho.
+
 ## Flujo de trabajo
 
-1. **Entender.** Di en una frase qué quiere el usuario. Mira la pantalla o el código antes de juzgarlos. Renderízala si puedes.
+1. **Entender.** Di en una frase qué quiere el usuario. Mira la pantalla o el código antes de juzgarlos. Renderízala si puedes. Detecta el stack con `references/stacks/detect.md` y lee solo los archivos de stack que indique.
 2. **Auditar** (Rediseñar y Reparar). Enumera cada defecto con su ubicación, usando `references/audit.md`. Marca cada uno como P0, P1 o P2.
 3. **Dirección** (todos los modos). Completa la ficha de dirección de `references/direction.md`: producto, audiencia, tres adjetivos concretos, cuatro diales, paleta, tipografía, un detalle distintivo. Muéstrasela al usuario y espera su aprobación. Omite la espera solo si el usuario dijo que se siguiera adelante sin consultar.
 4. **Sistema.** Escribe los tokens en un único archivo de propiedades personalizadas de CSS (o en el formato de tokens del propio proyecto). Los valores salen de `references/foundations.md`, ajustados por los diales. Ningún valor usado en la construcción puede vivir fuera de este archivo.
@@ -60,12 +69,15 @@ Lee cada archivo una sola vez, cuando comience su paso. No los leas todos por ad
 | Composición de páginas | `references/layouts.md` |
 | Texto | `references/copy.md` |
 | Imágenes e íconos | `references/visuals.md` |
+| Stack y herramientas | `references/stacks/detect.md`, luego el archivo de stack que corresponda, luego `stacks/tokens-formats.md` al escribir los tokens |
+| Justificar una decisión o encontrar un problema | `references/methods.md` |
 | Barrera final | `references/accessibility.md` |
 
 ## Reglas innegociables
 
 - Decide antes de dibujar. No se escribe código antes de que se apruebe la ficha de dirección, salvo que el usuario haya renunciado a ella.
 - Solo tokens. Cada color, tamaño, espacio, radio, sombra y duración sale del archivo de tokens.
+- Usa el stack del proyecto. Construye con su framework, su método de estilos y su biblioteca de componentes, aplica un tema a la biblioteca en lugar de sobrescribirla y no agregues ningún framework ni dependencia sin preguntar.
 - Conserva lo que es real. Los colores de marca, logotipos, contenidos, funciones y orden de secciones existentes se mantienen salvo que el usuario pida lo contrario. Un color de marca es un ancla, no una sugerencia.
 - Un solo acento, usado con intención. La riqueza visual se concentra en uno o dos momentos que importan, nunca en el marco de la interfaz.
 - Todo elemento interactivo tiene todos sus estados: predeterminado, hover, focus-visible, active y disabled. Toda vista de datos tiene estados vacío, de carga y de error.

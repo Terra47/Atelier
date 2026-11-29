@@ -12,7 +12,7 @@ test('vibecoded fixture trips the expected rules', () => {
   for (const id of [
     'gradient-hue', 'gradient-text', 'glow', 'emoji', 'transition-all', 'loop-animation', 'hover-scale',
     'heavy-weight', 'uppercase-tracking', 'off-scale-spacing', 'tiny-text', 'focus-removed', 'img-alt',
-    'div-button', 'html-lang', 'viewport', 'copy-hype', 'copy-claim', 'copy-placeholder', 'copy-exclaim',
+    'div-button', 'missing-asset', 'html-lang', 'viewport', 'copy-hype', 'copy-claim', 'copy-placeholder', 'copy-exclaim',
   ]) assert.ok(found.has(id), `expected rule ${id}`);
 });
 
@@ -43,4 +43,14 @@ test('thin font weights are reported', async () => {
   const f = path.join(os.tmpdir(), 'atelier-thin.css');
   fs.writeFileSync(f, 'h1 { font-weight: 300; }');
   assert.ok(verify(f).some((r) => r.rule === 'thin-weight'));
+});
+
+test('missing assets are reported, scripts that call url() are not', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const f = path.join(os.tmpdir(), 'atelier-assets.html');
+  fs.writeFileSync(f, '<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width"></head><body><img src="nope.png" alt="x"><script>const ok = isValidUrl(v) && url(v);</script></body></html>');
+  const hits = verify(f).filter((r) => r.rule === 'missing-asset');
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].msg, /nope\.png/);
 });

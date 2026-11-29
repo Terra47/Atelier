@@ -205,6 +205,25 @@ rule('img-alt', 'P0', function* ({ clean }) {
 rule('div-button', 'P1', function* ({ clean }) {
   for (const m of matches(/<(?:div|span)\b(?![^>]*\brole\s*=)[^>]*\bonClick\b|<(?:div|span)\b(?![^>]*\brole\s*=)[^>]*\bonclick\s*=/i, clean)) yield { index: m.index, msg: 'Clickable div or span, use button or a' };
 });
+rule('missing-asset', 'P0', function* ({ clean, file, ext }) {
+  if (!['.html', '.htm', '.css'].includes(ext)) return;
+  const dir = path.dirname(file);
+  const skip = /^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#|\{|\$|~|<%|\{\{)/i;
+  const check = (raw, index) => {
+    const p = raw.trim().replace(/^['"]|['"]$/g, '').split(/[?#]/)[0];
+    if (!p || skip.test(p) || /\{\{|<%|\$\{/.test(p)) return null;
+    return fs.existsSync(path.resolve(dir, p)) ? null : { index, msg: `Missing asset: ${p}` };
+  };
+  const found = [];
+  if (ext !== '.css') {
+    for (const m of matches(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i, clean)) found.push(check(m[1], m.index));
+    for (const m of matches(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i, clean)) found.push(check(m[1], m.index));
+    for (const m of matches(/<link\b[^>]*\brel\s*=\s*["'](?:stylesheet|icon)["'][^>]*\bhref\s*=\s*["']([^"']+)["']/i, clean)) found.push(check(m[1], m.index));
+  }
+  const noScript = clean.replace(/<script[\s\S]*?<\/script>/gi, blank);
+  for (const m of matches(/(?<![\w$.])url\(\s*([^)]+?)\s*\)/i, noScript)) found.push(check(m[1], m.index));
+  for (const f of found) if (f) yield f;
+});
 rule('html-lang', 'P0', function* ({ clean }) {
   const m = clean.match(/<html\b[^>]*>/i);
   if (m && !/\blang\s*=/.test(m[0])) yield { index: m.index, msg: '<html> without lang' };

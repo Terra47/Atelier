@@ -50,7 +50,7 @@ List every defect with where it lives. Mark it P0 (breaks use or trust), P1 (cle
 - P1: Every element a full pill.
 - P1: Several primary buttons in one view.
 - P1: Rainbow bars in one chart, glowing bars, equal charts side by side.
-- P1: Stat cards padded with sparklines, icons or mini bars.
+- P1: Stat cards padded with sparklines, icons, colored icon tiles or mini bars.
 - P1: Pill badges such as `New`, `Beta` or `PRO` on everything.
 - P2: A logo made of a gradient tile and a sparkle.
 
@@ -71,6 +71,8 @@ List every defect with where it lives. Mark it P0 (breaks use or trust), P1 (cle
 
 ## Code health
 
+- P0: Images, fonts, scripts or styles that point to files that do not exist.
+- P1: A component library left at its default theme, or overridden with `!important` instead of themed.
 - P1: Colors, sizes or shadows hard-coded outside the token file.
 - P1: `div` used for buttons and links, missing labels, missing `alt`.
 - P1: Fixed pixel widths that break at other viewports.

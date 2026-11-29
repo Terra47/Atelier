@@ -50,7 +50,7 @@ Enumera cada defecto indicando dónde se encuentra. Márcalo como P0 (rompe el u
 - P1: Todos los elementos son píldoras completas.
 - P1: Varios botones primarios en una misma vista.
 - P1: Barras arcoíris en un mismo gráfico, barras brillantes, gráficos iguales uno junto a otro.
-- P1: Tarjetas de estadísticas rellenadas con sparklines, íconos o minibarras.
+- P1: Tarjetas de estadísticas rellenadas con sparklines, íconos, mosaicos de íconos de color o minibarras.
 - P1: Insignias en forma de píldora como `Nuevo`, `Beta` o `PRO` en todo.
 - P2: Un logotipo hecho de un mosaico con degradado y una chispa.
 
@@ -71,6 +71,8 @@ Enumera cada defecto indicando dónde se encuentra. Márcalo como P0 (rompe el u
 
 ## Salud del código
 
+- P0: Imágenes, fuentes, scripts o estilos que apuntan a archivos que no existen.
+- P1: Una biblioteca de componentes dejada con su tema predeterminado, o sobrescrita con `!important` en lugar de aplicarle un tema.
 - P1: Colores, tamaños o sombras escritos a mano fuera del archivo de tokens.
 - P1: `div` usado como botón o enlace, etiquetas faltantes, `alt` faltante.
 - P1: Anchos fijos en píxeles que se rompen en otros viewports.

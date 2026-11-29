@@ -50,7 +50,7 @@ Liste cada defeito e onde ele está. Marque como P0 (quebra o uso ou a confianç
 - P1: Todo elemento em formato de pílula completa.
 - P1: Vários botões primários em uma mesma visualização.
 - P1: Barras arco-íris em um único gráfico, barras com brilho, gráficos iguais lado a lado.
-- P1: Cards de estatística recheados com sparklines, ícones ou mini barras.
+- P1: Cards de estatística recheados com sparklines, ícones, blocos de ícone coloridos ou mini barras.
 - P1: Selos em pílula como `Novo`, `Beta` ou `PRO` em tudo.
 - P2: Um logotipo feito de um bloco com gradiente e uma faísca.
 
@@ -71,6 +71,8 @@ Liste cada defeito e onde ele está. Marque como P0 (quebra o uso ou a confianç
 
 ## Saúde do código
 
+- P0: Imagens, fontes, scripts ou estilos que apontam para arquivos que não existem.
+- P1: Uma biblioteca de componentes deixada no tema padrão, ou sobrescrita com `!important` em vez de receber o tema.
 - P1: Cores, tamanhos ou sombras fixados no código fora do arquivo de tokens.
 - P1: `div` usado como botão e link, rótulos ausentes, `alt` ausente.
 - P1: Larguras fixas em pixels que quebram em outros viewports.
