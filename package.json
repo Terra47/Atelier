@@ -1,6 +1,6 @@
 {
   "name": "atelier-skill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "CC-BY-NC-4.0",
   "description": "Atelier: an agent skill for professional front-ends. This package only holds the tests and tools.",
