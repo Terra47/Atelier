@@ -67,7 +67,7 @@ Keep the output lean: the smallest markup and CSS that carry the design. No unus
 
    For a single-screen page that fills the viewport height, pass short heights, for example `--heights=900,844`, because the default tall capture stretches such a page into a huge empty one.
 
-   Fix what you see, then use `references/accessibility.md` as the last gate.
+   Fix what you see. Measure text over images and shapes, empty bands and the palette with `scripts/probe.mjs`. Then judge the render against the quality bar in `references/critique.md` (the six-point rubric, the gate for the ambition level, up to two rounds of fixes at Studio depth). Finish with `references/accessibility.md` as the last gate.
 8. **Report.** Give the direction card, what changed per layer, the verify result, and what you could not check.
 
 Ask the user a question only when the answer changes the design. Group the questions in one message and offer a suggested answer for each.
@@ -91,6 +91,7 @@ Read a file once, when its step starts. Do not read all of them up front.
 | The kind of thing being built | One file from `references/playbooks/`: `landing`, `app-dashboard`, `auth-onboarding`, `ecommerce`, `portfolio-editorial`, `docs-blog`, `mobile-app` or `local-business`. Read it at the concept step, and again at the checks |
 | Stack and tooling | `references/stacks/detect.md`, then the matching stack file, then `stacks/tokens-formats.md` when writing tokens |
 | Justifying a choice or finding a problem | `references/methods.md` |
+| Critique and the quality bar | `references/critique.md` |
 | Final gate | `references/accessibility.md` |
 
 ## Hard rules
@@ -114,6 +115,7 @@ Assumed: <every guess made without asking>
 Direction: <the card, five lines>
 Changed: <one line per layer>
 Verify: <result of verify.mjs, viewport checks>
+Critique: <rounds, the six scores, the gate, what remains weak>
 Not checked: <honest list>
 ```
 

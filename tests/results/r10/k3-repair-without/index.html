@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowAI – Workflow automation for teams</title>
+<meta name="description" content="FlowAI automates repetitive work across your team's tools so people can focus on the work that matters.">
+<style>
+  :root {
+    --bg: #14131f;
+    --surface: #1d1c2c;
+    --border: #34324a;
+    --text: #ecebf5;
+    --muted: #a9a7c0;
+    --accent: #6d5dfc;
+    --accent-hover: #8174ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .nav { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: 0 auto; padding: 16px 24px; }
+  .logo { font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -.01em; }
+  .nav a.login { color: var(--muted); text-decoration: none; padding: 8px 4px; }
+  .nav a.login:hover { color: var(--text); }
+  .hero { text-align: center; max-width: 760px; margin: 0 auto; padding: 64px 24px 48px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; margin: 20px 0 16px; }
+  .hero p { color: var(--muted); font-size: 18px; margin: 0 0 32px; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 24px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .2s, border-color .2s; }
+  .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn.secondary { background: transparent; border-color: var(--border); color: var(--text); }
+  .btn.secondary:hover { background: var(--surface); }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 3px; }
+  .flow { display: block; max-width: 100%; height: auto; margin: 56px auto 0; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 1120px; margin: 0 auto; padding: 24px 24px 96px; }
+  .card { padding: 24px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+  .card h2 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#">FlowAI</a>
+  <a class="login" href="/login">Log in</a>
+</header>
+<main>
+  <section class="hero">
+    <span class="badge">FlowAI 2.0 is here</span>
+    <h1>Automate the busywork across your team</h1>
+    <p>FlowAI connects your tools and handles repetitive tasks, so your team spends its time on work that matters.</p>
+    <div class="actions">
+      <a class="btn" href="/signup">Get started</a>
+      <a class="btn secondary" href="#demo">Watch demo</a>
+    </div>
+    <svg id="demo" class="flow" viewBox="0 28 480 264" width="480" height="264" role="img" aria-label="FlowAI workflow illustration: three tools feed one automated workflow that delivers a finished task">
+      <g fill="none" stroke="var(--border)" stroke-width="2" stroke-linecap="round">
+        <path d="M96 64 C168 64 168 160 216 160"/><path d="M96 160 H216"/><path d="M96 256 C168 256 168 160 216 160"/><path d="M264 160 H344"/>
+      </g>
+      <g fill="var(--surface)" stroke="var(--border)" stroke-width="2">
+        <rect x="40" y="40" width="56" height="48" rx="12"/><rect x="40" y="136" width="56" height="48" rx="12"/><rect x="40" y="232" width="56" height="48" rx="12"/>
+        <rect x="344" y="120" width="96" height="80" rx="16"/>
+      </g>
+      <rect x="216" y="128" width="48" height="64" rx="14" fill="var(--accent)"/>
+      <path d="M232 160 h16 M242 152 l8 8 -8 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M372 160 l10 10 22-22" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </section>
+  <section class="features">
+    <div class="card"><h2>Fast</h2><p>Workflows run in seconds and respond as your team's work changes.</p></div>
+    <div class="card"><h2>Secure</h2><p>Data is encrypted in transit and at rest, with access controls for every workspace.</p></div>
+    <div class="card"><h2>Built to scale</h2><p>Start with one team and extend to the whole company without rebuilding anything.</p></div>
+  </section>
+</main>
+</body>
+</html>

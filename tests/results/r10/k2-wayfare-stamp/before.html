@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfare: Get your first stamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Direction: Wayfare sign-up, concept C "First Stamp".
+   Ambition 3, studio. Calm, assured, inked. Dials: density 2, shape 4, contrast 3, tone 3.
+   World: passport, ink pad, field journal. Accent: teal, primary action only. Signature: the stamp. */
+
+/* ---------- Tokens ---------- */
+:root {
+  --teal-600: #0f766e;
+  --teal-700: #0d6a63;
+  --teal-800: #115e59;
+  --teal-500: #158a80;
+  --sand-200: #ecdfc6;
+  --paper: #fbf8f1;
+  --ink: #12292a;
+  --ink-muted: #4a5f5e;
+  --on-teal: #ffffff;
+  --on-teal-muted: #e6f4f2;
+  --line: color-mix(in srgb, var(--ink) 10%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 45%, transparent);
+  --danger: #b3261e;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --radius-md: 12px; --radius-lg: 16px; --radius-xl: 28px;
+  --target: 56px;
+
+  --fs-13: 13px; --fs-15: 15px; --fs-17: 17px; --fs-22: 22px; --fs-40: 40px;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms; --dur-slow: 400ms;
+  --lift: 0 -6px 24px color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--teal-800);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-15);
+  line-height: 1.5;
+}
+a { color: inherit; }
+
+/* ---------- Screen ---------- */
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--teal-600);
+  overflow: hidden;
+}
+
+.field-art {
+  position: relative;
+  padding: var(--space-6) var(--space-6) var(--space-12);
+  padding-top: var(--space-6);
+}
+.stamp {
+  position: absolute;
+  top: calc(var(--space-4) * -1);
+  right: calc(var(--space-16) * -1);
+  width: 280px;
+  height: 280px;
+  transform: rotate(-12deg);
+  transform-origin: 50% 50%;
+  animation: settle var(--dur-slow) var(--ease) both;
+  pointer-events: none;
+}
+.stamp * { vector-effect: non-scaling-stroke; }
+
+.wordmark {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-22);
+  line-height: 1.2;
+  color: var(--on-teal);
+}
+.hero {
+  position: relative;
+  margin-top: 232px;
+}
+h1 {
+  margin: 0;
+  max-width: 9em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-40);
+  line-height: 1.1;
+  color: var(--on-teal);
+}
+.sub {
+  margin: var(--space-3) 0 0;
+  max-width: 20em;
+  font-size: var(--fs-17);
+  line-height: 1.45;
+  color: var(--on-teal-muted);
+}
+
+/* ---------- Sheet ---------- */
+.sheet {
+  position: relative;
+  flex: 1;
+  margin-top: calc(var(--radius-xl) * -1);
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  background: var(--paper);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--lift);
+  display: flex;
+  flex-direction: column;
+}
+.choices { display: grid; gap: var(--space-3); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--target);
+  padding: 0 var(--space-6);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-ui);
+  font-size: var(--fs-17);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn:focus-visible, .link:focus-visible, .legal a:focus-visible, input:focus-visible {
+  outline: 3px solid var(--teal-600);
+  outline-offset: 3px;
+}
+.btn-quiet {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.btn-quiet:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); border-color: var(--ink); }
+.btn-quiet:active { background: color-mix(in srgb, var(--ink) 12%, transparent); transform: scale(0.985); }
+.btn-primary {
+  background: var(--teal-600);
+  border-color: var(--teal-600);
+  color: var(--on-teal);
+}
+.btn-primary:hover { background: var(--teal-700); border-color: var(--teal-700); }
+.btn-primary:active { background: var(--teal-800); border-color: var(--teal-800); transform: scale(0.985); }
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  border-color: transparent;
+  color: var(--ink-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+.btn.is-loading { pointer-events: none; }
+.btn.is-loading::before {
+  content: "";
+  width: 18px; height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+/* ---------- Disclosure (email) ---------- */
+.email > summary { list-style: none; }
+.email > summary::-webkit-details-marker { display: none; }
+.email > summary .when-open { display: none; }
+.email[open] > summary .when-closed { display: none; }
+.email[open] > summary .when-open { display: inline; }
+.email > summary .chev { width: 18px; height: 18px; transition: transform var(--dur-fast) var(--ease); }
+.email[open] > summary .chev { transform: rotate(180deg); }
+.email[open] > summary {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.email[open] > summary:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); border-color: var(--ink); }
+
+.form { display: grid; gap: var(--space-4); padding-top: var(--space-4); }
+
+/* ---------- Fields ---------- */
+.f { display: grid; gap: var(--space-2); }
+.f label { font-size: var(--fs-15); font-weight: 600; }
+.f input {
+  width: 100%;
+  min-height: var(--target);
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-17);
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.f input::placeholder { color: var(--ink-muted); opacity: 1; }
+.f input:hover { border-color: var(--ink); }
+.f input:focus { border-color: var(--teal-600); outline: 3px solid color-mix(in srgb, var(--teal-600) 30%, transparent); outline-offset: 0; }
+.f input:not(:placeholder-shown) { background: var(--paper); }
+.f input:user-invalid { border-color: var(--danger); background: #fff; }
+.f input:user-invalid:focus { outline-color: color-mix(in srgb, var(--danger) 30%, transparent); }
+.msg { display: none; margin: 0; font-size: var(--fs-13); line-height: 1.4; }
+.hint { color: var(--ink-muted); }
+.err { color: var(--danger); font-weight: 600; }
+.f input:focus ~ .hint { display: block; }
+.f input:user-invalid ~ .err { display: block; }
+.f input:user-invalid ~ .hint { display: none; }
+
+/* ---------- Legal and links ---------- */
+.legal {
+  margin: var(--space-6) 0 0;
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.legal a { color: var(--ink); text-underline-offset: 3px; }
+.legal a:hover { color: var(--teal-700); }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  margin-block-start: var(--space-6);
+}
+.links p { margin: 0; }
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-size: var(--fs-15);
+  color: var(--ink-muted);
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) var(--ease);
+}
+.link:hover { color: var(--ink); }
+.link:active { color: var(--teal-800); }
+.link strong { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; margin-left: var(--space-1); }
+.link.later { text-decoration: underline; }
+
+/* ---------- Motion ---------- */
+@keyframes settle {
+  from { transform: rotate(-20deg) scale(1.08); opacity: 0; }
+  to   { transform: rotate(-12deg) scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp { animation: none; }
+  .btn, .f input, .link, .email > summary .chev { transition: none; }
+}
+
+/* ---------- Small and wide ---------- */
+@media (max-width: 359px) {
+  .field-art { padding-inline: var(--space-4); }
+  .sheet { padding-inline: var(--space-4); }
+  .stamp { width: 240px; height: 240px; right: -88px; }
+  .hero { margin-top: 196px; }
+  h1 { font-size: 34px; }
+}
+@media (min-width: 640px) {
+  .screen { min-height: 100vh; box-shadow: 0 0 0 1px var(--line); }
+}
+</style>
+</head>
+<body>
+<main class="screen">
+  <header class="field-art">
+    <svg class="stamp" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="ring" d="M150 150 m-104 0 a104 104 0 1 1 208 0 a104 104 0 1 1 -208 0"/>
+      </defs>
+      <g fill="none" stroke="var(--sand-200)">
+        <circle cx="150" cy="150" r="142" stroke-width="4"/>
+        <circle cx="150" cy="150" r="132" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="78" stroke-width="1.5"/>
+        <circle cx="150" cy="150" r="70" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+      </g>
+      <text fill="var(--sand-200)" font-family="Figtree, system-ui, sans-serif" font-weight="600" font-size="17" letter-spacing="3">
+        <textPath href="#ring" textLength="640" lengthAdjust="spacing">WAYFARE · DEPARTURES · WAYFARE · DEPARTURES · </textPath>
+      </text>
+      <g stroke="var(--sand-200)" stroke-width="1.5" stroke-linejoin="round">
+        <path fill="var(--sand-200)" d="M150 96 L158 142 L204 150 L158 158 L150 204 L142 158 L96 150 L142 142 Z"/>
+        <path fill="none" d="M150 112 L170 130 L188 150 L170 170 L150 188 L130 170 L112 150 L130 130 Z"/>
+        <circle cx="150" cy="150" r="6" fill="var(--teal-600)"/>
+      </g>
+      <g fill="var(--sand-200)">
+        <path d="M150 84 l5 10 h-10 z"/>
+      </g>
+    </svg>
+
+    <p class="wordmark">Wayfare</p>
+    <div class="hero">
+      <h1>Get your first stamp.</h1>
+      <p class="sub">Pick a way in. We'll sort the rest later.</p>
+    </div>
+  </header>
+
+  <section class="sheet" aria-label="Create your account">
+    <div class="choices">
+      <a class="btn btn-quiet" href="#apple">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+        Continue with Apple
+      </a>
+      <a class="btn btn-quiet" href="#google">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8"/><path d="M12.2 12h8"/></svg>
+        Continue with Google
+      </a>
+
+      <details class="email">
+        <summary class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 5.5L20 8"/></svg>
+          <span class="when-closed">Continue with email</span>
+          <span class="when-open">Use email</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <form class="form" action="#" method="post">
+          <div class="f">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
+            <p class="msg err" id="email-err">That email doesn't look right. Check for typos.</p>
+          </div>
+          <div class="f">
+            <label for="pw">Password</label>
+            <input id="pw" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+            <p class="msg hint">Use 8 characters or more.</p>
+            <p class="msg err" id="pw-err">Use at least 8 characters.</p>
+          </div>
+          <button class="btn btn-primary" type="submit">Create account</button>
+        </form>
+      </details>
+    </div>
+
+    <p class="legal">By continuing you agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</p>
+
+    <nav class="links" aria-label="Other options">
+      <p><a class="link" href="#login">Have an account? <strong>Log in</strong></a></p>
+      <a class="link later" href="#browse">Look around first</a>
+    </nav>
+  </section>
+</main>
+</body>
+</html>

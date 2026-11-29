@@ -62,3 +62,9 @@ test('a snapshot of a live page does not report its remote assets as missing', a
   fs.writeFileSync(f, '<!doctype html><html lang="en"><head><base href="https://example.com"><meta name="viewport" content="width=device-width"></head><body><img src="logo.svg" alt="logo"></body></html>');
   assert.ok(!verify(f).some((r) => r.rule === 'missing-asset'));
 });
+
+test('v2 checks fire on the forms and media fixture', () => {
+  const found = rules('forms-and-media.html');
+  for (const id of ['input-autocomplete', 'input-label', 'missing-title', 'heading-order', 'link-text', 'generic-button', 'alt-quality', 'img-dimensions', 'first-image-lazy', 'font-display', 'autoplay-video', 'text-over-image'])
+    assert.ok(found.has(id), `expected rule ${id}`);
+});

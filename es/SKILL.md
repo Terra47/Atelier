@@ -67,7 +67,7 @@ Mantén la salida ligera: el menor HTML y CSS que sostenga el diseño. Nada de t
 
    Para una página de una sola pantalla que ocupa toda la altura del viewport, pasa alturas cortas, por ejemplo `--heights=900,844`, porque la captura alta por defecto estira esa página hasta convertirla en una enorme y vacía.
 
-   Corrige lo que veas y usa `references/accessibility.md` como última barrera.
+   Corrige lo que veas. Mide el texto sobre imágenes y formas, las franjas vacías y la paleta con `scripts/probe.mjs`. Luego juzga el render contra el estándar de calidad de `references/critique.md` (la rúbrica de seis puntos, la barrera según el nivel de ambición, hasta dos rondas de correcciones en profundidad Estudio). Termina con `references/accessibility.md` como última barrera.
 8. **Informar.** Entrega la ficha de dirección, lo que cambió en cada capa, el resultado de la verificación y lo que no pudiste comprobar.
 
 Hazle una pregunta al usuario solo cuando la respuesta cambie el diseño. Agrupa las preguntas en un solo mensaje y ofrece una respuesta sugerida para cada una.
@@ -91,6 +91,7 @@ Lee cada archivo una sola vez, cuando comience su paso. No los leas todos por ad
 | El tipo de cosa que se construye | Un archivo de `references/playbooks/`: `landing`, `app-dashboard`, `auth-onboarding`, `ecommerce`, `portfolio-editorial`, `docs-blog`, `mobile-app` o `local-business`. Léelo en el paso de concepto y de nuevo en las verificaciones |
 | Stack y herramientas | `references/stacks/detect.md`, luego el archivo de stack que corresponda, luego `stacks/tokens-formats.md` al escribir los tokens |
 | Justificar una decisión o encontrar un problema | `references/methods.md` |
+| Crítica y el estándar de calidad | `references/critique.md` |
 | Barrera final | `references/accessibility.md` |
 
 ## Reglas innegociables
@@ -114,6 +115,7 @@ Supuesto: <cada suposición hecha sin preguntar>
 Dirección: <la ficha, cinco líneas>
 Cambios: <una línea por capa>
 Verificación: <resultado de verify.mjs, revisiones por viewport>
+Crítica: <rondas, las seis puntuaciones, la barrera, lo que sigue débil>
 Sin comprobar: <lista honesta>
 ```
 

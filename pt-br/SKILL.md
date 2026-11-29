@@ -67,7 +67,7 @@ Mantenha a saída enxuta: o menor HTML e CSS que sustente o design. Nada de toke
 
    Para uma página de tela única que preenche a altura da viewport, passe alturas curtas, por exemplo `--heights=900,844`, porque a captura alta padrão estica uma página assim até virar uma enorme e vazia.
 
-   Corrija o que você vir e use `references/accessibility.md` como última barreira.
+   Corrija o que você vir. Meça texto sobre imagens e formas, faixas vazias e a paleta com `scripts/probe.mjs`. Depois julgue a renderização contra o padrão de qualidade em `references/critique.md` (a rubrica de seis pontos, a barreira para o nível de ambição, até duas rodadas de correções na profundidade estúdio). Termine com `references/accessibility.md` como última barreira.
 8. **Relatar.** Entregue o cartão de direção, o que mudou por camada, o resultado da verificação e o que você não conseguiu checar.
 
 Faça uma pergunta ao usuário somente quando a resposta mudar o design. Reúna as perguntas em uma única mensagem e ofereça uma resposta sugerida para cada uma.
@@ -91,6 +91,7 @@ Leia um arquivo uma vez, quando a etapa dele começar. Não leia todos de antem�
 | O tipo de coisa que está sendo construída | Um arquivo de `references/playbooks/`: `landing`, `app-dashboard`, `auth-onboarding`, `ecommerce`, `portfolio-editorial`, `docs-blog`, `mobile-app` ou `local-business`. Leia na etapa de conceito e de novo nas verificações |
 | Stack e ferramentas | `references/stacks/detect.md`, depois o arquivo de stack correspondente, depois `stacks/tokens-formats.md` ao escrever os tokens |
 | Justificar uma escolha ou encontrar um problema | `references/methods.md` |
+| Crítica e o padrão de qualidade | `references/critique.md` |
 | Barreira final | `references/accessibility.md` |
 
 ## Regras inegociáveis
@@ -114,6 +115,7 @@ Supostos: <cada palpite feito sem perguntar>
 Direção: <o cartão, cinco linhas>
 Alterado: <uma linha por camada>
 Verificação: <resultado do verify.mjs, checagens de viewport>
+Crítica: <rodadas, as seis notas, a barreira, o que continua fraco>
 Não verificado: <lista honesta>
 ```
 

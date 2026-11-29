@@ -6,7 +6,7 @@
   "description": "Atelier: an agent skill for professional front-ends. This package only holds the tests and tools.",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/verify.test.mjs",
+    "test": "node --test tests/verify.test.mjs tests/probe.test.mjs",
     "verify": "node scripts/verify.mjs",
     "shoot": "node scripts/shoot.mjs"
   },

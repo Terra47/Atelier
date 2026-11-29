@@ -225,6 +225,79 @@ rule('missing-asset', 'P0', function* ({ clean, file, ext }) {
   for (const m of matches(/(?<![\w$.])url\(\s*([^)]+?)\s*\)/i, noScript)) found.push(check(m[1], m.index));
   for (const f of found) if (f) yield f;
 });
+// ---- v2: forms, media and document checks ----
+rule('input-autocomplete', 'P1', function* ({ clean }) {
+  for (const m of matches(/<input\b[^>]*\btype\s*=\s*["'](email|password|tel)["'][^>]*>/i, clean)) {
+    if (!/autocomplete\s*=/i.test(m[0])) yield { index: m.index, msg: `${m[1]} input without autocomplete` };
+  }
+});
+rule('input-label', 'P1', function* ({ clean }) {
+  const fors = new Set([...matches(/<label\b[^>]*\b(?:for|htmlFor)\s*=\s*["']([^"']+)["']/i, clean)].map((x) => x[1]));
+  const wrapped = [...matches(/<label\b[\s\S]*?<\/label>/i, clean)].map((x) => [x.index, x.index + x[0].length]);
+  for (const m of matches(/<(?:input|select|textarea)\b[^>]*>/i, clean)) {
+    const tag = m[0];
+    if (/type\s*=\s*["'](?:hidden|submit|button|image|reset)["']/i.test(tag) || /aria-label(?:ledby)?\s*=/i.test(tag)) continue;
+    const id = (tag.match(/\bid\s*=\s*["']([^"']+)["']/i) || [])[1];
+    if ((id && fors.has(id)) || wrapped.some(([a, b]) => m.index >= a && m.index < b)) continue;
+    yield { index: m.index, msg: 'Form control without a label' };
+  }
+});
+rule('missing-title', 'P1', function* ({ clean }) {
+  if (/<html\b/i.test(clean) && !/<title\b[^>]*>\s*\S/i.test(clean)) yield { index: 0, msg: 'Missing or empty <title>' };
+});
+rule('heading-order', 'P2', function* ({ clean, ext }) {
+  if (!['.html', '.htm'].includes(ext)) return;
+  let prev = 0;
+  for (const m of matches(/<h([1-6])\b/i, clean)) {
+    const n = +m[1];
+    if (prev && n > prev + 1) { yield { index: m.index, msg: `Heading level jumps from h${prev} to h${n}` }; }
+    prev = n;
+  }
+});
+rule('link-text', 'P2', function* ({ clean }) {
+  for (const m of matches(/<a\b[^>]*>([^<]{1,30})<\/a>/i, clean)) {
+    if (/^\s*(click here|here|read more|more|link)\s*[.!]?\s*$/i.test(m[1])) yield { index: m.index, msg: `Generic link text "${m[1].trim()}"` };
+  }
+});
+rule('generic-button', 'P2', function* ({ clean }) {
+  for (const m of matches(/<button\b[^>]*>([^<]{1,20})<\/button>/i, clean)) {
+    if (/^\s*(submit|ok|click|go)\s*$/i.test(m[1])) yield { index: m.index, msg: `Generic button label "${m[1].trim()}"` };
+  }
+});
+rule('alt-quality', 'P2', function* ({ clean }) {
+  for (const m of matches(/<img\b[^>]*\balt\s*=\s*["']([^"']+)["']/i, clean)) {
+    if (/\.(png|jpe?g|webp|gif|svg|avif)$/i.test(m[1])) yield { index: m.index, msg: `alt is a file name: ${m[1]}` };
+    else if (/^(image|photo|picture|img)\b|\b(image|photo|picture) of\b/i.test(m[1])) yield { index: m.index, msg: `alt starts with "image of": say what is shown` };
+  }
+});
+rule('img-dimensions', 'P2', function* ({ clean }) {
+  if (/aspect-ratio\s*:/.test(clean)) return;
+  for (const m of matches(/<img\b[^>]*>/i, clean)) {
+    if (!/\bwidth\s*=/i.test(m[0]) || !/\bheight\s*=/i.test(m[0])) yield { index: m.index, msg: 'Image without width and height (layout shift)' };
+  }
+});
+rule('first-image-lazy', 'P2', function* ({ clean }) {
+  const m = clean.match(/<img\b[^>]*>/i);
+  if (m && /loading\s*=\s*["']lazy["']/i.test(m[0])) yield { index: m.index, msg: 'The first image is lazy loaded' };
+});
+rule('font-display', 'P2', function* ({ clean }) {
+  for (const m of matches(/fonts\.googleapis\.com\/css[^"'\s>]*/i, clean)) {
+    if (!/display=swap/.test(m[0])) yield { index: m.index, msg: 'Google Fonts link without display=swap' };
+  }
+});
+rule('autoplay-video', 'P1', function* ({ clean }) {
+  for (const m of matches(/<video\b[^>]*\bautoplay\b[^>]*>/i, clean)) {
+    if (!/\bmuted\b/i.test(m[0])) yield { index: m.index, msg: 'Autoplay video that is not muted' };
+  }
+});
+rule('text-over-image', 'P2', function* ({ clean }) {
+  for (const r of cssRules(clean)) {
+    const d = Object.fromEntries(decls(r.body));
+    const bg = (d['background-image'] || d.background || '');
+    if (/url\(/i.test(bg) && !/gradient/i.test(bg) && d.color) yield { index: r.index, msg: 'Text over a background image: measure the contrast with probe.mjs' };
+  }
+});
+
 rule('html-lang', 'P0', function* ({ clean }) {
   const m = clean.match(/<html\b[^>]*>/i);
   if (m && !/\blang\s*=/.test(m[0])) yield { index: m.index, msg: '<html> without lang' };
