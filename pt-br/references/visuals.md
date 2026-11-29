@@ -1,5 +1,7 @@
 # Visuais
 
+Para a escada de fontes, briefs de arte, desenho em código e texto sobre imagens, leia também `imagery.md`.
+
 Um visual merece seu lugar quando mostra algo verdadeiro sobre o produto. Decoração que não diz nada é removida.
 
 ## Decida

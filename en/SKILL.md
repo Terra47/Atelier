@@ -87,7 +87,8 @@ Read a file once, when its step starts. Do not read all of them up front.
 | Components and states | `references/components.md` |
 | Page composition | `references/layouts.md` |
 | Text | `references/copy.md` |
-| Images and icons | `references/visuals.md` |
+| Images and icons | `references/visuals.md`, and `references/imagery.md` for the source ladder, art briefs, drawing in code and text over images |
+| The kind of thing being built | One file from `references/playbooks/`: `landing`, `app-dashboard`, `auth-onboarding`, `ecommerce`, `portfolio-editorial`, `docs-blog`, `mobile-app` or `local-business`. Read it at the concept step, and again at the checks |
 | Stack and tooling | `references/stacks/detect.md`, then the matching stack file, then `stacks/tokens-formats.md` when writing tokens |
 | Justifying a choice or finding a problem | `references/methods.md` |
 | Final gate | `references/accessibility.md` |

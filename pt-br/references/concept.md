@@ -11,6 +11,10 @@ Escolha uma ideia antes de escolher um estilo e depois escreva o plano que o usu
 | Padrão | 2 ou 3 | Um conceito e a principal alternativa que você descartou, depois o plano |
 | Estúdio | qualquer | Três conceitos, o usuário escolhe, depois o plano |
 
+## 0. Abra o playbook
+
+Escolha o playbook do que está sendo construído (`playbooks/`: landing, app-dashboard, auth-onboarding, ecommerce, portfolio-editorial, docs-blog, mobile-app, local-business). Use sua anatomia como estrutura inicial, seus padrões como a prateleira de onde os conceitos escolhem, e seus erros frequentes e verificações como o critério mínimo. Se o trabalho abrange dois domínios, leia os dois. Se nenhum serve, diga isso e raciocine a partir da função.
+
 ## 1. Pense nesta ordem
 
 Escreva uma linha para cada item. Elas alimentam todos os conceitos.

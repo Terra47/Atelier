@@ -11,6 +11,10 @@ Choose an idea before choosing a style, then write the plan the user approves. A
 | Standard | 2 or 3 | One concept and the main alternative you rejected, then the plan |
 | Studio | any | Three concepts, the user chooses, then the plan |
 
+## 0. Open the playbook
+
+Pick the playbook for what is being built (`playbooks/`: landing, app-dashboard, auth-onboarding, ecommerce, portfolio-editorial, docs-blog, mobile-app, local-business). Use its anatomy as the starting structure, its patterns as the shelf the concepts choose from, and its frequent mistakes and checks as the bar. If the work spans two domains, read both. If none fits, say so and reason from the job.
+
 ## 1. Think in this order
 
 Write one line for each. They feed every concept.

@@ -87,7 +87,8 @@ Leia um arquivo uma vez, quando a etapa dele começar. Não leia todos de antem�
 | Componentes e estados | `references/components.md` |
 | Composição da página | `references/layouts.md` |
 | Texto | `references/copy.md` |
-| Imagens e ícones | `references/visuals.md` |
+| Imagens e ícones | `references/visuals.md`, e `references/imagery.md` para a escada de fontes, briefs de arte, desenho em código e texto sobre imagens |
+| O tipo de coisa que está sendo construída | Um arquivo de `references/playbooks/`: `landing`, `app-dashboard`, `auth-onboarding`, `ecommerce`, `portfolio-editorial`, `docs-blog`, `mobile-app` ou `local-business`. Leia na etapa de conceito e de novo nas verificações |
 | Stack e ferramentas | `references/stacks/detect.md`, depois o arquivo de stack correspondente, depois `stacks/tokens-formats.md` ao escrever os tokens |
 | Justificar uma escolha ou encontrar um problema | `references/methods.md` |
 | Barreira final | `references/accessibility.md` |

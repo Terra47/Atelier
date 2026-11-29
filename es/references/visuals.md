@@ -1,5 +1,7 @@
 # Recursos visuales
 
+Para la escalera de fuentes, los briefs de arte, el dibujo en código y el texto sobre imágenes, lee también `imagery.md`.
+
 Un recurso visual se gana su lugar mostrando algo verdadero sobre el producto. La decoración que no dice nada se elimina.
 
 ## Decide

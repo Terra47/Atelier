@@ -1,5 +1,7 @@
 # Visuals
 
+For the source ladder, art briefs, drawing in code and text over images, read `imagery.md` too.
+
 A visual earns its place by showing something true about the product. Decoration that says nothing is removed.
 
 ## Decide
