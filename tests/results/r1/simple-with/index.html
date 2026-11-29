@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewatch: uptime monitoring for small web agencies</title>
+<meta name="description" content="Tidewatch checks every client site you host or maintain and messages you the moment one goes down.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--space-32:128px;
+  --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-full:999px;
+  --bg:#f4f6f5;--surface:#fbfcfb;--raised:#ffffff;
+  --text:#14201f;--text-2:#46524f;--text-3:#5b6764;
+  --border:color-mix(in srgb,var(--text) 11%,transparent);
+  --border-strong:color-mix(in srgb,var(--text) 22%,transparent);
+  --accent:#0b6e64;--accent-hover:#095a52;--accent-ink:#ffffff;
+  --ok:#2f7d5b;--warn:#9a6a12;--bad:#b0412e;--bad-bg:color-mix(in srgb,var(--bad) 9%,var(--raised));
+  --shadow-1:0 1px 2px color-mix(in srgb,var(--text) 8%,transparent);
+  --shadow-2:0 12px 32px -8px color-mix(in srgb,var(--text) 16%,transparent),0 2px 6px color-mix(in srgb,var(--text) 8%,transparent);
+  --font-ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --fs-12:.75rem;--fs-14:.875rem;--fs-16:1rem;--fs-18:1.125rem;--fs-22:1.375rem;--fs-28:1.75rem;
+  --fs-display:clamp(2.25rem,1.4rem + 3.6vw,4rem);
+  --ease:cubic-bezier(.22,1,.36,1);--dur-fast:150ms;--dur-base:240ms;--dur-enter:400ms;
+  --container:1160px;--gutter:var(--space-4);--tick-h:28px;--tick-w:3px;--control:44px;
+}
+@media (min-width:768px){:root{--gutter:var(--space-6)}}
+@media (min-width:1024px){:root{--gutter:var(--space-8)}}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1514;--surface:#131c1b;--raised:#19231f;
+  --text:#e6edeb;--text-2:#a6b4b0;--text-3:#8d9b97;
+  --accent:#4fc0af;--accent-hover:#6fd0c1;--accent-ink:#06201c;
+  --ok:#5dbb93;--warn:#d9a441;--bad:#e8806b;--bad-bg:color-mix(in srgb,var(--bad) 12%,var(--raised));
+  --shadow-1:0 0 0 transparent;--shadow-2:0 16px 40px -12px color-mix(in srgb,var(--text) 10%,transparent);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:var(--fs-16);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+.wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:var(--space-4);top:-100px;background:var(--text);color:var(--bg);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);z-index:10}
+.skip:focus{top:var(--space-2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+.eyebrow{font-family:var(--font-mono);font-size:var(--fs-12);color:var(--text-2);display:flex;align-items:center;gap:var(--space-3)}
+.eyebrow::before{content:"";width:var(--space-6);height:1px;background:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--control);padding:0 var(--space-6);border-radius:var(--radius-md);border:1px solid transparent;font:500 var(--fs-16)/1 var(--font-ui);text-decoration:none;cursor:pointer;transition:background-color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.btn-secondary:hover{background:var(--raised);border-color:var(--text-3)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;pointer-events:none}
+
+header.top{border-bottom:1px solid var(--border);background:var(--bg)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:var(--space-4)}
+.logo{display:flex;align-items:center;gap:var(--space-2);font-weight:600;font-size:var(--fs-18);text-decoration:none;letter-spacing:-.01em}
+.logo svg{display:block}
+.nav ul{display:none;gap:var(--space-8)}
+.nav ul a{text-decoration:none;color:var(--text-2);font-size:var(--fs-14);padding:var(--space-2) 0;transition:color var(--dur-fast) var(--ease)}
+.nav ul a:hover{color:var(--text)}
+.nav .actions{display:flex;align-items:center;gap:var(--space-6)}
+.nav .actions .login{font-size:var(--fs-14);color:var(--text-2);text-decoration:none;display:none;padding:var(--space-2) 0}
+.nav .btn{min-height:40px;padding:0 var(--space-4);font-size:var(--fs-14)}
+@media (min-width:768px){.nav ul{display:flex}.nav .actions .login{display:inline}}
+
+.hero{padding-block:var(--space-12) 0}
+.hero-grid{display:grid;gap:var(--space-12);align-items:center}
+.hero h1{font-size:var(--fs-display);line-height:1.06;letter-spacing:-.025em;font-weight:500;margin-top:var(--space-6);max-width:15ch}
+.hero .lead{font-size:var(--fs-18);color:var(--text-2);max-width:36rem;margin-top:var(--space-6)}
+.cta{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
+@media (min-width:1024px){.hero{padding-block:var(--space-24) 0}.hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-16)}}
+
+.tide{display:flex;align-items:flex-end;gap:2px;height:var(--tick-h);min-width:0}
+.tide i{flex:1 1 0;min-width:1px;max-width:var(--tick-w);height:100%;background:var(--accent);border-radius:1px;opacity:.85}
+.tide i.dn{height:34%;background:var(--bad);opacity:1}
+.rule{display:flex;align-items:flex-end;gap:var(--space-1);height:var(--space-3);overflow:hidden;color:var(--border-strong)}
+.rule i{flex:0 0 1px;height:var(--space-2);background:currentColor}
+.rule i:nth-child(5n+1){height:var(--space-3)}
+
+.preview{background:var(--raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-2);overflow:hidden;opacity:0;transform:translateY(12px);animation:enter var(--dur-enter) var(--ease) .1s forwards}
+@keyframes enter{to{opacity:1;transform:none}}
+.pv-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--border);background:var(--surface)}
+.pv-head h2{font-size:var(--fs-14);font-weight:500}
+.pv-head .meta{font-family:var(--font-mono);font-size:var(--fs-12);color:var(--text-2)}
+.row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"who state" "tide tide";gap:var(--space-3) var(--space-4);align-items:center;padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.row.is-down{background:var(--bad-bg)}
+.who{grid-area:who;display:flex;flex-direction:column;min-width:0}
+.name{font-weight:500;font-size:var(--fs-14)}
+.host{font-family:var(--font-mono);font-size:var(--fs-12);color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .tide{grid-area:tide}
+.uptime{display:none;grid-area:uptime;font-family:var(--font-mono);font-size:var(--fs-14);font-variant-numeric:tabular-nums;text-align:right}
+.state{grid-area:state;display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--fs-12);font-family:var(--font-mono);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.state.ok{color:var(--ok)}.state.bad{color:var(--bad)}
+.dot{width:8px;height:8px;border-radius:var(--radius-full);background:currentColor;flex:none}
+
+
+@media (min-width:768px){
+  .row{grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 64px 64px;grid-template-areas:"who tide uptime state"}
+  .uptime{display:block}
+}
+.pv-foot{display:flex;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;padding:var(--space-3) var(--space-6);background:var(--surface);border-top:1px solid var(--border);font-family:var(--font-mono);font-size:var(--fs-12);color:var(--text-2)}
+.sample{font-size:var(--fs-12);color:var(--text-3);margin-top:var(--space-3)}
+
+section.s{padding-block:var(--space-24)}
+section.s.tight{padding-top:0}
+@media (min-width:1024px){section.s{padding-block:var(--space-32)}}
+.s h2{font-size:var(--fs-28);line-height:1.2;letter-spacing:-.015em;font-weight:500;max-width:22ch;margin-top:var(--space-4)}
+@media (min-width:768px){.s h2{font-size:clamp(1.75rem,1.2rem + 1.4vw,2.25rem)}}
+.s .intro{color:var(--text-2);max-width:36rem;margin-top:var(--space-4)}
+.hero-end{margin-top:var(--space-12)}
+
+.steps{display:grid;gap:var(--space-8);margin-top:var(--space-12);counter-reset:s}
+.step{border-top:1px solid var(--border-strong);padding-top:var(--space-4);counter-increment:s}
+.step::before{content:"0" counter(s);font-family:var(--font-mono);font-size:var(--fs-12);color:var(--accent);letter-spacing:.06em}
+.step h3{font-size:var(--fs-18);font-weight:500;margin-top:var(--space-3)}
+.step p{color:var(--text-2);margin-top:var(--space-2);max-width:34ch}
+@media (min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
+
+.split{display:grid;gap:var(--space-12);align-items:center}
+@media (min-width:1024px){.split{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-16)}.split.flip{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.alert{background:var(--raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-1);padding:var(--space-6);max-width:480px}
+.alert .from{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);font-size:var(--fs-12);color:var(--text-2);font-family:var(--font-mono)}
+.alert h3{font-size:var(--fs-18);font-weight:500;margin-top:var(--space-4);display:flex;align-items:center;gap:var(--space-2)}
+.alert h3 .dot{color:var(--bad)}
+.alert dl{display:grid;grid-template-columns:auto 1fr;gap:var(--space-2) var(--space-6);margin-top:var(--space-4);font-size:var(--fs-14)}
+.alert dt{color:var(--text-2)}
+.alert dd{font-family:var(--font-mono);font-size:var(--fs-14)}
+.alert .btn{margin-top:var(--space-6);min-height:40px;font-size:var(--fs-14)}
+.list{margin-top:var(--space-8)}
+.list li{display:grid;grid-template-columns:var(--space-8) 1fr;gap:var(--space-4);padding:var(--space-4) 0;border-top:1px solid var(--border)}
+.list li:last-child{border-bottom:1px solid var(--border)}
+.list .k{font-family:var(--font-mono);font-size:var(--fs-12);color:var(--accent);padding-top:var(--space-1)}
+.list strong{font-weight:500;display:block}
+.list .d{color:var(--text-2);font-size:var(--fs-14)}
+
+.status{background:var(--raised);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-1);overflow:hidden;max-width:520px}
+.status .banner{padding:var(--space-6);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:var(--space-3);font-weight:500}
+.status .banner .dot{color:var(--ok)}
+.status .item{padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--border);display:grid;gap:var(--space-2)}
+.status .item:last-child{border-bottom:0}
+.status .item div{display:flex;justify-content:space-between;font-size:var(--fs-14)}
+.status .item .mono{color:var(--text-2);font-size:var(--fs-12);font-family:var(--font-mono)}
+
+.facts{margin-top:var(--space-12);border-top:1px solid var(--border-strong)}
+.fact{display:grid;gap:var(--space-2);padding:var(--space-6) 0;border-bottom:1px solid var(--border)}
+.fact h3{font-size:var(--fs-18);font-weight:500}
+.fact p{color:var(--text-2);max-width:48ch}
+@media (min-width:768px){.fact{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--space-8)}}
+
+.final{background:var(--surface);border-block:1px solid var(--border)}
+.final .box{display:grid;gap:var(--space-8);align-items:end}
+.final h2{max-width:20ch}
+.final .reassure{font-size:var(--fs-14);color:var(--text-2);margin-top:var(--space-4)}
+.final .cta{margin-top:0}
+@media (min-width:768px){.final .box{grid-template-columns:1fr auto}}
+
+footer{padding-block:var(--space-16) var(--space-8)}
+.foot{display:grid;gap:var(--space-8)}
+.foot h2{font-size:var(--fs-12);font-family:var(--font-mono);color:var(--text-2);font-weight:500}
+.foot ul{margin-top:var(--space-3);display:grid;gap:var(--space-1)}
+.foot ul a{font-size:var(--fs-14);color:var(--text-2);text-decoration:none;display:inline-block;padding:var(--space-1) 0;transition:color var(--dur-fast) var(--ease)}
+.foot ul a:hover{color:var(--text)}
+.foot .brand p{font-size:var(--fs-14);color:var(--text-2);max-width:28ch;margin-top:var(--space-3)}
+.legal{margin-top:var(--space-12);font-size:var(--fs-12);color:var(--text-3)}
+@media (min-width:768px){.foot{grid-template-columns:2fr 1fr 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.preview{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="Tidewatch home">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17V8M8.5 17V5M13 17V10M17.5 17V6M21 17v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M2 21h20" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>
+      Tidewatch
+    </a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#alerts">Alerts</a></li>
+      <li><a href="#status-page">Status pages</a></li>
+      <li><a href="#included">What is included</a></li>
+    </ul></nav>
+    <div class="actions"><a class="login" href="#">Log in</a><a class="btn btn-primary" href="#start">Start monitoring</a></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Uptime monitoring for web agencies</p>
+      <h1>Know a client site is down before the client does.</h1>
+      <p class="lead">Tidewatch watches every site you build or host, messages you when one stops answering, and gives each client a status page you can send them.</p>
+      <div class="cta"><a class="btn btn-primary" href="#start">Start monitoring</a><a class="btn btn-secondary" href="#alerts">See an alert</a></div>
+    </div>
+    <div>
+      <figure class="preview" aria-label="Example Tidewatch dashboard">
+        <div class="pv-head"><h2>Client sites</h2><span class="meta">Last 60 checks</span></div>
+        <ul>
+<li class="row"><div class="who"><span class="name">Harbor Bakery</span><span class="host">harborbakery.example</span></div><span class="tide" role="img" aria-label="Last 60 checks: all passed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="uptime">99.98%</span><span class="state ok"><span class="dot" aria-hidden="true"></span>Up</span></li>
+<li class="row"><div class="who"><span class="name">Northpine Dental</span><span class="host">northpine-dental.example</span></div><span class="tide" role="img" aria-label="Last 60 checks: all passed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="uptime">100%</span><span class="state ok"><span class="dot" aria-hidden="true"></span>Up</span></li>
+<li class="row is-down"><div class="who"><span class="name">Ledger &amp; Oak</span><span class="host">ledger-and-oak.example</span></div><span class="tide" role="img" aria-label="Last 60 checks: 2 failed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="dn"></i><i class="dn"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="uptime">99.71%</span><span class="state bad"><span class="dot" aria-hidden="true"></span>Down</span></li>
+<li class="row"><div class="who"><span class="name">Saltmarsh Yoga</span><span class="host">saltmarsh-yoga.example</span></div><span class="tide" role="img" aria-label="Last 60 checks: 1 failed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="dn"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="uptime">99.95%</span><span class="state ok"><span class="dot" aria-hidden="true"></span>Up</span></li>
+        </ul>
+        <div class="pv-foot"><span>1 site down since 09:42</span><span>4 sites monitored</span></div>
+      </figure>
+      <p class="sample">Sample data for illustration.</p>
+    </div>
+  </div>
+  <div class="wrap hero-end" aria-hidden="true"><div class="rule"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</section>
+
+<section class="s" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From a URL to a page your client can read.</h2>
+    <ol class="steps">
+      <li class="step"><h3>Add the sites</h3><p>Paste the address of each client site. Tidewatch starts checking right away.</p></li>
+      <li class="step"><h3>Choose who hears</h3><p>Send alerts to the people on your team who fix things.</p></li>
+      <li class="step"><h3>Share the status</h3><p>Give each client a status page with uptime and past incidents in plain words.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s tight" id="alerts">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Alerts</p>
+      <h2>The message says which site, since when, and what failed.</h2>
+      <p class="intro">An alert is only useful if you can act on it from your phone. Each one carries what you need to decide whether to fix it now or call the client.</p>
+      <ul class="list">
+        <li><span class="k">01</span><span><strong>Which site and which error</strong><span class="d">The address, the response, and the time the first check failed.</span></span></li>
+        <li><span class="k">02</span><span><strong>Recovery notice</strong><span class="d">A second message when the site answers again, with how long it was down.</span></span></li>
+        <li><span class="k">03</span><span><strong>Incident history</strong><span class="d">Every outage stays on record, so a monthly note to the client is a copy and paste.</span></span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="alert" role="group" aria-label="Example alert">
+        <div class="from"><span>Tidewatch alert</span><span>09:42</span></div>
+        <h3><span class="dot" aria-hidden="true"></span>Ledger &amp; Oak is down</h3>
+        <dl>
+          <dt>Address</dt><dd>ledger-and-oak.example</dd>
+          <dt>Failed</dt><dd>HTTP 503</dd>
+          <dt>Since</dt><dd>09:42, 2 checks</dd>
+        </dl>
+        <a class="btn btn-secondary" href="#">Open incident</a>
+      </div>
+      <p class="sample">Sample alert for illustration.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s tight" id="status-page">
+  <div class="wrap split flip">
+    <div>
+      <div class="status" role="group" aria-label="Example client status page">
+        <div class="banner"><span class="dot" aria-hidden="true"></span>All systems operational</div>
+        <div class="item"><div><span>Website</span><span class="mono">99.98% uptime</span></div><span class="tide" role="img" aria-label="Last 60 checks: all passed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="item"><div><span>Online shop</span><span class="mono">99.95% uptime</span></div><span class="tide" role="img" aria-label="Last 60 checks: 1 failed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="dn"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      </div>
+      <p class="sample">Sample status page for illustration.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Status pages</p>
+      <h2>Clients check a page instead of emailing you.</h2>
+      <p class="intro">Each client gets a page with the current state of their site and a record of past incidents.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s tight" id="included">
+  <div class="wrap">
+    <p class="eyebrow">What is included</p>
+    <h2>Made for the agency with forty small sites, not four hundred.</h2>
+    <div class="facts">
+      <div class="fact"><h3>Constant checks</h3><p>Every site is requested on a schedule, around the clock, weekends included.</p></div>
+      <div class="fact"><h3>One list for every client</h3><p>All sites sit in one view, with the ones that are down at the top.</p></div>
+      <div class="fact"><h3>Alerts to the right people</h3><p>Decide who receives which alerts, per client or for everything.</p></div>
+      <div class="fact"><h3>A status page per client</h3><p>Send the link once. It shows uptime and past incidents without you writing a thing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s final" id="start">
+  <div class="wrap box">
+    <div>
+      <h2>Add your first client site.</h2>
+      <p class="reassure">You only need the site address to begin.</p>
+    </div>
+    <div class="cta"><a class="btn btn-primary" href="#">Start monitoring</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand"><a class="logo" href="#" aria-label="Tidewatch home">Tidewatch</a><p>Uptime monitoring for small web agencies.</p></div>
+      <nav aria-label="Product"><h2>Product</h2><ul><li><a href="#how">How it works</a></li><li><a href="#alerts">Alerts</a></li><li><a href="#status-page">Status pages</a></li></ul></nav>
+      <nav aria-label="Company"><h2>Company</h2><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></nav>
+      <nav aria-label="Legal"><h2>Legal</h2><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></nav>
+    </div>
+    <p class="legal">&copy; 2026 Tidewatch</p>
+  </div>
+</footer>
+</body>
+</html>

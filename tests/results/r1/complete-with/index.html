@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewatch: uptime monitoring for the sites you look after</title>
+<meta name="description" content="Tidewatch checks every client site each minute and alerts you by email, SMS or Slack within 30 seconds of downtime. Status pages for clients and a weekly uptime report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* spacing */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --space-24: 96px; --space-32: 128px;
+  /* radius */
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 999px;
+  /* color: fog paper and ink navy */
+  --bg: #f4f7f7; --surface: #ffffff; --raised: #eaf0f0;
+  --text: #14232b; --text-2: #3f5058; --text-3: #566870;
+  --border: color-mix(in srgb, var(--text) 11%, transparent);
+  --border-strong: color-mix(in srgb, var(--text) 38%, transparent);
+  --accent: #0b6b63; --accent-hover: #095850; --accent-ink: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --up: #1c7448; --down: #a83a2d; --warn: #8a5d0a; --info: #2f5f8a;
+  --down-soft: color-mix(in srgb, var(--down) 9%, var(--surface));
+  --tick-up: color-mix(in srgb, var(--up) 70%, var(--surface));
+  --tick-down: var(--down);
+  --tick-warn: #c99a3a;
+  /* type */
+  --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fs-12: 0.8125rem; --fs-14: 0.9375rem; --fs-16: 1rem; --fs-18: 1.125rem;
+  --fs-22: 1.375rem; --fs-28: 1.75rem;
+  --fs-h1: clamp(2.25rem, 1.4rem + 3.6vw, 3.75rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  /* layout */
+  --container: 1160px; --gutter: 16px; --header-h: 64px; --reading: 36rem;
+  --section-y: var(--space-16);
+  /* depth + motion */
+  --shadow-raised: 0 1px 2px rgb(20 35 43 / 0.06), 0 4px 12px rgb(20 35 43 / 0.05);
+  --shadow-float: 0 2px 4px rgb(20 35 43 / 0.06), 0 18px 40px rgb(20 35 43 / 0.10);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms; --dur-base: 240ms; --dur-enter: 400ms;
+  --ring: 2px; --ring-offset: 2px; --hit: 44px;
+}
+@media (min-width: 768px) { :root { --gutter: 24px; --section-y: var(--space-24); } }
+@media (min-width: 1024px) { :root { --gutter: 32px; --section-y: var(--space-32); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + var(--space-4)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-ui); font-size: var(--fs-16); line-height: 1.6; font-weight: 400; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: var(--ring) solid var(--accent); outline-offset: var(--ring-offset); border-radius: var(--radius-sm); }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); }
+.eyebrow { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-3); margin-bottom: var(--space-3); }
+.h2 { font-size: var(--fs-h2); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; max-width: 24ch; }
+.lede { font-size: var(--fs-18); color: var(--text-2); max-width: var(--reading); margin-top: var(--space-4); }
+
+/* signature: the tide mark */
+.dot { position: relative; display: inline-block; width: 10px; height: 10px; border-radius: var(--radius-full); background: var(--up); flex: none; }
+.dot::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 1px solid var(--up); opacity: 0.4; }
+.dot--down { background: var(--down); }
+.dot--down::after { border-color: var(--down); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--hit); padding: var(--space-2) var(--space-6); border-radius: var(--radius-md); border: 1px solid transparent; font: 500 var(--fs-16)/1.2 var(--font-ui); text-decoration: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.btn:active { transform: scale(0.98); }
+.btn--primary { background: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: var(--accent-hover); }
+.btn--secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.btn--secondary:hover { background: var(--raised); }
+.btn--lg { min-height: 52px; padding-inline: var(--space-8); }
+.btn--block { width: 100%; }
+.btn[aria-disabled="true"], .btn:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+.link { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color var(--dur-fast) var(--ease); }
+.link:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
+
+.skip { position: absolute; left: var(--space-4); top: -100px; background: var(--text); color: var(--bg); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); z-index: 20; }
+.skip:focus { top: var(--space-2); }
+
+/* header */
+.header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.header__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--header-h); }
+.logo { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 600; font-size: var(--fs-18); text-decoration: none; letter-spacing: -0.01em; min-height: var(--hit); }
+.nav { display: none; }
+.nav__list { display: flex; gap: var(--space-2); }
+.nav a { display: inline-flex; align-items: center; min-height: var(--hit); padding-inline: var(--space-3); color: var(--text-2); text-decoration: none; border-radius: var(--radius-md); transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+.nav a:hover { color: var(--text); background: var(--raised); }
+.header__actions { display: flex; align-items: center; gap: var(--space-2); }
+.header__login { display: none; }
+.menu-btn { display: inline-flex; align-items: center; justify-content: center; min-width: var(--hit); min-height: var(--hit); background: transparent; border: 1px solid var(--border-strong); border-radius: var(--radius-md); color: var(--text); cursor: pointer; transition: background-color var(--dur-fast) var(--ease); }
+.menu-btn:hover { background: var(--raised); }
+.menu-btn svg { width: 20px; height: 20px; }
+.mobile-nav { border-top: 1px solid var(--border); background: var(--bg); }
+.mobile-nav[hidden] { display: none; }
+.mobile-nav a { display: flex; align-items: center; min-height: var(--hit); text-decoration: none; color: var(--text); border-bottom: 1px solid var(--border); }
+.mobile-nav li:last-child a { border-bottom: 0; }
+@media (min-width: 900px) {
+  .nav { display: block; }
+  .header__login { display: inline-flex; }
+  .menu-btn, .mobile-nav { display: none !important; }
+}
+
+/* hero */
+.hero { padding-top: var(--space-12); padding-bottom: 0; overflow: hidden; }
+.hero__grid { display: grid; gap: var(--space-12); }
+.hero h1 { font-size: var(--fs-h1); line-height: 1.08; font-weight: 500; letter-spacing: -0.025em; max-width: 16ch; }
+.hero .lede { margin-top: var(--space-6); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.hero__note { margin-top: var(--space-4); color: var(--text-3); font-size: var(--fs-14); }
+.hero__visual { min-width: 0; }
+@media (min-width: 1024px) {
+  .hero { padding-top: var(--space-16); }
+  .hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--space-12); }
+  .hero__visual { margin-right: calc(var(--gutter) * -1.5); }
+}
+
+/* status page preview */
+.statuswin { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-float); overflow: hidden; }
+.statuswin__bar { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); background: var(--raised); }
+.statuswin__url { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-1) var(--space-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.statuswin__body { padding: var(--space-6); }
+.statuswin__head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--down-soft); border: 1px solid var(--border); border-radius: var(--radius-md); font-weight: 500; font-size: var(--fs-14); }
+.statuswin__head span.when { margin-left: auto; color: var(--text-2); font-weight: 400; font-family: var(--font-mono); font-size: var(--fs-12); }
+.svc { padding-block: var(--space-4); border-bottom: 1px solid var(--border); }
+.svc:last-of-type { border-bottom: 0; }
+.svc__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--fs-14); margin-bottom: var(--space-2); }
+.svc__name { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 500; min-width: 0; }
+.svc__state { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-2); white-space: nowrap; }
+.ticks { display: flex; gap: 2px; height: 28px; align-items: stretch; }
+.ticks i { flex: 1; min-width: 0; border-radius: 1px; background: var(--tick-up); }
+.ticks i.d { background: var(--tick-down); }
+.ticks i.w { background: var(--tick-warn); }
+.statuswin__foot { display: flex; justify-content: space-between; gap: var(--space-3); font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-3); margin-top: var(--space-2); }
+.alert-log { margin-top: var(--space-4); border-top: 1px solid var(--border); padding-top: var(--space-4); display: grid; gap: var(--space-2); font-size: var(--fs-14); }
+.alert-log__title { font-size: var(--fs-12); color: var(--text-3); font-family: var(--font-mono); }
+.alert-log li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); color: var(--text-2); }
+.alert-log time { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-3); padding-top: 2px; }
+.hero__visual .statuswin { transform: translateY(0); }
+@media (min-width: 1024px) { .hero__visual .statuswin { margin-bottom: calc(var(--space-12) * -1); } }
+@media (max-width: 480px) { .statuswin__body { padding: var(--space-4); } .ticks i:nth-child(-n+30) { display: none; } }
+
+/* how it works */
+.steps { display: grid; gap: var(--space-8); margin-top: var(--space-12); counter-reset: step; }
+.step { position: relative; padding-top: var(--space-6); border-top: 1px solid var(--border-strong); }
+.step__n { font-family: var(--font-mono); font-size: var(--fs-14); color: var(--accent); margin-bottom: var(--space-3); display: block; font-weight: 500; }
+.step h3 { font-size: var(--fs-22); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+.step p { color: var(--text-2); margin-top: var(--space-2); max-width: 32ch; }
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); gap: var(--space-8); } }
+.how { padding-top: calc(var(--section-y) + var(--space-8)); }
+
+/* features: asymmetric list, not a card grid */
+.features { background: var(--surface); border-block: 1px solid var(--border); }
+.features__layout { display: grid; gap: var(--space-12); }
+.feature-list { display: grid; }
+.feature { display: grid; gap: var(--space-2); padding-block: var(--space-6); border-top: 1px solid var(--border); }
+.feature:first-child { border-top: 0; padding-top: 0; }
+.feature h3 { font-size: var(--fs-18); font-weight: 600; line-height: 1.3; }
+.feature p { color: var(--text-2); max-width: 52ch; }
+.channels { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-12); padding: var(--space-1) var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-full); color: var(--text-2); }
+@media (min-width: 900px) {
+  .features__layout { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-16); }
+  .features__intro { position: sticky; top: calc(var(--header-h) + var(--space-8)); align-self: start; }
+  .feature { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: var(--space-8); }
+  .feature .channels { grid-column: 2; }
+}
+.report { margin-top: var(--space-4); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-4); font-size: var(--fs-14); max-width: 28rem; }
+.report__row { display: flex; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-2); border-bottom: 1px solid var(--border); }
+.report__row:last-child { border-bottom: 0; }
+.report__row dt { color: var(--text-2); }
+.report__row dd { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+
+/* pricing */
+.pricing__grid { display: grid; gap: var(--space-4); margin-top: var(--space-12); align-items: stretch; }
+.plan { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: var(--space-8) var(--space-6); box-shadow: var(--shadow-raised); }
+.plan--rec { border: 2px solid var(--accent); padding: calc(var(--space-8) - 1px) calc(var(--space-6) - 1px); }
+.plan__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--space-8); }
+.plan h3 { font-size: var(--fs-18); font-weight: 600; }
+.plan__tag { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius-full); padding: 2px var(--space-3); }
+.plan__price { display: flex; align-items: baseline; gap: var(--space-2); margin-top: var(--space-4); }
+.plan__amount { font-size: 3rem; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.plan__per { color: var(--text-2); }
+.plan__monitors { margin-top: var(--space-2); color: var(--text-2); }
+.plan__list { margin-block: var(--space-6) var(--space-8); display: grid; gap: var(--space-3); border-top: 1px solid var(--border); padding-top: var(--space-6); flex: 1; align-content: start; }
+.plan__list li { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--fs-14); color: var(--text); }
+.plan__list svg { width: 16px; height: 16px; margin-top: var(--space-1); flex: none; color: var(--accent); }
+.pricing__note { margin-top: var(--space-6); color: var(--text-3); font-size: var(--fs-14); }
+@media (min-width: 900px) { .pricing__grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); } }
+
+/* faq */
+.faq__layout { display: grid; gap: var(--space-8); }
+.faq__list { border-top: 1px solid var(--border-strong); }
+.faq details { border-bottom: 1px solid var(--border-strong); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--space-16); padding-block: var(--space-4); font-size: var(--fs-18); font-weight: 500; cursor: pointer; list-style: none; transition: color var(--dur-fast) var(--ease); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--accent); }
+.faq summary svg { width: 20px; height: 20px; flex: none; transition: transform var(--dur-base) var(--ease); }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq .answer { padding-bottom: var(--space-6); color: var(--text-2); max-width: 60ch; }
+@media (min-width: 900px) { .faq__layout { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-16); } }
+
+/* final cta */
+.cta { padding-block: 0 var(--section-y); }
+.cta__panel { background: var(--text); color: var(--bg); border-radius: var(--radius-xl); padding: var(--space-12) var(--space-6); display: grid; gap: var(--space-8); }
+.cta h2 { font-size: var(--fs-h2); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; max-width: 20ch; }
+.cta p { margin-top: var(--space-3); color: color-mix(in srgb, var(--bg) 78%, transparent); }
+.cta .btn--primary { background: var(--bg); color: var(--text); }
+.cta .btn--primary:hover { background: var(--raised); }
+.cta :focus-visible { outline-color: var(--bg); }
+.cta__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+@media (min-width: 768px) { .cta__panel { padding: var(--space-16) var(--space-12); grid-template-columns: 1fr auto; align-items: center; } }
+
+/* footer */
+.footer { border-top: 1px solid var(--border); padding-block: var(--space-12) var(--space-8); font-size: var(--fs-14); color: var(--text-2); }
+.footer__grid { display: grid; gap: var(--space-8); }
+.footer__brand p { margin-top: var(--space-3); max-width: 28ch; color: var(--text-3); }
+.footer h2 { font-size: var(--fs-12); font-family: var(--font-mono); color: var(--text-3); font-weight: 400; margin-bottom: var(--space-3); }
+.footer li a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: none; color: var(--text-2); transition: color var(--dur-fast) var(--ease); }
+.footer li a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.footer__links { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-8); }
+.footer__legal { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); color: var(--text-3); }
+@media (min-width: 768px) { .footer__grid { grid-template-columns: 1fr 2fr; } .footer__links { grid-template-columns: repeat(3, 1fr); } }
+
+/* entrance: one, on load */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__visual .statuswin { animation: rise var(--dur-enter) var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="header">
+  <div class="container header__row">
+    <a class="logo" href="#top" aria-label="Tidewatch home"><span class="dot" aria-hidden="true"></span>Tidewatch</a>
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <a class="link header__login btn" href="#login" style="color:var(--text-2)">Log in</a>
+      <a class="btn btn--primary" href="#start">Start free trial</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <ul class="container">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#login">Log in</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1>Know a client site is down before the client does</h1>
+      <p class="lede">Tidewatch checks every site you look after once a minute and alerts you by email, SMS or Slack within 30 seconds of downtime.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg" href="#start">Start free trial</a>
+        <a class="btn btn--secondary btn--lg" href="#pricing">See pricing</a>
+      </div>
+      <p class="hero__note">Built for developers and agencies with 5 to 50 client sites.</p>
+    </div>
+    <div class="hero__visual">
+      <figure class="statuswin" aria-label="Example of a Tidewatch public status page with sample data">
+        <div class="statuswin__bar">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="statuswin__url">status.larkandfinch.studio</span>
+        </div>
+        <div class="statuswin__body">
+          <div class="statuswin__head"><span class="dot dot--down" aria-hidden="true"></span>Checkout is down on one site<span class="when">since 14:02</span></div>
+          <div class="svc">
+            <div class="svc__top"><span class="svc__name"><span class="dot" aria-hidden="true"></span>harborbakery.example</span><span class="svc__state num">99.98% up</span></div>
+            <div class="ticks" data-ticks="up" aria-hidden="true"></div>
+          </div>
+          <div class="svc">
+            <div class="svc__top"><span class="svc__name"><span class="dot dot--down" aria-hidden="true"></span>nordic-tiles.example/checkout</span><span class="svc__state num">Down 6 min</span></div>
+            <div class="ticks" data-ticks="down" aria-hidden="true"></div>
+          </div>
+          <div class="svc">
+            <div class="svc__top"><span class="svc__name"><span class="dot" aria-hidden="true"></span>pellegrino-law.example</span><span class="svc__state num">99.91% up</span></div>
+            <div class="ticks" data-ticks="warn" aria-hidden="true"></div>
+          </div>
+          <div class="statuswin__foot"><span>90 days ago</span><span>Today</span></div>
+          <div class="alert-log">
+            <p class="alert-log__title">Alert log</p>
+            <ul>
+              <li><time datetime="14:02:12">14:02:12</time><span>nordic-tiles.example/checkout returned 502. Third check failed.</span></li>
+              <li><time datetime="14:02:31">14:02:31</time><span>Alert sent to Slack #client-sites and by SMS (19 seconds after the first failed check).</span></li>
+            </ul>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section how" id="how" aria-labelledby="how-title">
+  <div class="container">
+    <p class="eyebrow">How it works</p>
+    <h2 class="h2" id="how-title">Set up in an afternoon, then forget about it</h2>
+    <ol class="steps">
+      <li class="step">
+        <span class="step__n">01</span>
+        <h3>Add your sites</h3>
+        <p>Paste a URL for each client site. Tidewatch starts checking it every minute.</p>
+      </li>
+      <li class="step">
+        <span class="step__n">02</span>
+        <h3>Choose where alerts go</h3>
+        <p>Pick email, SMS or Slack for each site. Downtime reaches you within 30 seconds.</p>
+      </li>
+      <li class="step">
+        <span class="step__n">03</span>
+        <h3>Share the status page</h3>
+        <p>Send clients a public status page link. Each Monday you get a weekly uptime report.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section features" id="features" aria-labelledby="features-title">
+  <div class="container features__layout">
+    <div class="features__intro">
+      <p class="eyebrow">Features</p>
+      <h2 class="h2" id="features-title">Everything a client asks you after an outage</h2>
+      <p class="lede">Tidewatch covers the three things you are asked: did you know, is it back, and how has it been this month.</p>
+    </div>
+    <div class="feature-list">
+      <article class="feature">
+        <h3>Checks every minute</h3>
+        <p>Every monitor is checked once a minute, all day, so short outages do not slip between checks.</p>
+      </article>
+      <article class="feature">
+        <h3>Alerts within 30 seconds</h3>
+        <p>When a check fails, you hear about it on the channel you chose within 30 seconds.</p>
+        <div class="channels" aria-label="Alert channels">
+          <span class="chip">Email</span><span class="chip">SMS</span><span class="chip">Slack</span>
+        </div>
+      </article>
+      <article class="feature">
+        <h3>Public status pages</h3>
+        <p>Give each client a page that shows current status and recent history, so they can check it themselves instead of messaging you.</p>
+      </article>
+      <article class="feature">
+        <h3>Weekly uptime report</h3>
+        <p>One summary a week with uptime per site, ready to forward to clients.</p>
+        <dl class="report" aria-label="Sample weekly report with invented data">
+          <div class="report__row"><dt>harborbakery.example</dt><dd>100%</dd></div>
+          <div class="report__row"><dt>pellegrino-law.example</dt><dd>99.94%</dd></div>
+          <div class="report__row"><dt>nordic-tiles.example</dt><dd>99.71%</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <p class="eyebrow">Pricing</p>
+    <h2 class="h2" id="pricing-title">Pay for the number of sites you watch</h2>
+    <p class="lede">Every plan includes alerts within 30 seconds and public status pages.</p>
+    <div class="pricing__grid">
+      <article class="plan" aria-labelledby="plan-starter">
+        <div class="plan__head"><h3 id="plan-starter">Starter</h3></div>
+        <p class="plan__price"><span class="plan__amount">$9</span><span class="plan__per">per month</span></p>
+        <p class="plan__monitors">10 monitors</p>
+        <ul class="plan__list">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Alerts within 30 seconds</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Public status pages</li>
+        </ul>
+        <a class="btn btn--secondary btn--block" href="#start" aria-label="Start free trial on Starter">Start free trial</a>
+      </article>
+      <article class="plan plan--rec" aria-labelledby="plan-studio">
+        <div class="plan__head"><h3 id="plan-studio">Studio</h3><span class="plan__tag">Recommended</span></div>
+        <p class="plan__price"><span class="plan__amount">$29</span><span class="plan__per">per month</span></p>
+        <p class="plan__monitors">50 monitors</p>
+        <ul class="plan__list">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Alerts within 30 seconds</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Public status pages</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="#start" aria-label="Start free trial on Studio">Start free trial</a>
+      </article>
+      <article class="plan" aria-labelledby="plan-agency">
+        <div class="plan__head"><h3 id="plan-agency">Agency</h3></div>
+        <p class="plan__price"><span class="plan__amount">$79</span><span class="plan__per">per month</span></p>
+        <p class="plan__monitors">200 monitors</p>
+        <ul class="plan__list">
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Alerts within 30 seconds</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Public status pages</li>
+        </ul>
+        <a class="btn btn--secondary btn--block" href="#start" aria-label="Start free trial on Agency">Start free trial</a>
+      </article>
+    </div>
+    <p class="pricing__note">Prices in US dollars, billed monthly.</p>
+  </div>
+</section>
+
+<section class="section faq" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="container faq__layout">
+    <div>
+      <p class="eyebrow">FAQ</p>
+      <h2 class="h2" id="faq-title">Questions before you start</h2>
+    </div>
+    <div class="faq__list">
+      <details>
+        <summary>How fast will I know a site is down?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+        <p class="answer">Tidewatch checks each site every minute and sends an alert within 30 seconds of downtime, by email, SMS or Slack, whichever you set for that site.</p>
+      </details>
+      <details>
+        <summary>Can my clients see the status of their site?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+        <p class="answer">Yes. Every plan includes public status pages. Send the link to your client and they can see current status and recent history without asking you.</p>
+      </details>
+      <details>
+        <summary>What is in the weekly uptime report?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></summary>
+        <p class="answer">A weekly summary of how each monitored site performed, so you can review the week or pass it on to a client.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="start" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta__panel">
+      <div>
+        <h2 id="cta-title">Start watching your client sites today</h2>
+        <p>Add your first site in a few minutes. Alerts within 30 seconds are on every plan.</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--primary btn--lg" href="#pricing">Start free trial</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="#top" aria-label="Tidewatch home"><span class="dot" aria-hidden="true"></span>Tidewatch</a>
+        <p>Uptime monitoring for the sites you look after.</p>
+      </div>
+      <div class="footer__links">
+        <nav aria-labelledby="f-product"><h2 id="f-product">Product</h2>
+          <ul><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li></ul>
+        </nav>
+        <nav aria-labelledby="f-help"><h2 id="f-help">Help</h2>
+          <ul><li><a href="#faq">FAQ</a></li><li><a href="mailto:support@tidewatch.example">Contact support</a></li></ul>
+        </nav>
+        <nav aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2>
+          <ul><li><a href="#terms">Terms</a></li><li><a href="#privacy">Privacy</a></li></ul>
+        </nav>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>&copy; 2026 Tidewatch</span>
+      <span>support@tidewatch.example</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('mobile-nav');
+  function setOpen(open) {
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) { menu.removeAttribute('hidden'); } else { menu.setAttribute('hidden', ''); }
+  }
+  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+  });
+
+  // Sample 90-day tick bars for the preview (invented data)
+  var marks = { up: { 41: 'w' }, down: { 17: 'w', 89: 'd' }, warn: { 8: 'w', 33: 'd', 58: 'w', 71: 'w' } };
+  document.querySelectorAll('[data-ticks]').forEach(function (el) {
+    var m = marks[el.getAttribute('data-ticks')] || {};
+    var html = '';
+    for (var i = 0; i < 90; i++) { html += '<i' + (m[i] ? ' class="' + m[i] + '"' : '') + '></i>'; }
+    el.innerHTML = html;
+  });
+})();
+</script>
+</body>
+</html>
