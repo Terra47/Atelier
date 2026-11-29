@@ -1,0 +1,13 @@
+{
+  "name": "atelier-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Atelier: an agent skill for professional front-ends. This package only holds the tests and tools.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/verify.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "shoot": "node scripts/shoot.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
