@@ -5,6 +5,7 @@
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -25,9 +26,16 @@ const bin = CANDIDATES.find((b) => fs.existsSync(b));
 if (!bin) { console.error('No Edge or Chrome found. Set BROWSER_BIN.'); process.exit(2); }
 const url = pathToFileURL(path.resolve(file)).href;
 
-[['desktop', 1440, heights[0]], ['mobile', 390, heights[1] ?? heights[0]]].forEach(([name, w, h]) => {
+// Headless Edge and Chrome refuse windows narrower than about 500px, so the 390px view is the page
+// inside a 390px iframe, which gives the page a true 390px viewport for its media queries.
+const wrapper = path.join(os.tmpdir(), `atelier-shoot-${process.pid}.html`);
+const mobileH = heights[1] ?? heights[0];
+fs.writeFileSync(wrapper, `<!doctype html><body style="margin:0;background:#9a9a9a"><iframe src="${url}" style="width:390px;height:${mobileH}px;border:0;background:#fff;display:block"></iframe>`);
+
+[['desktop', 1440, heights[0], url], ['mobile', 500, mobileH, pathToFileURL(wrapper).href]].forEach(([name, w, h, target]) => {
   const out = path.resolve(`${prefix}-${name}.png`);
   execFileSync(bin, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-    '--virtual-time-budget=3000', `--window-size=${w},${h}`, `--screenshot=${out}`, url], { stdio: 'ignore' });
+    '--virtual-time-budget=3000', `--window-size=${w},${h}`, `--screenshot=${out}`, target], { stdio: 'ignore' });
   console.log(out);
 });
+fs.rmSync(wrapper, { force: true });

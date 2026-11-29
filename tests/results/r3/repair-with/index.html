@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowAI</title>
+<style>
+  :root {
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+    --radius-md: 8px; --radius-lg: 12px;
+    --bg: #14121c; --surface: #1c1928; --raised: #242034;
+    --text: #ece9f5; --text-2: #b4aec4; --text-3: #8a849b;
+    --border: color-mix(in srgb, var(--text) 10%, transparent);
+    --accent: #7c3aed; --accent-hover: #6d28d9; --accent-active: #5b21b6; --accent-ink: #ffffff; --accent-icon: #a78bfa;
+    --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 150ms;
+    --gutter: 16px;
+  }
+  @media (min-width: 768px) { :root { --gutter: 32px; } }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-ui); font-size: 16px; line-height: 1.6; background: var(--bg); color: var(--text); }
+  .container { max-width: 1120px; margin: 0 auto; padding-inline: var(--gutter); }
+
+  a, button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  .nav { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .logo { font-weight: 500; font-size: 18px; color: var(--text); text-decoration: none; }
+  .nav-link { color: var(--text-2); text-decoration: none; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+  .nav-link:hover { color: var(--text); background-color: var(--surface); }
+
+  .hero { padding-block: var(--space-16) var(--space-24); max-width: 760px; }
+  h1 { margin: 0 0 var(--space-4); font-size: clamp(36px, 6vw, 56px); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+  .lead { margin: 0 0 var(--space-8); max-width: 60ch; color: var(--text-2); font-size: 18px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--space-3) var(--space-6); border: 1px solid transparent; border-radius: var(--radius-md); font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  .btn-primary { background-color: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background-color: var(--accent-hover); }
+  .btn-primary:active { background-color: var(--accent-active); }
+  .btn-secondary { background-color: transparent; color: var(--text); border-color: var(--border); }
+  .btn-secondary:hover { background-color: var(--surface); }
+  .btn-secondary:active { background-color: var(--raised); }
+  .btn-text { background: transparent; color: var(--text-2); padding-inline: var(--space-3); }
+  .btn-text:hover { color: var(--text); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+
+  .features { display: grid; grid-template-columns: 1fr; gap: var(--space-4); padding-bottom: var(--space-24); }
+  @media (min-width: 768px) { .features { grid-template-columns: repeat(3, 1fr); } }
+  .card { padding: var(--space-6); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  .card svg { width: 24px; height: 24px; margin-bottom: var(--space-4); stroke: var(--accent-icon); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 var(--space-2); font-size: 18px; font-weight: 500; line-height: 1.25; }
+  .card p { margin: 0; color: var(--text-2); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<header class="container nav">
+  <a class="logo" href="/">FlowAI</a>
+  <a class="nav-link" href="/login">Log in</a>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Automate the busywork in your workflow</h1>
+    <p class="lead">FlowAI introduces version 2.0: describe a repetitive task once and let it run for your team.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/signup">Get started</a>
+      <a class="btn btn-secondary" href="/demo">Watch demo</a>
+      <a class="btn btn-text" href="/pricing">Pricing</a>
+    </div>
+  </section>
+
+  <section class="features" aria-label="Features">
+    <div class="card">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>
+      <h3>Fast</h3>
+      <p>Set up a workflow in minutes and see it run right away.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <h3>Secure</h3>
+      <p>Control who on your team can view, edit and run each workflow.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg>
+      <h3>Growth</h3>
+      <p>Take on more work without adding manual steps as your team grows.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

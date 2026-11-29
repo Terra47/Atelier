@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowAI</title>
+<meta name="description" content="FlowAI runs the repeated steps of your team's workflows with AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* space */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --space-24: 96px; --space-32: 128px;
+  /* radius */
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+  /* color: ink tinted toward violet, one accent */
+  --bg: #0e0e13; --surface: #14141b; --raised: #1a1a23;
+  --text: #ececf2; --text-2: #a8a8b8; --text-3: #8a8a9c;
+  --border: color-mix(in srgb, var(--text) 10%, transparent);
+  --border-strong: color-mix(in srgb, var(--text) 18%, transparent);
+  --accent: #7c3aed; --accent-hover: #6d28d9; --accent-ink: #ffffff;
+  --accent-text: #b79cff;
+  --ok: #6fbf9a;
+  /* type */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --fs-12: 0.75rem; --fs-14: 0.875rem; --fs-16: 1rem; --fs-18: 1.125rem; --fs-22: 1.375rem;
+  --fs-display: clamp(2.25rem, 1.2rem + 3.6vw, 3.5rem);
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms; --dur-enter: 400ms;
+  --container: 1160px; --gutter: 16px;
+}
+@media (min-width: 768px) { :root { --gutter: 24px; } }
+@media (min-width: 1024px) { :root { --gutter: 32px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-ui); font-size: var(--fs-16); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
+
+.skip { position: absolute; left: var(--space-4); top: -64px; background: var(--raised); color: var(--text); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); z-index: 10; }
+.skip:focus-visible { top: var(--space-2); }
+
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 48px; padding: 0 var(--space-6); border-radius: var(--radius-md);
+  font: 500 var(--fs-16)/1 var(--font-ui); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.btn:active { transform: scale(0.98); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+.btn-secondary:hover { background: var(--raised); }
+.btn-compact { height: 40px; padding: 0 var(--space-4); font-size: var(--fs-14); }
+.link { color: var(--text-2); text-decoration: none; font-size: var(--fs-14); font-weight: 500; padding: var(--space-2) 0; transition: color var(--dur-fast) var(--ease); }
+.link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+
+/* nav */
+.nav { border-bottom: 1px solid var(--border); }
+.nav-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
+.logo { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 500; font-size: var(--fs-18); text-decoration: none; letter-spacing: 0; }
+.logo-mark { width: 20px; height: 20px; color: var(--accent-text); }
+.nav-links { display: flex; align-items: center; gap: var(--space-6); }
+
+/* hero */
+.hero { padding: var(--space-16) 0 var(--space-24); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); font: 400 var(--fs-14)/1.4 var(--font-mono); color: var(--text-2); margin-bottom: var(--space-6); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+h1 { font-size: var(--fs-display); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; max-width: 14ch; }
+.lead { margin-top: var(--space-6); color: var(--text-2); font-size: var(--fs-18); max-width: 36rem; }
+.actions { margin-top: var(--space-8); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.hero-link { margin-left: var(--space-3); }
+.hero-enter { animation: rise var(--dur-enter) var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* run preview (code-drawn product moment) */
+.run { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: 0 8px 32px rgba(0,0,0,.35); overflow: hidden; }
+.run-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--border); }
+.run-title { font-weight: 500; font-size: var(--fs-16); }
+.run-meta { font: 400 var(--fs-12)/1.4 var(--font-mono); color: var(--text-3); }
+.steps { list-style: none; margin: 0; padding: var(--space-2) var(--space-6); }
+.step { position: relative; display: grid; grid-template-columns: 24px 1fr auto; gap: var(--space-4); align-items: center; min-height: 64px; padding: var(--space-3) 0; }
+.step + .step { border-top: 1px solid var(--border); }
+.step-n { font: 500 var(--fs-12)/1 var(--font-mono); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.step-name { font-size: var(--fs-14); font-weight: 500; }
+.step-desc { display: block; font-size: var(--fs-14); color: var(--text-2); font-weight: 400; }
+.status { display: inline-flex; align-items: center; gap: var(--space-2); font: 400 var(--fs-12)/1 var(--font-mono); color: var(--text-2); white-space: nowrap; }
+.status .dot { width: 8px; height: 8px; }
+.status.wait .dot { background: transparent; border: 1.5px solid var(--text-3); }
+.status.now .dot { background: var(--accent-text); }
+.run-foot { padding: var(--space-3) var(--space-6); border-top: 1px solid var(--border); font: 400 var(--fs-12)/1.4 var(--font-mono); color: var(--text-3); }
+
+/* features */
+.features { padding: 0 0 var(--space-32); }
+.section-label { font: 400 var(--fs-14)/1.4 var(--font-mono); color: var(--text-2); margin-bottom: var(--space-8); }
+.feature-grid { display: grid; gap: var(--space-8); }
+.feature { border-top: 1px solid var(--border-strong); padding-top: var(--space-6); }
+.feature-icon { width: 20px; height: 20px; color: var(--accent-text); margin-bottom: var(--space-4); }
+.feature h2 { font-size: var(--fs-22); font-weight: 500; line-height: 1.25; margin-bottom: var(--space-3); }
+.feature p { color: var(--text-2); max-width: 32ch; }
+
+.foot { border-top: 1px solid var(--border); padding: var(--space-8) 0; color: var(--text-3); font-size: var(--fs-14); }
+
+@media (min-width: 768px) {
+  .hero { padding: var(--space-24) 0 var(--space-32); }
+  .feature-grid { grid-template-columns: repeat(3, 1fr); gap: var(--space-12); }
+}
+@media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-16); }
+}
+@media (max-width: 479px) {
+  .step { grid-template-columns: 24px 1fr; }
+  .step .status { grid-column: 2; }
+  .actions .btn-primary, .actions .btn-secondary { flex: 1 1 100%; }
+  .hero-link { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter { animation: none; }
+  .btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#" aria-label="FlowAI home">
+      <svg class="logo-mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="10" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="16" cy="15" r="2"/><path d="M6 10h3c2 0 2-5 5-5M9 10c2 0 2 5 5 5"/></svg>
+      FlowAI
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="link" href="#pricing">Pricing</a>
+      <a class="btn btn-secondary btn-compact" href="#login">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-enter">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>FlowAI 2.0</p>
+        <h1>Workflows that run themselves</h1>
+        <p class="lead">FlowAI takes the repeated steps out of your team's day, so people spend their time on the work that needs them.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#start">Get started</a>
+          <a class="btn btn-secondary" href="#demo">Watch demo</a>
+        </div>
+      </div>
+
+      <figure class="run hero-enter" style="margin:0" aria-label="Sample workflow run: Weekly team report">
+        <div class="run-head">
+          <span class="run-title">Weekly team report</span>
+          <span class="run-meta">Run 18 · Mon 09:00</span>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-n">01</span>
+            <span class="step-name">Collect updates<span class="step-desc">Four team channels, last 7 days</span></span>
+            <span class="status"><span class="dot" aria-hidden="true"></span>Done 09:00</span>
+          </li>
+          <li class="step">
+            <span class="step-n">02</span>
+            <span class="step-name">Draft summary<span class="step-desc">Grouped by project, 320 words</span></span>
+            <span class="status"><span class="dot" aria-hidden="true"></span>Done 09:02</span>
+          </li>
+          <li class="step">
+            <span class="step-n">03</span>
+            <span class="step-name">Review<span class="step-desc">Waiting on Ana Costa</span></span>
+            <span class="status now"><span class="dot" aria-hidden="true"></span>In progress</span>
+          </li>
+          <li class="step">
+            <span class="step-n">04</span>
+            <span class="step-name">Send to team<span class="step-desc">Posts to #weekly after approval</span></span>
+            <span class="status wait"><span class="dot" aria-hidden="true"></span>Queued</span>
+          </li>
+        </ol>
+        <figcaption class="run-foot">Sample data for illustration</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="features" aria-labelledby="features-label">
+    <div class="container">
+      <p class="section-label" id="features-label">What you get</p>
+      <div class="feature-grid">
+        <article class="feature">
+          <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 4 11h5l-1 7 7-9h-5l1-7z"/></svg>
+          <h2>Fast</h2>
+          <p>Each step starts as soon as the one before it finishes, so work does not wait on hand-offs.</p>
+        </article>
+        <article class="feature">
+          <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <h2>Secure</h2>
+          <p>Each workflow reaches only the data you give it, and every run leaves a record you can check.</p>
+        </article>
+        <article class="feature">
+          <svg class="feature-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 14 5-5 3 3 7-7"/><path d="M12 5h5v5"/></svg>
+          <h2>Growth</h2>
+          <p>Start with one workflow and add more as your team grows. Each one is built the same way.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">FlowAI</div>
+</footer>
+</body>
+</html>
