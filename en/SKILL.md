@@ -17,6 +17,17 @@ Atelier makes an AI build front-ends the way a design studio does: it decides th
 
 If the mode is unclear, ask one question. If an existing UI is already good, say so and stop. Changing a good screen is a defect.
 
+## Size the work
+
+Match the effort to the request. Reading everything for a small job wastes the user's money.
+
+| Request | Read | Skip |
+| --- | --- | --- |
+| Small: one screen, one component, a few defects | This file and `foundations.md`. Add `audit.md` for Redesign and Repair. | The other references, unless a step needs one. Keep the direction card to five lines and keep it in the report instead of a separate file. |
+| Large: several pages, a new product, a full system | The full workflow below | Nothing |
+
+Keep the output lean: the smallest markup and CSS that carry the design. No unused tokens, components or sections.
+
 ## Workflow
 
 1. **Understand.** Say in one sentence what the user wants. Look at the screen or the code before judging it. Render it if you can.
@@ -24,7 +35,14 @@ If the mode is unclear, ask one question. If an existing UI is already good, say
 3. **Direction** (all modes). Fill the direction card from `references/direction.md`: product, audience, three concrete adjectives, four dials, palette, type, one signature detail. Show it to the user and wait for approval. Skip the wait only if the user said to just go ahead.
 4. **System.** Write the tokens as one file of CSS custom properties (or the project's own token format). Values come from `references/foundations.md`, moved by the dials. No value used in the build may live outside this file.
 5. **Build.** Work in this order and finish each layer across the whole screen before the next: structure and spacing, color, type, components, states, copy, visuals, motion. Use `references/components.md` and `references/layouts.md`.
-6. **Verify.** Run `node scripts/verify.mjs <path>` and fix everything it reports. Then render at 1440, 768 and 390 pixels wide and look at each. Use `references/accessibility.md` as the last gate.
+6. **Verify.** Run `node scripts/verify.mjs <path>` and fix everything it reports. Then render with `node scripts/shoot.mjs <file>` (or any browser) at 1440, 768 and 390 pixels wide and look at each image. The checker cannot see these, so look for them by eye:
+   - content cut off at an edge, or a half-visible line of text
+   - a block sitting alone with empty space around it
+   - an empty band taller than the section spacing
+   - both themes, when the page defines two
+   - headings that look thin, or text that looks crowded
+
+   Fix what you see, then use `references/accessibility.md` as the last gate.
 7. **Report.** Give the direction card, what changed per layer, the verify result, and what you could not check.
 
 Ask the user a question only when the answer changes the design. Group the questions in one message and offer a suggested answer for each.

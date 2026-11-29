@@ -17,6 +17,17 @@ Atelier hace que una IA construya front-ends como lo hace un estudio de diseño:
 
 Si el modo no está claro, haz una sola pregunta. Si una interfaz existente ya es buena, dilo y detente. Cambiar una pantalla buena es un defecto.
 
+## Dimensiona el trabajo
+
+Ajusta el esfuerzo a la solicitud. Leerlo todo para un trabajo pequeño desperdicia el dinero del usuario.
+
+| Solicitud | Leer | Omitir |
+| --- | --- | --- |
+| Pequeña: una pantalla, un componente, unos pocos defectos | Este archivo y `foundations.md`. Agrega `audit.md` en Rediseñar y Reparar. | Las demás referencias, salvo que un paso necesite alguna. Mantén la ficha de dirección en cinco líneas y déjala en el informe, no en un archivo aparte. |
+| Grande: varias páginas, un producto nuevo, un sistema completo | El flujo de trabajo completo de abajo | Nada |
+
+Mantén la salida ligera: el menor HTML y CSS que sostenga el diseño. Nada de tokens, componentes ni secciones sin uso.
+
 ## Flujo de trabajo
 
 1. **Entender.** Di en una frase qué quiere el usuario. Mira la pantalla o el código antes de juzgarlos. Renderízala si puedes.
@@ -24,7 +35,14 @@ Si el modo no está claro, haz una sola pregunta. Si una interfaz existente ya e
 3. **Dirección** (todos los modos). Completa la ficha de dirección de `references/direction.md`: producto, audiencia, tres adjetivos concretos, cuatro diales, paleta, tipografía, un detalle distintivo. Muéstrasela al usuario y espera su aprobación. Omite la espera solo si el usuario dijo que se siguiera adelante sin consultar.
 4. **Sistema.** Escribe los tokens en un único archivo de propiedades personalizadas de CSS (o en el formato de tokens del propio proyecto). Los valores salen de `references/foundations.md`, ajustados por los diales. Ningún valor usado en la construcción puede vivir fuera de este archivo.
 5. **Construir.** Trabaja en este orden y termina cada capa en toda la pantalla antes de pasar a la siguiente: estructura y espaciado, color, tipografía, componentes, estados, textos, recursos visuales, movimiento. Usa `references/components.md` y `references/layouts.md`.
-6. **Verificar.** Ejecuta `node scripts/verify.mjs <ruta>` y corrige todo lo que reporte. Luego renderiza con 1440, 768 y 390 píxeles de ancho y revisa cada resultado. Usa `references/accessibility.md` como última barrera.
+6. **Verificar.** Ejecuta `node scripts/verify.mjs <ruta>` y corrige todo lo que reporte. Luego renderiza con `node scripts/shoot.mjs <archivo>` (o cualquier navegador) con 1440, 768 y 390 píxeles de ancho y revisa cada imagen. El verificador no ve estas cosas, así que búscalas a simple vista:
+   - contenido cortado en un borde, o una línea de texto a medio ver
+   - un bloque solo, con espacio vacío alrededor
+   - una franja vacía más alta que el espaciado entre secciones
+   - ambos temas, cuando la página define dos
+   - títulos que se ven delgados, o texto que se ve apretado
+
+   Corrige lo que veas y usa `references/accessibility.md` como última barrera.
 7. **Informar.** Entrega la ficha de dirección, lo que cambió en cada capa, el resultado de la verificación y lo que no pudiste comprobar.
 
 Hazle una pregunta al usuario solo cuando la respuesta cambie el diseño. Agrupa las preguntas en un solo mensaje y ofrece una respuesta sugerida para cada una.

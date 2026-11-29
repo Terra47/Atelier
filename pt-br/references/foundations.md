@@ -43,6 +43,7 @@ Escala com razão de 1,2 (denso) a 1,333 (arejado): 12, 14, 16, 18, 22, 28, 36, 
 
 - Corpo 16 em páginas de conteúdo, 14 em apps densos. Altura de linha de 1,5 a 1,65 no corpo, de 1,1 a 1,25 em títulos.
 - Dois pesos, 400 e 500. Um terceiro (600) para ênfase rara. A hierarquia vem do tamanho e da cor.
+- O corpo é 400. Os títulos são 500. Um título em 400 serve só para texto de display de 56px ou mais, e o resultado deve ser conferido a olho, porque fontes sans-serif em 400 parecem finas.
 - Espaçamento entre letras 0 abaixo de 20px. Tracking apertado (-0.01 a -0.03em) somente em texto grande de destaque.
 - Algarismos tabulares para qualquer número que seja comparado ou alinhado.
 - Use `clamp()` para títulos fluidos. Carregue no máximo duas famílias, com `font-display: swap`.

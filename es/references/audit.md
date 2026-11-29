@@ -15,6 +15,7 @@ Enumera cada defecto indicando dónde se encuentra. Márcalo como P0 (rompe el u
 ## Tipografía
 
 - P1: Peso 800 o 900 en los títulos, o negrita en todas partes.
+- P1: Peso 300 o más ligero en el cuerpo o en los títulos, o títulos en 400 que se ven delgados para su tamaño.
 - P1: Etiquetas en mayúsculas con espaciado amplio usadas para etiquetas comunes.
 - P1: Espaciado de letras negativo en texto pequeño.
 - P1: Más de cuatro tamaños o tres pesos en una misma vista.
@@ -31,6 +32,8 @@ Enumera cada defecto indicando dónde se encuentra. Márcalo como P0 (rompe el u
 - P1: Todo centrado y apilado: titular, texto, botones, imagen.
 - P1: Una aplicación comprimida en una columna central angosta.
 - P0: Desplazamiento horizontal a 390px, elementos superpuestos, texto cortado.
+- P1: Una vista previa o tarjeta cortada en un borde, que muestra media línea de texto.
+- P1: Un bloque flotando solo junto a un espacio vacío, o una franja vacía más alta que el espaciado entre secciones.
 
 ## Íconos e imágenes
 

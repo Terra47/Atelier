@@ -13,6 +13,8 @@ Order that works for most products: hero, proof, how it works or features, detai
 - A visual that shows something true: the product in use, a real preview built in code, or an image from the product's world.
 - Prefer an asymmetric split (text on one side, visual on at least half the width) or text over a large product view. All-centered stacks are for short heroes with no visual.
 - The hero fills the first screen without a dead band. Let the product view run past the fold so the page invites a scroll.
+- A preview that bleeds past an edge bleeds on one side only and never cuts a line of text. Otherwise show the whole preview, with every row complete.
+- Every block belongs to a column or a row with a sibling. A small block with empty space around it either grows to fill its column or moves into the text column.
 
 **Rhythm**
 - Alternate section density and layout so the page does not repeat one card grid. Three equal columns are allowed once per page.

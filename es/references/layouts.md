@@ -13,6 +13,8 @@ Orden que funciona para la mayoría de los productos: hero, pruebas, cómo funci
 - Un recurso visual que muestre algo verdadero: el producto en uso, una vista previa real construida en código o una imagen del mundo del producto.
 - Prefiere una división asimétrica (texto en un lado, recurso visual ocupando al menos la mitad del ancho) o texto sobre una vista grande del producto. Las pilas totalmente centradas son para héroes cortos sin recurso visual.
 - El hero llena la primera pantalla sin una franja muerta. Deja que la vista del producto pase del pliegue para que la página invite a desplazarse.
+- Una vista previa que se sale por un borde lo hace solo por un lado y nunca corta una línea de texto. De lo contrario, muestra la vista previa completa, con cada fila entera.
+- Cada bloque pertenece a una columna o a una fila con un elemento hermano. Un bloque pequeño con espacio vacío alrededor o crece para llenar su columna o pasa a la columna de texto.
 
 **Ritmo**
 - Alterna la densidad y la composición de las secciones para que la página no repita una misma cuadrícula de tarjetas. Se permiten tres columnas iguales una vez por página.

@@ -17,6 +17,17 @@ O Atelier faz uma IA construir front-ends como um estúdio de design faz: decide
 
 Se o modo não estiver claro, faça uma pergunta. Se uma UI existente já for boa, diga isso e pare. Alterar uma tela boa é um defeito.
 
+## Dimensione o trabalho
+
+Ajuste o esforço ao pedido. Ler tudo para um trabalho pequeno desperdiça o dinheiro do usuário.
+
+| Pedido | Ler | Pular |
+| --- | --- | --- |
+| Pequeno: uma tela, um componente, alguns defeitos | Este arquivo e `foundations.md`. Acrescente `audit.md` em Redesenhar e Reparar. | As outras referências, a menos que uma etapa precise de alguma. Mantenha o cartão de direção em cinco linhas e deixe-o no relatório, não em um arquivo separado. |
+| Grande: várias páginas, um produto novo, um sistema completo | O fluxo de trabalho completo abaixo | Nada |
+
+Mantenha a saída enxuta: o menor HTML e CSS que sustente o design. Nada de tokens, componentes ou seções sem uso.
+
 ## Fluxo de trabalho
 
 1. **Entender.** Diga em uma frase o que o usuário quer. Olhe a tela ou o código antes de julgar. Renderize, se puder.
@@ -24,7 +35,14 @@ Se o modo não estiver claro, faça uma pergunta. Se uma UI existente já for bo
 3. **Direção** (todos os modos). Preencha o cartão de direção de `references/direction.md`: produto, público, três adjetivos concretos, quatro dials, paleta, tipografia, um detalhe de assinatura. Mostre ao usuário e espere a aprovação. Pule a espera somente se o usuário disse para seguir em frente.
 4. **Sistema.** Escreva os tokens em um único arquivo de propriedades personalizadas CSS (ou no formato de tokens do próprio projeto). Os valores vêm de `references/foundations.md`, ajustados pelos dials. Nenhum valor usado na construção pode ficar fora desse arquivo.
 5. **Construir.** Trabalhe nesta ordem e termine cada camada em toda a tela antes da próxima: estrutura e espaçamento, cor, tipografia, componentes, estados, texto, visuais, movimento. Use `references/components.md` e `references/layouts.md`.
-6. **Verificar.** Execute `node scripts/verify.mjs <caminho>` e corrija tudo o que ele apontar. Depois renderize com 1440, 768 e 390 pixels de largura e olhe cada resultado. Use `references/accessibility.md` como última barreira.
+6. **Verificar.** Execute `node scripts/verify.mjs <caminho>` e corrija tudo o que ele apontar. Depois renderize com `node scripts/shoot.mjs <arquivo>` (ou qualquer navegador) com 1440, 768 e 390 pixels de largura e olhe cada imagem. O verificador não enxerga estas coisas, então procure-as a olho:
+   - conteúdo cortado em uma borda, ou uma linha de texto meio visível
+   - um bloco sozinho, com espaço vazio ao redor
+   - uma faixa vazia mais alta que o espaçamento entre seções
+   - os dois temas, quando a página define dois
+   - títulos que parecem finos, ou texto que parece apertado
+
+   Corrija o que você vir e use `references/accessibility.md` como última barreira.
 7. **Relatar.** Entregue o cartão de direção, o que mudou por camada, o resultado da verificação e o que você não conseguiu checar.
 
 Faça uma pergunta ao usuário somente quando a resposta mudar o design. Reúna as perguntas em uma única mensagem e ofereça uma resposta sugerida para cada uma.

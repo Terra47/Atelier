@@ -43,6 +43,7 @@ Scale on a ratio of 1.2 (dense) to 1.333 (airy): 12, 14, 16, 18, 22, 28, 36, 48,
 
 - Body 16 on content pages, 14 in dense apps. Line height 1.5 to 1.65 for body, 1.1 to 1.25 for headings.
 - Two weights, 400 and 500. A third (600) for rare emphasis. Hierarchy comes from size and color.
+- Body is 400. Headings are 500. A 400 heading is only for display text of 56px or more, and the result must be checked by eye, because sans-serif faces at 400 look thin.
 - Letter spacing 0 below 20px. Tight tracking (-0.01 to -0.03em) only on large display text.
 - Tabular figures for any number that is compared or aligned.
 - Use `clamp()` for fluid headlines. Load at most two families, with `font-display: swap`.

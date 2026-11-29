@@ -15,6 +15,7 @@ List every defect with where it lives. Mark it P0 (breaks use or trust), P1 (cle
 ## Type
 
 - P1: Heading weight 800 or 900, or bold everywhere.
+- P1: Body or heading weight 300 or lighter, or 400 headings that look thin against their size.
 - P1: Uppercase labels with wide tracking used for ordinary labels.
 - P1: Negative letter spacing on small text.
 - P1: More than four sizes or three weights in one view.
@@ -31,6 +32,8 @@ List every defect with where it lives. Mark it P0 (breaks use or trust), P1 (cle
 - P1: Everything centered and stacked, headline, text, buttons, picture.
 - P1: An app squeezed into a narrow centered column.
 - P0: Horizontal scroll at 390px, overlapping elements, clipped text.
+- P1: A preview or card cut off at an edge, showing half a line of text.
+- P1: A block floating alone beside empty space, or an empty band taller than the section spacing.
 
 ## Icons and imagery
 

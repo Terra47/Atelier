@@ -43,6 +43,7 @@ Escala con una razón de 1,2 (denso) a 1,333 (aireado): 12, 14, 16, 18, 22, 28, 
 
 - Cuerpo de 16 en páginas de contenido, 14 en aplicaciones densas. Interlineado de 1,5 a 1,65 para el cuerpo, de 1,1 a 1,25 para los títulos.
 - Dos pesos, 400 y 500. Un tercero (600) para énfasis poco frecuentes. La jerarquía viene del tamaño y del color.
+- El cuerpo va en 400. Los títulos van en 500. Un título en 400 es solo para texto de display de 56px o más, y el resultado debe revisarse a simple vista, porque las tipografías sans-serif en 400 se ven delgadas.
 - Espaciado de letras 0 por debajo de 20px. Espaciado ajustado (-0,01 a -0,03em) solo en texto de display grande.
 - Cifras tabulares para todo número que se compare o se alinee.
 - Usa `clamp()` para titulares fluidos. Carga como máximo dos familias, con `font-display: swap`.

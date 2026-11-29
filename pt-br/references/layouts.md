@@ -13,6 +13,8 @@ Ordem que funciona para a maioria dos produtos: hero, prova, como funciona ou fu
 - Um visual que mostre algo verdadeiro: o produto em uso, uma prévia real construída em código ou uma imagem do mundo do produto.
 - Prefira uma divisão assimétrica (texto de um lado, visual ocupando pelo menos metade da largura) ou texto sobre uma visualização grande do produto. Pilhas totalmente centralizadas servem para heros curtos sem visual.
 - O hero preenche a primeira tela sem faixa morta. Deixe a visualização do produto passar da dobra para que a página convide à rolagem.
+- Uma visualização que sangra além de uma borda sangra somente em um lado e nunca corta uma linha de texto. Caso contrário, mostre a visualização inteira, com cada linha completa.
+- Todo bloco pertence a uma coluna ou a uma linha com um irmão. Um bloco pequeno com espaço vazio ao redor ou cresce para preencher a coluna ou vai para a coluna de texto.
 
 **Ritmo**
 - Alterne a densidade e o layout das seções para que a página não repita uma única grade de cards. Três colunas iguais são permitidas uma vez por página.

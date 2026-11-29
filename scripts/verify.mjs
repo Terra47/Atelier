@@ -157,6 +157,9 @@ rule('hover-scale', 'P1', function* ({ clean }) {
 rule('heavy-weight', 'P1', function* ({ clean }) {
   for (const m of matches(/font-weight\s*:\s*(?:800|900)\b|\bfont-(?:extrabold|black)\b/, clean)) yield { index: m.index, msg: 'Font weight 800 or 900' };
 });
+rule('thin-weight', 'P1', function* ({ clean }) {
+  for (const m of matches(/font-weight\s*:\s*(?:100|200|300)\b|\bfont-(?:thin|extralight|light)\b/, clean)) yield { index: m.index, msg: 'Font weight 300 or lighter' };
+});
 rule('uppercase-tracking', 'P1', function* ({ clean }) {
   for (const r of cssRules(clean)) {
     const d = Object.fromEntries(decls(r.body));
@@ -178,7 +181,8 @@ rule('off-scale-spacing', 'P1', function* ({ clean }) {
       if (!props.test(p) || v.includes('var(') || v.includes('calc(')) continue;
       for (const m of v.matchAll(/(-?\d*\.?\d+)(px|rem)\b/g)) {
         const n = Math.abs(pxToN(m[0]));
-        if (n >= 3 && Math.abs(n / 4 - Math.round(n / 4)) > 0.001) { yield { index: r.index, msg: `Off-scale value ${m[0]} in ${p}` }; break; }
+        if (n >= 500) continue; // off-screen tricks such as left: -9999px
+        if (n >= 3 &&Math.abs(n / 4 - Math.round(n / 4)) > 0.001) { yield { index: r.index, msg: `Off-scale value ${m[0]} in ${p}` }; break; }
       }
     }
   }

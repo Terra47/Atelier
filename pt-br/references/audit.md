@@ -15,6 +15,7 @@ Liste cada defeito e onde ele está. Marque como P0 (quebra o uso ou a confianç
 ## Tipografia
 
 - P1: Peso 800 ou 900 em títulos, ou negrito em todo lugar.
+- P1: Peso 300 ou mais leve no corpo ou nos títulos, ou títulos em 400 que parecem finos para o tamanho.
 - P1: Rótulos em caixa alta com espaçamento largo usados em rótulos comuns.
 - P1: Espaçamento entre letras negativo em texto pequeno.
 - P1: Mais de quatro tamanhos ou três pesos em uma mesma visualização.
@@ -31,6 +32,8 @@ Liste cada defeito e onde ele está. Marque como P0 (quebra o uso ou a confianç
 - P1: Tudo centralizado e empilhado: título, texto, botões, imagem.
 - P1: Um app espremido em uma coluna estreita e centralizada.
 - P0: Rolagem horizontal em 390px, elementos sobrepostos, texto cortado.
+- P1: Uma visualização ou card cortado em uma borda, mostrando meia linha de texto.
+- P1: Um bloco flutuando sozinho ao lado de espaço vazio, ou uma faixa vazia mais alta que o espaçamento entre seções.
 
 ## Ícones e imagens
 

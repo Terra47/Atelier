@@ -28,3 +28,19 @@ test('contrast rule catches a low contrast token pair', async () => {
   fs.writeFileSync(f, ':root { --bg: #ffffff; --text: #111111; --text-3: #bbbbbb; }');
   assert.ok(verify(f).some((r) => r.rule === 'contrast'));
 });
+
+test('off-screen offsets are not reported as off-scale spacing', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const f = path.join(os.tmpdir(), 'atelier-offscreen.css');
+  fs.writeFileSync(f, '.skip { position: absolute; left: -9999px; padding: 8px; }');
+  assert.ok(!verify(f).some((r) => r.rule === 'off-scale-spacing'));
+});
+
+test('thin font weights are reported', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const f = path.join(os.tmpdir(), 'atelier-thin.css');
+  fs.writeFileSync(f, 'h1 { font-weight: 300; }');
+  assert.ok(verify(f).some((r) => r.rule === 'thin-weight'));
+});
