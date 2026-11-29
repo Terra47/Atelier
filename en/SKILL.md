@@ -53,7 +53,7 @@ Keep the output lean: the smallest markup and CSS that carry the design. No unus
 ## Workflow
 
 1. **Understand and intake.** Rate the prompt, settle the ambition and depth, and write the brief (`references/intake.md`). Say in one sentence what the user wants. Look at the screen or the code before judging it. Render it if you can. Detect the stack with `references/stacks/detect.md` and read only the stack files it points to.
-2. **Audit** (Redesign and Repair). List every defect with its location, using `references/audit.md`. Mark each P0, P1 or P2.
+2. **Audit** (any UI that exists, and a live page after `scripts/snapshot.mjs`). Follow `references/audit.md`: run `verify.mjs` and `inspect.mjs`, look at the screenshots, score the three layers (defects, experience and structure, strategy and content), build the opportunity map and recommend an ambition level. Show the report and let the user choose the ambition. When the screen is already good, say so and stop.
 3. **Direction** (all modes). Fill the direction card from `references/direction.md`: product, audience, three concrete adjectives, four dials, palette, type, one signature detail. Show it to the user and wait for approval. Skip the wait only if the user said to just go ahead.
 4. **System.** Write the tokens as one file of CSS custom properties (or the project's own token format). Values come from `references/foundations.md`, moved by the dials. No value used in the build may live outside this file.
 5. **Build.** Work in this order and finish each layer across the whole screen before the next: structure and spacing, color, type, components, states, copy, visuals, motion. Use `references/components.md` and `references/layouts.md`.

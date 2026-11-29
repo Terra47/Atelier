@@ -54,3 +54,11 @@ test('missing assets are reported, scripts that call url() are not', async () =>
   assert.equal(hits.length, 1);
   assert.match(hits[0].msg, /nope\.png/);
 });
+
+test('a snapshot of a live page does not report its remote assets as missing', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const f = path.join(os.tmpdir(), 'atelier-snapshot.html');
+  fs.writeFileSync(f, '<!doctype html><html lang="en"><head><base href="https://example.com"><meta name="viewport" content="width=device-width"></head><body><img src="logo.svg" alt="logo"></body></html>');
+  assert.ok(!verify(f).some((r) => r.rule === 'missing-asset'));
+});

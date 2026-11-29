@@ -190,7 +190,7 @@ rule('off-scale-spacing', 'P1', function* ({ clean }) {
     if (+m[1] % 4 && +m[1] > 2) yield { index: m.index, msg: `Off-scale Tailwind value ${m[0]}` };
   }
 });
-rule('tiny-text', 'P1', function* ({ clean }) {
+rule('tiny-text', 'P0', function* ({ clean }) {
   for (const m of matches(/font-size\s*:\s*(\d*\.?\d+)px/, clean)) if (+m[1] < 12) yield { index: m.index, msg: `Text smaller than 12px (${m[1]}px)` };
   for (const m of matches(/\btext-\[(\d+)px\]/, clean)) if (+m[1] < 12) yield { index: m.index, msg: `Text smaller than 12px (${m[1]}px)` };
 });
@@ -207,6 +207,7 @@ rule('div-button', 'P1', function* ({ clean }) {
 });
 rule('missing-asset', 'P0', function* ({ clean, file, ext }) {
   if (!['.html', '.htm', '.css'].includes(ext)) return;
+  if (/<base\b[^>]*href\s*=\s*["']https?:/i.test(clean)) return; // a snapshot of a live page: its assets live on the site
   const dir = path.dirname(file);
   const skip = /^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#|\{|\$|~|<%|\{\{)/i;
   const check = (raw, index) => {

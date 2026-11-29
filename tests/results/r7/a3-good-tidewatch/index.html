@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewatch: uptime monitoring for the sites you look after</title>
+<meta name="description" content="Tidewatch checks every client site once a minute and alerts you by email, SMS or Slack within 30 seconds of downtime. Public status pages and a weekly uptime report included.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --space-24: 96px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px;
+
+  --bg: #f4f7f7;
+  --surface: #ffffff;
+  --raised: #eaf0f0;
+  --text: #0d1e24;
+  --text-2: #3d5258;
+  --text-3: #566a70;
+  --border: color-mix(in srgb, var(--text) 12%, transparent);
+  --accent: #0a6b6b;
+  --accent-hover: #085757;
+  --accent-ink: #ffffff;
+  --ink-bg: #0d1e24;
+  --ink-text: #f4f7f7;
+  --ink-text-2: #b7c6ca;
+  --ok: #2b7a52;
+  --warn: #8f5b00;
+  --err: #a93a2b;
+
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --fs-12: 0.75rem; --fs-14: 0.875rem; --fs-16: 1rem; --fs-18: 1.125rem;
+  --fs-22: 1.375rem; --fs-28: 1.75rem;
+  --fs-h1: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  --fs-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+
+  --shadow-raised: 0 1px 2px rgb(13 30 36 / 0.06), 0 4px 12px rgb(13 30 36 / 0.05);
+  --shadow-float: 0 2px 4px rgb(13 30 36 / 0.05), 0 16px 40px rgb(13 30 36 / 0.10);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms; --dur-base: 240ms; --dur-enter: 400ms;
+  --container: 1160px;
+  --gutter: 16px;
+  --section: 96px;
+}
+@media (min-width: 768px) { :root { --gutter: 24px; } }
+@media (min-width: 1024px) { :root { --gutter: 32px; --section: 128px; } }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-ui); font-size: var(--fs-16); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-weight: 500; line-height: 1.15; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+.on-ink :focus-visible { outline-color: var(--ink-text); }
+
+.container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); }
+.skip {
+  position: absolute; left: var(--space-4); top: -100px; z-index: 20;
+  background: var(--text); color: var(--bg); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md);
+}
+.skip:focus { top: var(--space-2); }
+
+.eyebrow { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-14); color: var(--text-2); margin-bottom: var(--space-4); }
+.h2 { font-size: var(--fs-h2); letter-spacing: -0.015em; max-width: 20ch; }
+.lede { color: var(--text-2); font-size: var(--fs-18); max-width: 36rem; margin-top: var(--space-4); }
+
+/* Signature: the tide line, a short wave rule that marks every section label */
+.tide { width: 28px; height: 8px; flex: none; color: var(--accent); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 44px; padding: 0 var(--space-6); border-radius: var(--radius-md);
+  font: 500 var(--fs-16)/1 var(--font-ui); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { background: var(--raised); }
+.btn-lg { min-height: 48px; }
+.btn-block { width: 100%; }
+.on-ink .btn-primary { background: var(--ink-text); color: var(--ink-bg); }
+.on-ink .btn-primary:hover { background: #dbe6e8; }
+
+.link { color: var(--text-2); text-decoration: none; transition: color var(--dur-fast) var(--ease); }
+.link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Header ---------- */
+.site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: var(--space-4); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 500; font-size: var(--fs-18); text-decoration: none; }
+.brand svg { width: 22px; height: 22px; color: var(--accent); }
+.nav { display: none; align-items: center; gap: var(--space-8); }
+.nav a { font-size: var(--fs-14); padding-block: var(--space-2); }
+.bar-actions { display: flex; align-items: center; gap: var(--space-4); }
+.bar-actions .btn { min-height: 40px; padding-inline: var(--space-4); font-size: var(--fs-14); }
+.bar-actions .login { display: none; font-size: var(--fs-14); }
+.menu { display: block; }
+.menu summary { list-style: none; cursor: pointer; min-height: 44px; min-width: 44px; display: grid; place-items: center; border-radius: var(--radius-md); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary:hover { background: var(--raised); }
+.menu-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 1px solid var(--border); padding: var(--space-2) var(--gutter) var(--space-4); box-shadow: var(--shadow-raised); }
+.menu-panel a { display: block; padding: var(--space-3) 0; text-decoration: none; border-bottom: 1px solid var(--border); }
+.menu-panel a:last-child { border-bottom: 0; }
+@media (min-width: 900px) {
+  .nav { display: flex; }
+  .menu { display: none; }
+  .bar-actions .login { display: inline; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding-block: var(--space-12) var(--space-16); overflow-x: clip; }
+.hero-grid { display: grid; gap: var(--space-12); align-items: center; }
+.hero h1 { font-size: var(--fs-h1); letter-spacing: -0.025em; max-width: 14ch; }
+.hero .lede { margin-top: var(--space-6); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.hero-note { margin-top: var(--space-6); font-size: var(--fs-14); color: var(--text-3); }
+@media (min-width: 1024px) {
+  .hero { padding-block: var(--space-16) var(--space-24); }
+  .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-16); }
+}
+
+/* Status page preview (moment) */
+.preview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-float); overflow: hidden; }
+.pv-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.pv-title { font-weight: 500; }
+.pv-sub { font-size: var(--fs-12); color: var(--text-3); }
+.pill { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--fs-14); color: var(--ok); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.pv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--border); }
+.pv-row:last-of-type { border-bottom: 0; }
+.pv-name { font-size: var(--fs-14); overflow-wrap: anywhere; }
+.pv-state { font-size: var(--fs-12); display: inline-flex; align-items: center; gap: var(--space-2); justify-self: end; white-space: nowrap; }
+.pv-state.ok { color: var(--ok); }
+.pv-state.warn { color: var(--warn); }
+.bars { grid-column: 1 / -1; display: flex; gap: 2px; height: 28px; }
+.bars i { flex: 1; border-radius: 1px; background: var(--ok); opacity: 0.85; }
+.bars i.warn { background: var(--warn); opacity: 1; }
+.pv-foot { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-6); background: var(--bg); border-top: 1px solid var(--border); font-size: var(--fs-12); color: var(--text-3); }
+.pv-up { font-size: var(--fs-12); color: var(--text-3); grid-column: 1 / -1; display: flex; justify-content: space-between; }
+.pv-fine { padding: var(--space-3) var(--space-6) 0; font-size: var(--fs-12); color: var(--text-3); }
+
+/* ---------- How it works ---------- */
+.steps { display: grid; gap: var(--space-8); margin-top: var(--space-12); counter-reset: s; }
+.step { border-top: 1px solid var(--border); padding-top: var(--space-6); }
+.step-n { font-family: var(--font-mono); font-size: var(--fs-14); color: var(--accent); }
+.step h3 { font-size: var(--fs-22); margin-top: var(--space-3); }
+.step p { color: var(--text-2); margin-top: var(--space-3); max-width: 32ch; }
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); gap: var(--space-12); } }
+
+/* ---------- Features ---------- */
+.features { background: var(--surface); border-block: 1px solid var(--border); }
+.feat-grid { display: grid; gap: var(--space-12); }
+.feat-list { display: grid; }
+.feat { display: grid; gap: var(--space-2); padding-block: var(--space-6); border-top: 1px solid var(--border); }
+.feat:first-child { border-top: 0; padding-top: 0; }
+.feat h3 { font-size: var(--fs-22); }
+.feat p { color: var(--text-2); max-width: 46ch; }
+.feat .num { font-size: var(--fs-14); color: var(--accent); }
+.channels { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.chip { font-family: var(--font-mono); font-size: var(--fs-12); padding: 2px var(--space-3); border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); }
+@media (min-width: 900px) {
+  .feat-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-16); }
+  .feat-intro { position: sticky; top: 112px; align-self: start; }
+  .feat { grid-template-columns: 64px 1fr; gap: var(--space-4); }
+  .feat .num { padding-top: var(--space-1); }
+}
+
+/* ---------- Pricing ---------- */
+.plans { display: grid; gap: var(--space-4); margin-top: var(--space-12); align-items: stretch; }
+.plan { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: var(--space-8); display: flex; flex-direction: column; }
+.plan.rec { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-raised); }
+.plan-top { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
+.plan h3 { font-size: var(--fs-18); }
+.tag { font-size: var(--fs-12); color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px var(--space-3); }
+.price { margin-top: var(--space-6); display: flex; align-items: baseline; gap: var(--space-2); }
+.price strong { font-size: 3rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.price span { color: var(--text-2); font-size: var(--fs-14); }
+.plan-meta { margin-top: var(--space-3); color: var(--text-2); font-size: var(--fs-14); }
+.plan ul { margin: var(--space-8) 0; display: grid; gap: var(--space-3); flex: 1; align-content: start; }
+.plan li { display: flex; gap: var(--space-3); font-size: var(--fs-14); }
+.plan li svg { width: 16px; height: 16px; margin-top: var(--space-1); color: var(--accent); flex: none; }
+@media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+.fine { margin-top: var(--space-6); color: var(--text-3); font-size: var(--fs-14); }
+
+/* ---------- FAQ ---------- */
+.faq-grid { display: grid; gap: var(--space-8); }
+.faq-list { border-bottom: 1px solid var(--border); }
+.faq-list details { border-top: 1px solid var(--border); }
+.faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-6) 0; font-size: var(--fs-18); min-height: 44px; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: ""; width: 10px; height: 10px; flex: none; border-right: 1.5px solid var(--text-2); border-bottom: 1.5px solid var(--text-2); transform: rotate(45deg) translateY(-2px); transition: transform var(--dur-base) var(--ease); }
+.faq-list details[open] summary::after { transform: rotate(-135deg); }
+.faq-list summary:hover { color: var(--accent); }
+.faq-list p { color: var(--text-2); padding-bottom: var(--space-6); max-width: 56ch; }
+@media (min-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-16); } }
+
+/* ---------- Final CTA ---------- */
+.cta { padding-bottom: var(--section); }
+.cta-box { background: var(--ink-bg); color: var(--ink-text); border-radius: var(--radius-xl); padding: var(--space-12) var(--space-6); display: grid; gap: var(--space-8); }
+.cta-box h2 { font-size: var(--fs-h2); letter-spacing: -0.015em; max-width: 18ch; }
+.cta-box p { color: var(--ink-text-2); margin-top: var(--space-4); max-width: 34rem; }
+.cta-form { display: grid; gap: var(--space-3); align-content: center; }
+.cta-form label { font-size: var(--fs-14); color: var(--ink-text-2); }
+.field { min-height: 48px; width: 100%; padding: 0 var(--space-4); border-radius: var(--radius-md); border: 1px solid color-mix(in srgb, var(--ink-text) 35%, transparent); background: color-mix(in srgb, var(--ink-text) 6%, transparent); color: var(--ink-text); font: 400 var(--fs-16) var(--font-ui); transition: border-color var(--dur-fast) var(--ease); }
+.field::placeholder { color: #8fa2a7; }
+.field:hover { border-color: var(--ink-text-2); }
+.field[aria-invalid="true"] { border-color: #f0a79b; }
+.msg { font-size: var(--fs-14); min-height: 1.5em; color: var(--ink-text-2); }
+.msg.err { color: #f4b6ab; }
+@media (min-width: 900px) { .cta-box { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--space-16); padding: var(--space-16) var(--space-16); } }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--border); padding-block: var(--space-12) var(--space-8); font-size: var(--fs-14); }
+.foot-grid { display: grid; gap: var(--space-8); grid-template-columns: 1fr 1fr; }
+.foot-brand { grid-column: 1 / -1; }
+.foot-brand p { color: var(--text-3); margin-top: var(--space-3); max-width: 28ch; }
+.site-footer h2 { font-size: var(--fs-14); color: var(--text-3); font-weight: 400; margin-bottom: var(--space-3); }
+.site-footer li + li { margin-top: var(--space-2); }
+.site-footer li a { display: inline-block; padding-block: var(--space-1); }
+.legal { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--border); color: var(--text-3); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+@media (min-width: 768px) { .foot-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } .foot-brand { grid-column: auto; } }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-grid > * { animation: rise var(--dur-enter) var(--ease) both; }
+  .hero-grid > :nth-child(2) { animation-delay: 80ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="tide" viewBox="0 0 28 8"><path d="M1 4c3.5-4 5.5-4 9 0s5.5 4 9 0 5.5-4 8 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="container bar">
+    <a class="brand" href="#top" aria-label="Tidewatch home">
+      <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 12c2.2-2.6 3.6-2.6 5.5 0s3.3 2.6 5.5 0 2.2-2.2 3-1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Tidewatch
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="#features">Features</a>
+      <a class="link" href="#pricing">Pricing</a>
+      <a class="link" href="#faq">FAQ</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="link login" href="#start">Log in</a>
+      <a class="btn btn-primary" href="#start">Start monitoring</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+        <div class="menu-panel">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="#start">Log in</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow"><svg class="tide" aria-hidden="true"><use href="#tide"/></svg>Uptime monitoring for agencies and freelancers</p>
+        <h1 id="hero-title">Know a client site is down before they do.</h1>
+        <p class="lede">Tidewatch checks every site once a minute and alerts you by email, SMS or Slack within 30 seconds of downtime. Clients get a public status page, and you get a weekly uptime report.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="#start">Start monitoring</a>
+          <a class="btn btn-secondary btn-lg" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">Built for people who look after 5 to 50 websites.</p>
+      </div>
+
+      <figure class="preview" aria-label="Example of a Tidewatch public status page">
+        <div class="pv-head">
+          <div>
+            <div class="pv-title">Northgate Studio: client sites</div>
+            <div class="pv-sub num">status.northgate.example</div>
+          </div>
+          <span class="pill"><span class="dot"></span>All systems operational</span>
+        </div>
+        <div class="pv-row">
+          <span class="pv-name num">harborcafe.example</span>
+          <span class="pv-state ok"><span class="dot"></span><span class="num">99.98%</span></span>
+          <div class="bars" data-pattern="" aria-hidden="true"></div>
+        </div>
+        <div class="pv-row">
+          <span class="pv-name num">linden-dental.example</span>
+          <span class="pv-state ok"><span class="dot"></span><span class="num">100%</span></span>
+          <div class="bars" data-pattern="" aria-hidden="true"></div>
+        </div>
+        <div class="pv-row">
+          <span class="pv-name num">fieldnotes-press.example</span>
+          <span class="pv-state warn"><span class="dot"></span><span class="num">99.71%</span></span>
+          <div class="bars" data-pattern="22,23" aria-hidden="true"></div>
+        </div>
+        <div class="pv-row">
+          <span class="pv-name num">oakridge-realty.example</span>
+          <span class="pv-state ok"><span class="dot"></span><span class="num">99.95%</span></span>
+          <div class="bars" data-pattern="61" aria-hidden="true"></div>
+        </div>
+        <div class="pv-foot"><span>Last 30 days</span><span>Checked every minute</span></div>
+        <p class="pv-fine" style="padding-bottom:var(--space-3);background:var(--bg)">Sample data for illustration.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title" style="padding-top:var(--space-12)">
+    <div class="container">
+      <p class="eyebrow"><svg class="tide" aria-hidden="true"><use href="#tide"/></svg>How it works</p>
+      <h2 class="h2" id="how-title">Set up once, then stop checking.</h2>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-n">01</span>
+          <h3>Add your sites</h3>
+          <p>Paste the address of each client site. Tidewatch starts checking it every minute.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">02</span>
+          <h3>Choose where alerts go</h3>
+          <p>Pick email, SMS or Slack. If a site goes down, you hear about it within 30 seconds.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">03</span>
+          <h3>Share the status page</h3>
+          <p>Send clients one public link. Each Monday you get a report on how every site did.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section features" id="features" aria-labelledby="feat-title">
+    <div class="container feat-grid">
+      <div class="feat-intro">
+        <p class="eyebrow"><svg class="tide" aria-hidden="true"><use href="#tide"/></svg>Features</p>
+        <h2 class="h2" id="feat-title">Four things, done carefully.</h2>
+        <p class="lede">Tidewatch does not try to be an observability suite. It watches your sites and tells the right people.</p>
+      </div>
+      <div class="feat-list">
+        <article class="feat">
+          <span class="num">1 min</span>
+          <div>
+            <h3>Checks every minute</h3>
+            <p>Every monitor is checked once a minute, all day, so a short outage does not slip between checks.</p>
+          </div>
+        </article>
+        <article class="feat">
+          <span class="num">30 s</span>
+          <div>
+            <h3>Alerts within 30 seconds</h3>
+            <p>When a site stops responding, the alert goes out to the channel you chose.</p>
+            <div class="channels"><span class="chip">Email</span><span class="chip">SMS</span><span class="chip">Slack</span></div>
+          </div>
+        </article>
+        <article class="feat">
+          <span class="num">Public</span>
+          <div>
+            <h3>Status pages for clients</h3>
+            <p>A page your client can open at any time to see whether their site is up. It answers the "is it down?" email before it is sent.</p>
+          </div>
+        </article>
+        <article class="feat">
+          <span class="num">Weekly</span>
+          <div>
+            <h3>A weekly uptime report</h3>
+            <p>One summary of how each site performed, ready to forward when a client asks for proof.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="price-title">
+    <div class="container">
+      <p class="eyebrow"><svg class="tide" aria-hidden="true"><use href="#tide"/></svg>Pricing</p>
+      <h2 class="h2" id="price-title">Pick the size of your client list.</h2>
+      <p class="lede">Every plan includes 30-second alerts and public status pages. Only the number of monitors changes.</p>
+
+      <div class="plans">
+        <article class="plan" aria-labelledby="p1">
+          <div class="plan-top"><h3 id="p1">Starter</h3></div>
+          <p class="price"><strong>$9</strong><span>per month</span></p>
+          <p class="plan-meta">For a small client list.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>10 monitors</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Alerts within 30 seconds</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Public status pages</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Weekly uptime report</li>
+          </ul>
+          <a class="btn btn-secondary btn-block" href="#start">Choose Starter</a>
+        </article>
+        <article class="plan rec" aria-labelledby="p2">
+          <div class="plan-top"><h3 id="p2">Studio</h3><span class="tag">Recommended</span></div>
+          <p class="price"><strong>$29</strong><span>per month</span></p>
+          <p class="plan-meta">For a studio with a steady roster.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>50 monitors</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Alerts within 30 seconds</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Public status pages</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Weekly uptime report</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#start">Choose Studio</a>
+        </article>
+        <article class="plan" aria-labelledby="p3">
+          <div class="plan-top"><h3 id="p3">Agency</h3></div>
+          <p class="price"><strong>$79</strong><span>per month</span></p>
+          <p class="plan-meta">For agencies with many sites.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>200 monitors</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Alerts within 30 seconds</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Public status pages</li>
+            <li><svg aria-hidden="true"><use href="#check"/></svg>Weekly uptime report</li>
+          </ul>
+          <a class="btn btn-secondary btn-block" href="#start">Choose Agency</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features" id="faq" aria-labelledby="faq-title" style="border-bottom:0">
+    <div class="container faq-grid">
+      <div>
+        <p class="eyebrow"><svg class="tide" aria-hidden="true"><use href="#tide"/></svg>FAQ</p>
+        <h2 class="h2" id="faq-title">Questions before you start.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How quickly will I hear about downtime?</summary>
+          <p>Sites are checked every minute, and alerts go out within 30 seconds of downtime. You choose whether they arrive by email, SMS or Slack.</p>
+        </details>
+        <details>
+          <summary>What counts as a monitor?</summary>
+          <p>One monitor watches one site. Starter covers 10 sites, Studio 50 and Agency 200, so pick the plan that matches the size of your client list.</p>
+        </details>
+        <details>
+          <summary>Can my clients see the status page?</summary>
+          <p>Yes. Status pages are public, so you can send a client the link and they can check on their site whenever they like, without an account.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta on-ink" id="start" aria-labelledby="cta-title" style="padding-top:var(--section)">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2 id="cta-title">Start watching your client sites tonight.</h2>
+          <p>Enter your email to begin. Plans start at $9 a month for 10 monitors.</p>
+        </div>
+        <form class="cta-form" novalidate id="cta-form">
+          <label for="email">Work email</label>
+          <input class="field" id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="ana@northgate.example" aria-describedby="email-msg">
+          <button class="btn btn-primary btn-lg" type="submit">Start monitoring</button>
+          <p class="msg" id="email-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">Tidewatch</a>
+        <p>Uptime monitoring for the sites you look after.</p>
+      </div>
+      <nav aria-label="Product">
+        <h2>Product</h2>
+        <ul><li><a class="link" href="#how">How it works</a></li><li><a class="link" href="#features">Features</a></li><li><a class="link" href="#pricing">Pricing</a></li></ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2>Help</h2>
+        <ul><li><a class="link" href="#faq">FAQ</a></li><li><a class="link" href="mailto:support@tidewatch.example">Contact support</a></li></ul>
+      </nav>
+      <nav aria-label="Account">
+        <h2>Account</h2>
+        <ul><li><a class="link" href="#start">Log in</a></li><li><a class="link" href="#start">Start monitoring</a></li></ul>
+      </nav>
+    </div>
+    <div class="legal"><span>&copy; 2026 Tidewatch</span><span>support@tidewatch.example</span></div>
+  </div>
+</footer>
+
+<script>
+// Build the 30-day bars for the sample preview (illustrative data).
+document.querySelectorAll('.bars').forEach(function (el) {
+  var down = (el.dataset.pattern || '').split(',').filter(Boolean).map(Number);
+  for (var i = 0; i < 30; i++) {
+    var b = document.createElement('i');
+    if (down.indexOf(i) > -1) b.className = 'warn';
+    el.appendChild(b);
+  }
+});
+// Close the mobile menu after choosing a link.
+document.querySelectorAll('.menu-panel a').forEach(function (a) {
+  a.addEventListener('click', function () { a.closest('details').removeAttribute('open'); });
+});
+// Email form validation and confirmation.
+var form = document.getElementById('cta-form');
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var input = document.getElementById('email'), msg = document.getElementById('email-msg');
+  if (!input.value || !input.validity.valid) {
+    input.setAttribute('aria-invalid', 'true');
+    msg.className = 'msg err';
+    msg.textContent = 'Enter an email address like ana@northgate.example.';
+    input.focus();
+    return;
+  }
+  input.removeAttribute('aria-invalid');
+  msg.className = 'msg';
+  msg.textContent = 'Thanks. We will send setup steps to ' + input.value + '.';
+});
+</script>
+</body>
+</html>

@@ -1,5 +1,19 @@
 # Auditoría
 
+Una auditoría responde tres preguntas: qué está roto, qué es débil y hasta dónde debe llegar el trabajo. Tiene tres capas, una puntuación por cada dimensión, un mapa de oportunidades y un nivel de ambición recomendado. Aplícala a cualquier interfaz que exista, a una página en vivo (después de un snapshot) y a un competidor o una referencia cuando el usuario lo pida.
+
+## Cómo ejecutarla
+
+1. **Reúne el material.**
+   - Código o un archivo: úsalo y renderízalo con `node scripts/shoot.mjs <archivo>`.
+   - Una página en vivo: `node scripts/snapshot.mjs <url https> <carpeta>` guarda la página renderizada y dos capturas de pantalla. Mira la captura de la página en vivo, compárala con la página guardada y di qué perdió el snapshot (arte dibujado por scripts, contenido detrás de un inicio de sesión, contenido que carga al hacer scroll). Lee un sitio solo con el consentimiento de su propietario.
+   - Solo una captura de pantalla: describe lo que ves, marca todo hallazgo a nivel de código como no verificado y dilo.
+2. **Mide.** `node scripts/verify.mjs <ruta>` enumera los defectos de la capa 1. `node scripts/inspect.mjs <ruta>` cuenta campos, acciones, tamaños de texto, colores, valores de espaciado y estados, y genera las señales de la capa 2.
+3. **Mira.** Abre las capturas a 1440 y 390 y anota lo que ves primero, segundo y tercero.
+4. **Puntúa, mapea, recomienda.** Usa las secciones de abajo.
+
+## Capa 1. Defectos
+
 Enumera cada defecto indicando dónde se encuentra. Márcalo como P0 (rompe el uso o la confianza), P1 (claramente parece generado o inconsistente) o P2 (pulido). Corrige en ese orden.
 
 ## Color y superficie
@@ -21,7 +35,8 @@ Enumera cada defecto indicando dónde se encuentra. Márcalo como P0 (rompe el u
 - P1: Más de cuatro tamaños o tres pesos en una misma vista.
 - P2: Números en formatos mezclados, o sin cifras tabulares en columnas.
 - P2: Cursiva usada para enfatizar.
-- P0: Texto de cuerpo menor de 14px, o longitud de línea superior a 80 caracteres.
+- P0: Texto menor de 12px, o longitud de línea superior a 80 caracteres.
+- P1: Texto de cuerpo menor de 14px, o campos de entrada menores de 16px en un diseño para teléfono (los navegadores amplían la página al recibir el foco).
 
 ## Espaciado y composición
 
@@ -78,8 +93,94 @@ Enumera cada defecto indicando dónde se encuentra. Márcalo como P0 (rompe el u
 - P1: Anchos fijos en píxeles que se rompen en otros viewports.
 - P2: CSS sin usar, reglas duplicadas, `!important` usado para ganar conflictos.
 
-## Decide cuánto cambiar
+## Capa 2. Experiencia y estructura
 
-- Muchos P1 en color, tipografía y textos: revisión completa.
-- Unos pocos P1 y P2 en una pantalla diseñada: repara solo esos y conserva el sistema.
-- Nada por encima de P2: di que la pantalla está bien, sugiere como máximo tres refinamientos con valores exactos y detente.
+La capa 1 encuentra lo que está mal. Esta capa encuentra lo que pesa más de lo necesario. Cada pregunta se responde primero a partir de la captura de pantalla y después a partir de `inspect.mjs`. Escribe la respuesta y la evidencia.
+
+| Dimensión | Pregunta | Evidencia que usar |
+| --- | --- | --- |
+| **Claridad de la función** | ¿Puede un desconocido decir en cinco segundos para qué sirve esta pantalla y qué hacer? | La primera lectura en la captura, el h1, el número de acciones |
+| **Jerarquía** | ¿Hay una primera lectura, una segunda y una tercera? ¿O todo compite? | Escalones de tamaño, peso y color, el número de tamaños distintos, el número de acentos |
+| **Reducción** | ¿Todo lo que hay en la pantalla es necesario ahora? ¿Qué se puede quitar, combinar o pedir más tarde? | Controles de formulario, acciones, enlaces, secciones, palabras |
+| **Flujo** | ¿Cuántos pasos, campos y decisiones hay entre la persona y su objetivo? | Controles y pasos contados, marcas de obligatorio, lo que se pide antes de dar valor |
+| **Retroalimentación y estados** | ¿La interfaz dice lo que está pasando: hover, foco, carga, vacío, error, éxito? | Conteo de estados de `inspect.mjs`, los estados observados |
+| **Adaptación** | ¿Funciona en un teléfono, con teclado, con una fuente más grande, en oscuro? | La captura a 390, los breakpoints, los estilos de foco, las reglas de tema |
+
+Señales de `inspect.mjs` y lo que suelen significar:
+
+| Señal | Suele significar |
+| --- | --- |
+| Más de 5 controles de formulario | Candidato a reducción. Pregunta qué campos se pueden posponer, inferir o eliminar |
+| Más de 3 acciones en una vista | Acciones que compiten. Elige una primaria |
+| Más de 7 tamaños de fuente, o 4 pesos | Una escala tipográfica suelta |
+| Más de un tono cromático | Más de un acento, o colores de marcas de terceros a la vista |
+| Espaciado fuera de la escala por encima del 20 por ciento | No hay sistema de espaciado |
+| Sin estilos hover ni focus-visible | Estados faltantes |
+| Un h1 de más de 12 o de menos de 2 palabras | Un titular débil o ausente |
+
+Una señal es una pregunta, no un veredicto. Un panel con 12 controles puede estar bien.
+
+## Capa 3. Estrategia y contenido
+
+| Dimensión | Pregunta | Evidencia que usar |
+| --- | --- | --- |
+| **Punto de vista** | ¿El titular dice algo que solo este producto podría decir? Cambia el nombre del producto por el de un competidor: ¿sigue sirviendo? | El h1, las palabras de los botones, el primer párrafo |
+| **Pruebas y confianza** | ¿Las afirmaciones son específicas y tienen fuente? ¿Hay algo inventado? | Números, testimonios, logotipos, líneas de "con la confianza de" |
+| **Momento** | ¿Hay algo que la gente recordará: una imagen, un objeto, un número, una frase? | La captura de pantalla, los recursos visuales |
+| **Diferenciación** | ¿Se parece a la plantilla de la categoría? | La composición, la paleta, la tipografía frente a las habituales |
+| **Arquitectura de la información** | ¿Las secciones siguen el orden de las preguntas de la persona? ¿Cada una tiene una sola función? | La lista de secciones |
+| **Voz** | ¿Los textos tienen una sola voz, y es la del producto? | Saludos, bombo, puntuación, redacción de los botones |
+
+## Puntuaciones
+
+Da a cada dimensión de las capas 2 y 3 una puntuación de 0 a 5 y cita la evidencia. Da a la capa 1 una puntuación de oficio a partir del conteo de P. No las promedies. Muestra el perfil.
+
+| Puntuación | Significado |
+| --- | --- |
+| 0 | Roto o ausente |
+| 1 | Débil, perjudica la pantalla |
+| 2 | Por debajo de lo que entregaría un estudio competente |
+| 3 | Competente, sin nada notable |
+| 4 | Bueno, con algunos detalles por refinar |
+| 5 | Distintivo y bien hecho |
+
+Oficio a partir de la capa 1: 5 significa ningún P0 y ningún P1, 4 significa ningún P0 y uno o dos P1, 3 significa de tres a seis P1, 2 significa de siete a quince P1, 1 significa dieciséis o más P1, y cualquier P0 limita la puntuación a 2.
+
+## Mapa de oportunidades
+
+Enumera los hallazgos que vale la pena atender. Para cada uno indica: qué, qué dimensión, impacto (alto, medio, bajo), esfuerzo (pequeño, medio, grande) y el nivel de ambición que lo requiere (1 Pulir, 2 Retrabajar, 3 Reinventar).
+
+| Cuadrante | Impacto y esfuerzo | Acción |
+| --- | --- | --- |
+| **Hacer ya** | Impacto alto, esfuerzo pequeño o medio | En el plan |
+| **Planificar** | Impacto alto, esfuerzo grande | En el plan si la ambición lo permite; si no, como sugerencia |
+| **Victorias rápidas** | Impacto bajo o medio, esfuerzo pequeño | Hazlas junto con el resto |
+| **Omitir** | Impacto bajo, esfuerzo medio o grande | No se recomienda |
+
+## Recomienda una ambición
+
+Lee los elementos de "Hacer ya" y "Planificar" y toma el nivel de ambición más alto que requiera alguno de ellos.
+
+- Solo importan los hallazgos de la capa 1, y las capas 2 y 3 puntúan 4 o más: recomienda **1 Pulir**.
+- Un hallazgo de alto impacto en jerarquía, reducción, punto de vista o momento, con el objetivo todavía correcto: recomienda **2 Retrabajar**.
+- La función misma está mal planteada o enterrada, el flujo pide mucho más de lo que da, o la pantalla es la plantilla de la categoría sin nada propio: recomienda **3 Reinventar**.
+
+Presenta la recomendación con su motivo y su costo, y deja que el usuario elija. Nunca decidas la ambición por él.
+
+## Cuando la pantalla ya está bien
+
+Si no hay ningún P0 ni P1 y todas las dimensiones puntúan 4 o más, dilo con claridad, sugiere como máximo tres refinamientos con valores exactos, aplícalos solo si el usuario está de acuerdo y detente. Cambiar una pantalla buena es un defecto.
+
+## Informe de auditoría
+
+```
+Target:       <file, url or screenshot>     Material: <code | live snapshot | screenshot only>
+Craft:        <0 to 5>   P0 <n>  P1 <n>  P2 <n>
+Experience:   job <n>  hierarchy <n>  reduction <n>  flow <n>  states <n>  adaptation <n>
+Strategy:     point of view <n>  proof <n>  moment <n>  differentiation <n>  structure <n>  voice <n>
+First read:   <what the eye sees first, second, third>
+Findings:     <grouped by layer, each with its place and evidence>
+Opportunities: <the map: what, dimension, impact, effort, ambition needed>
+Recommend:    ambition <1 | 2 | 3>, because <reason>. Cost: <depth and what it adds>
+Not checked:  <honest list>
+```
