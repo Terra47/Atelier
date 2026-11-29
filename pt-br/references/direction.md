@@ -4,7 +4,7 @@ Decida o design em palavras antes de desenhar qualquer coisa. Uma direção é c
 
 ## 1. Briefing
 
-Parta do briefing escrito no intake (`intake.md`) e da folha de referências, se houver (`references.md`). Responda a partir do pedido, do código e do conteúdo da página. Pergunte ao usuário apenas o que você não consegue inferir e registre cada suposição em uma linha.
+Se um conceito foi escolhido (`concept.md`), o cartão de direção registra esse conceito nas linhas do cartão e define os dials e os tokens a partir da família de estilo dele. Parta do briefing escrito no intake (`intake.md`) e da folha de referências, se houver (`references.md`). Responda a partir do pedido, do código e do conteúdo da página. Pergunte ao usuário apenas o que você não consegue inferir e registre cada suposição em uma linha.
 
 - **Produto.** O que ele faz, em uma frase simples.
 - **Público e momento.** Quem usa, onde, fazendo o quê, com que frequência.

@@ -54,18 +54,21 @@ Keep the output lean: the smallest markup and CSS that carry the design. No unus
 
 1. **Understand and intake.** Rate the prompt, settle the ambition and depth, and write the brief (`references/intake.md`). Say in one sentence what the user wants. Look at the screen or the code before judging it. Render it if you can. Detect the stack with `references/stacks/detect.md` and read only the stack files it points to.
 2. **Audit** (any UI that exists, and a live page after `scripts/snapshot.mjs`). Follow `references/audit.md`: run `verify.mjs` and `inspect.mjs`, look at the screenshots, score the three layers (defects, experience and structure, strategy and content), build the opportunity map and recommend an ambition level. Show the report and let the user choose the ambition. When the screen is already good, say so and stop.
-3. **Direction** (all modes). Fill the direction card from `references/direction.md`: product, audience, three concrete adjectives, four dials, palette, type, one signature detail. Show it to the user and wait for approval. Skip the wait only if the user said to just go ahead.
-4. **System.** Write the tokens as one file of CSS custom properties (or the project's own token format). Values come from `references/foundations.md`, moved by the dials. No value used in the build may live outside this file.
-5. **Build.** Work in this order and finish each layer across the whole screen before the next: structure and spacing, color, type, components, states, copy, visuals, motion. Use `references/components.md` and `references/layouts.md`.
-6. **Verify.** Run `node scripts/verify.mjs <path>` and fix everything it reports. Then render with `node scripts/shoot.mjs <file>` (or any browser) at 1440, 768 and 390 pixels wide and look at each image. The checker cannot see these, so look for them by eye:
+3. **Concept and plan** (ambition 2 or 3, or Studio depth). Follow `references/concept.md`: think in the order job, minimum, moment, line, world, structure; write one concept at Standard depth or three different ones at Studio; choose with the criteria; pick the style family, the stack and the design methods; write the plan. Show the plan and wait for approval.
+4. **Direction** (all modes). Fill the direction card from `references/direction.md`: product, audience, three concrete adjectives, four dials, palette, type, one signature detail. Show it to the user and wait for approval. Skip the wait only if the user said to just go ahead.
+5. **System.** Write the tokens as one file of CSS custom properties (or the project's own token format). Values come from `references/foundations.md`, moved by the dials. No value used in the build may live outside this file.
+6. **Build.** Work in this order and finish each layer across the whole screen before the next: structure and spacing, color, type, components, states, copy, visuals, motion. Use `references/components.md` and `references/layouts.md`.
+7. **Verify.** Run `node scripts/verify.mjs <path>` and fix everything it reports. Then render with `node scripts/shoot.mjs <file>` (or any browser) at 1440, 768 and 390 pixels wide and look at each image. The checker cannot see these, so look for them by eye:
    - content cut off at an edge, or a half-visible line of text
    - a block sitting alone with empty space around it
    - an empty band taller than the section spacing
    - both themes, when the page defines two
    - headings that look thin, or text that looks crowded
 
+   For a single-screen page that fills the viewport height, pass short heights, for example `--heights=900,844`, because the default tall capture stretches such a page into a huge empty one.
+
    Fix what you see, then use `references/accessibility.md` as the last gate.
-7. **Report.** Give the direction card, what changed per layer, the verify result, and what you could not check.
+8. **Report.** Give the direction card, what changed per layer, the verify result, and what you could not check.
 
 Ask the user a question only when the answer changes the design. Group the questions in one message and offer a suggested answer for each.
 
@@ -78,6 +81,7 @@ Read a file once, when its step starts. Do not read all of them up front.
 | Intake and brief | `references/intake.md` |
 | References the user gave | `references/references.md` |
 | Audit | `references/audit.md` |
+| Concept and plan | `references/concept.md` |
 | Direction | `references/direction.md` |
 | System and build | `references/foundations.md` |
 | Components and states | `references/components.md` |

@@ -54,18 +54,21 @@ Mantén la salida ligera: el menor HTML y CSS que sostenga el diseño. Nada de t
 
 1. **Entender y hacer el intake.** Califica el prompt, define la ambición y la profundidad, y escribe el brief (`references/intake.md`). Di en una frase qué quiere el usuario. Mira la pantalla o el código antes de juzgarlos. Renderízala si puedes. Detecta el stack con `references/stacks/detect.md` y lee solo los archivos de stack que indique.
 2. **Auditar** (cualquier interfaz que exista, y una página en vivo después de `scripts/snapshot.mjs`). Sigue `references/audit.md`: ejecuta `verify.mjs` e `inspect.mjs`, mira las capturas de pantalla, puntúa las tres capas (defectos, experiencia y estructura, estrategia y contenido), arma el mapa de oportunidades y recomienda un nivel de ambición. Muestra el informe y deja que el usuario elija la ambición. Cuando la pantalla ya está bien, dilo y detente.
-3. **Dirección** (todos los modos). Completa la ficha de dirección de `references/direction.md`: producto, audiencia, tres adjetivos concretos, cuatro diales, paleta, tipografía, un detalle distintivo. Muéstrasela al usuario y espera su aprobación. Omite la espera solo si el usuario dijo que se siguiera adelante sin consultar.
-4. **Sistema.** Escribe los tokens en un único archivo de propiedades personalizadas de CSS (o en el formato de tokens del propio proyecto). Los valores salen de `references/foundations.md`, ajustados por los diales. Ningún valor usado en la construcción puede vivir fuera de este archivo.
-5. **Construir.** Trabaja en este orden y termina cada capa en toda la pantalla antes de pasar a la siguiente: estructura y espaciado, color, tipografía, componentes, estados, textos, recursos visuales, movimiento. Usa `references/components.md` y `references/layouts.md`.
-6. **Verificar.** Ejecuta `node scripts/verify.mjs <ruta>` y corrige todo lo que reporte. Luego renderiza con `node scripts/shoot.mjs <archivo>` (o cualquier navegador) con 1440, 768 y 390 píxeles de ancho y revisa cada imagen. El verificador no ve estas cosas, así que búscalas a simple vista:
+3. **Concepto y plan** (ambición 2 o 3, o profundidad Estudio). Sigue `references/concept.md`: piensa en el orden función, mínimo, momento, línea, mundo, estructura; escribe un concepto en profundidad Estándar o tres distintos en Estudio; elige con los criterios; escoge la familia de estilo, el stack y los métodos de diseño; escribe el plan. Muestra el plan y espera la aprobación.
+4. **Dirección** (todos los modos). Completa la ficha de dirección de `references/direction.md`: producto, audiencia, tres adjetivos concretos, cuatro diales, paleta, tipografía, un detalle distintivo. Muéstrasela al usuario y espera su aprobación. Omite la espera solo si el usuario dijo que se siguiera adelante sin consultar.
+5. **Sistema.** Escribe los tokens en un único archivo de propiedades personalizadas de CSS (o en el formato de tokens del propio proyecto). Los valores salen de `references/foundations.md`, ajustados por los diales. Ningún valor usado en la construcción puede vivir fuera de este archivo.
+6. **Construir.** Trabaja en este orden y termina cada capa en toda la pantalla antes de pasar a la siguiente: estructura y espaciado, color, tipografía, componentes, estados, textos, recursos visuales, movimiento. Usa `references/components.md` y `references/layouts.md`.
+7. **Verificar.** Ejecuta `node scripts/verify.mjs <ruta>` y corrige todo lo que reporte. Luego renderiza con `node scripts/shoot.mjs <archivo>` (o cualquier navegador) con 1440, 768 y 390 píxeles de ancho y revisa cada imagen. El verificador no ve estas cosas, así que búscalas a simple vista:
    - contenido cortado en un borde, o una línea de texto a medio ver
    - un bloque solo, con espacio vacío alrededor
    - una franja vacía más alta que el espaciado entre secciones
    - ambos temas, cuando la página define dos
    - títulos que se ven delgados, o texto que se ve apretado
 
+   Para una página de una sola pantalla que ocupa toda la altura del viewport, pasa alturas cortas, por ejemplo `--heights=900,844`, porque la captura alta por defecto estira esa página hasta convertirla en una enorme y vacía.
+
    Corrige lo que veas y usa `references/accessibility.md` como última barrera.
-7. **Informar.** Entrega la ficha de dirección, lo que cambió en cada capa, el resultado de la verificación y lo que no pudiste comprobar.
+8. **Informar.** Entrega la ficha de dirección, lo que cambió en cada capa, el resultado de la verificación y lo que no pudiste comprobar.
 
 Hazle una pregunta al usuario solo cuando la respuesta cambie el diseño. Agrupa las preguntas en un solo mensaje y ofrece una respuesta sugerida para cada una.
 
@@ -78,6 +81,7 @@ Lee cada archivo una sola vez, cuando comience su paso. No los leas todos por ad
 | Intake y brief | `references/intake.md` |
 | Referencias que dio el usuario | `references/references.md` |
 | Auditoría | `references/audit.md` |
+| Concepto y plan | `references/concept.md` |
 | Dirección | `references/direction.md` |
 | Sistema y construcción | `references/foundations.md` |
 | Componentes y estados | `references/components.md` |

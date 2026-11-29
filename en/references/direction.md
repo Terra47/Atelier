@@ -4,7 +4,7 @@ Decide the design in words before drawing anything. A direction is short, specif
 
 ## 1. Brief
 
-Start from the brief written in intake (`intake.md`) and from the reference sheet if there is one (`references.md`). Answer these from the request, the code and the content on the page. Ask the user only about what you cannot infer, and state each assumption in one line.
+If a concept was chosen (`concept.md`), the direction card writes that concept down in the card's lines and sets the dials and tokens from its style family. Start from the brief written in intake (`intake.md`) and from the reference sheet if there is one (`references.md`). Answer these from the request, the code and the content on the page. Ask the user only about what you cannot infer, and state each assumption in one line.
 
 - **Product.** What it does, in one plain sentence.
 - **Audience and moment.** Who uses it, where, doing what, how often.

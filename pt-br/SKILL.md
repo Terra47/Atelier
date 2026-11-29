@@ -54,18 +54,21 @@ Mantenha a saída enxuta: o menor HTML e CSS que sustente o design. Nada de toke
 
 1. **Entender e fazer o intake.** Avalie o pedido, defina a ambição e a profundidade e escreva o briefing (`references/intake.md`). Diga em uma frase o que o usuário quer. Olhe a tela ou o código antes de julgar. Renderize, se puder. Detecte a stack com `references/stacks/detect.md` e leia apenas os arquivos de stack que ele indicar.
 2. **Auditar** (qualquer UI que exista, e uma página ao vivo depois de `scripts/snapshot.mjs`). Siga `references/audit.md`: execute `verify.mjs` e `inspect.mjs`, olhe as capturas de tela, dê nota às três camadas (defeitos, experiência e estrutura, estratégia e conteúdo), monte o mapa de oportunidades e recomende um nível de ambição. Mostre o relatório e deixe o usuário escolher a ambição. Quando a tela já estiver boa, diga isso e pare.
-3. **Direção** (todos os modos). Preencha o cartão de direção de `references/direction.md`: produto, público, três adjetivos concretos, quatro dials, paleta, tipografia, um detalhe de assinatura. Mostre ao usuário e espere a aprovação. Pule a espera somente se o usuário disse para seguir em frente.
-4. **Sistema.** Escreva os tokens em um único arquivo de propriedades personalizadas CSS (ou no formato de tokens do próprio projeto). Os valores vêm de `references/foundations.md`, ajustados pelos dials. Nenhum valor usado na construção pode ficar fora desse arquivo.
-5. **Construir.** Trabalhe nesta ordem e termine cada camada em toda a tela antes da próxima: estrutura e espaçamento, cor, tipografia, componentes, estados, texto, visuais, movimento. Use `references/components.md` e `references/layouts.md`.
-6. **Verificar.** Execute `node scripts/verify.mjs <caminho>` e corrija tudo o que ele apontar. Depois renderize com `node scripts/shoot.mjs <arquivo>` (ou qualquer navegador) com 1440, 768 e 390 pixels de largura e olhe cada imagem. O verificador não enxerga estas coisas, então procure-as a olho:
+3. **Conceito e plano** (ambição 2 ou 3, ou profundidade estúdio). Siga `references/concept.md`: pense na ordem função, mínimo, momento, frase, mundo, estrutura; escreva um conceito na profundidade padrão ou três diferentes na profundidade estúdio; escolha com os critérios; defina a família de estilo, a stack e os métodos de design; escreva o plano. Mostre o plano e espere a aprovação.
+4. **Direção** (todos os modos). Preencha o cartão de direção de `references/direction.md`: produto, público, três adjetivos concretos, quatro dials, paleta, tipografia, um detalhe de assinatura. Mostre ao usuário e espere a aprovação. Pule a espera somente se o usuário disse para seguir em frente.
+5. **Sistema.** Escreva os tokens em um único arquivo de propriedades personalizadas CSS (ou no formato de tokens do próprio projeto). Os valores vêm de `references/foundations.md`, ajustados pelos dials. Nenhum valor usado na construção pode ficar fora desse arquivo.
+6. **Construir.** Trabalhe nesta ordem e termine cada camada em toda a tela antes da próxima: estrutura e espaçamento, cor, tipografia, componentes, estados, texto, visuais, movimento. Use `references/components.md` e `references/layouts.md`.
+7. **Verificar.** Execute `node scripts/verify.mjs <caminho>` e corrija tudo o que ele apontar. Depois renderize com `node scripts/shoot.mjs <arquivo>` (ou qualquer navegador) com 1440, 768 e 390 pixels de largura e olhe cada imagem. O verificador não enxerga estas coisas, então procure-as a olho:
    - conteúdo cortado em uma borda, ou uma linha de texto meio visível
    - um bloco sozinho, com espaço vazio ao redor
    - uma faixa vazia mais alta que o espaçamento entre seções
    - os dois temas, quando a página define dois
    - títulos que parecem finos, ou texto que parece apertado
 
+   Para uma página de tela única que preenche a altura da viewport, passe alturas curtas, por exemplo `--heights=900,844`, porque a captura alta padrão estica uma página assim até virar uma enorme e vazia.
+
    Corrija o que você vir e use `references/accessibility.md` como última barreira.
-7. **Relatar.** Entregue o cartão de direção, o que mudou por camada, o resultado da verificação e o que você não conseguiu checar.
+8. **Relatar.** Entregue o cartão de direção, o que mudou por camada, o resultado da verificação e o que você não conseguiu checar.
 
 Faça uma pergunta ao usuário somente quando a resposta mudar o design. Reúna as perguntas em uma única mensagem e ofereça uma resposta sugerida para cada uma.
 
@@ -78,6 +81,7 @@ Leia um arquivo uma vez, quando a etapa dele começar. Não leia todos de antem�
 | Intake e briefing | `references/intake.md` |
 | Referências fornecidas pelo usuário | `references/references.md` |
 | Auditoria | `references/audit.md` |
+| Conceito e plano | `references/concept.md` |
 | Direção | `references/direction.md` |
 | Sistema e construção | `references/foundations.md` |
 | Componentes e estados | `references/components.md` |

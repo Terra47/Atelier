@@ -4,7 +4,7 @@ Decide el diseño con palabras antes de dibujar nada. Una dirección es breve, e
 
 ## 1. Brief
 
-Parte del brief escrito en el intake (`intake.md`) y de la hoja de referencias si existe (`references.md`). Responde estas preguntas a partir de la solicitud, el código y el contenido de la página. Pregunta al usuario solo lo que no puedas inferir, y expresa cada suposición en una línea.
+Si se eligió un concepto (`concept.md`), la ficha de dirección lo deja escrito en sus líneas y define los diales y los tokens a partir de su familia de estilo. Parte del brief escrito en el intake (`intake.md`) y de la hoja de referencias si existe (`references.md`). Responde estas preguntas a partir de la solicitud, el código y el contenido de la página. Pregunta al usuario solo lo que no puedas inferir, y expresa cada suposición en una línea.
 
 - **Producto.** Qué hace, en una oración sencilla.
 - **Audiencia y momento.** Quién lo usa, dónde, haciendo qué, con qué frecuencia.
