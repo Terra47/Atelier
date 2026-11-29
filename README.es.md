@@ -157,4 +157,4 @@ Los issues y pull requests son bienvenidos. Lee primero [CONTRIBUTING.md](CONTRI
 
 ## Licencia
 
-Por decidir por el responsable del mantenimiento antes del primer lanzamiento.
+Creado por Terra47. Contenido abierto bajo la licencia [CC BY-NC 4.0](LICENSE). Puedes usarlo, copiarlo y adaptarlo, siempre que des crédito a Terra47 y no lo uses comercialmente ni vendas el material o sus derivados. Rige el texto completo del archivo `LICENSE`, que cubre los archivos de la skill y los scripts. Como la licencia restringe el uso comercial, no cumple la definición técnica de código abierto de la OSI, y por eso este README dice contenido abierto.

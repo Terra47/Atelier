@@ -1,6 +1,7 @@
 ---
 name: atelier
 description: Designs and builds professional-grade front-ends. Use it to create a UI from scratch with a real design system, to redesign an existing screen, or to repair vibecoded UI (default gradients, emoji icons, uneven spacing, template copy, missing states). Works with plain HTML and CSS and with any component framework.
+license: CC-BY-NC-4.0
 ---
 
 # Atelier

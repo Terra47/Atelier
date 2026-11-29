@@ -1,6 +1,7 @@
 ---
 name: atelier
 description: Diseña y construye front-ends de nivel profesional. Úsalo para crear una interfaz desde cero con un sistema de diseño real, para rediseñar una pantalla existente o para reparar una interfaz generada sin criterio (degradados por defecto, emojis como íconos, espaciado irregular, textos de plantilla, estados faltantes). Funciona con HTML y CSS puros y con cualquier framework de componentes.
+license: CC-BY-NC-4.0
 ---
 
 # Atelier

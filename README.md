@@ -157,4 +157,4 @@ Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) fi
 
 ## License
 
-To be decided by the maintainer before the first release.
+Created by Terra47. Open content under [CC BY-NC 4.0](LICENSE). You may use, copy and adapt it, as long as you credit Terra47 and do not use it commercially or sell the material or derivatives. The full text in the `LICENSE` file applies, and it covers the skill files and the scripts. Because the license restricts commercial use, it does not meet the OSI's technical definition of open source, which is why this README says open content.
