@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Lap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens (the only place values live) ---------- */
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px; --radius-full: 999px;
+  --bg: #eef4f4; --surface: #f8fbfb; --raised: #ffffff;
+  --text: #0e2a2e; --text-2: #3d5a5e; --text-3: #566f72;
+  --accent: #c43a16; --accent-ink: #ffffff; --accent-press: #a82f10;
+  --border: color-mix(in srgb, var(--text) 12%, transparent);
+  --track: color-mix(in srgb, var(--text) 14%, transparent);
+  --error: #a3341f;
+  --shadow: 0 1px 2px rgb(14 42 46 / 0.06), 0 4px 12px rgb(14 42 46 / 0.06);
+  --font-ui: "Figtree", system-ui, sans-serif;
+  --font-num: "Figtree", system-ui, sans-serif;
+  --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-18: 18px; --fs-22: 22px; --fs-28: 28px; --fs-display: clamp(120px, 40vw, 168px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 150ms; --dur-base: 240ms;
+  --target: 48px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1c1f; --surface: #112529; --raised: #173036;
+    --text: #e8f3f3; --text-2: #a9c2c4; --text-3: #8aa5a8;
+    --accent: #ff6a3d; --accent-ink: #1a0a04; --accent-press: #ff875f;
+    --error: #ff9a85;
+    --shadow: none;
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 400 var(--fs-16)/1.5 var(--font-ui);
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.app {
+  min-height: 100dvh; max-width: 480px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  padding: max(var(--space-4), env(safe-area-inset-top)) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom));
+  gap: var(--space-4);
+}
+
+/* ---------- Header ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; min-height: var(--target); }
+.brand { font-size: var(--fs-22); font-weight: 500; letter-spacing: 0; }
+.date { font-size: var(--fs-14); color: var(--text-2); }
+
+/* pool length */
+.pool { display: flex; align-items: center; gap: var(--space-3); }
+.pool-label { font-size: var(--fs-14); color: var(--text-2); }
+.seg { display: flex; padding: var(--space-1); gap: var(--space-1); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-full); }
+.seg button {
+  min-height: 44px; min-width: 64px; padding: 0 var(--space-4);
+  border: 0; border-radius: var(--radius-full); background: transparent; color: var(--text-2);
+  font-size: var(--fs-14); font-weight: 500;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.seg button:hover:not([aria-checked="true"]):not(:disabled) { background: var(--track); }
+.seg button:active:not(:disabled) { background: var(--track); }
+.seg button[aria-checked="true"] { background: var(--text); color: var(--bg); }
+.seg button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- Moment: the count ---------- */
+.count { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-3); min-height: 0; }
+.count-cap { font-size: var(--fs-14); color: var(--text-2); }
+.num {
+  font-family: var(--font-num); font-weight: 500; font-size: var(--fs-display); line-height: 1;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--text);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.num.bump { transform: scale(1.04); }
+
+/* signature: lane rope. ten floats, one per lap, a red/white rope */
+.rope { display: flex; gap: var(--space-2); align-items: center; width: 100%; max-width: 340px; padding: 0 var(--space-2); }
+.rope i { flex: 1; height: 12px; border-radius: var(--radius-full); background: var(--track); transition: background-color var(--dur-base) var(--ease); }
+.rope i.on { background: var(--accent); }
+.rope-note { font-size: var(--fs-12); color: var(--text-3); }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.stat { padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.stat + .stat { border-left: 1px solid var(--border); }
+.stat dt { font-size: var(--fs-12); color: var(--text-2); }
+.stat dd { font: 500 var(--fs-18)/1.3 var(--font-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* last swim row */
+.last { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--fs-14); color: var(--text-2); padding: 0 var(--space-1); }
+.last b { font-weight: 500; color: var(--text); }
+.err { color: var(--error); font-size: var(--fs-14); padding: 0 var(--space-1); }
+
+/* ---------- Actions (thumb zone) ---------- */
+.tap {
+  width: 100%; min-height: 88px; border: 0; border-radius: var(--radius-xl);
+  background: var(--accent); color: var(--accent-ink);
+  font-size: var(--fs-28); font-weight: 500; box-shadow: var(--shadow);
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.tap:hover { background: var(--accent-press); }
+.tap:active { transform: scale(0.985); background: var(--accent-press); }
+.tap:disabled { opacity: 0.45; cursor: not-allowed; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.ghost {
+  min-height: var(--target); border-radius: var(--radius-lg); background: var(--surface);
+  border: 1px solid var(--border); font-size: var(--fs-16); font-weight: 500;
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.ghost:hover:not(:disabled) { background: var(--raised); }
+.ghost:active:not(:disabled) { transform: scale(0.985); background: var(--track); }
+.ghost:disabled { color: var(--text-3); opacity: 0.55; cursor: not-allowed; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-height: 700px) { :root { --fs-display: clamp(88px, 30vw, 120px); } .tap { min-height: 72px; } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 1ms !important; } .num.bump { transform: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1 class="brand">Lap</h1>
+    <span class="date" id="date"></span>
+  </header>
+
+  <div class="pool" role="group" aria-labelledby="pl">
+    <span class="pool-label" id="pl">Pool length</span>
+    <div class="seg" role="radiogroup" aria-labelledby="pl" id="seg">
+      <button role="radio" aria-checked="true" data-len="25" data-unit="m">25 m</button>
+      <button role="radio" aria-checked="false" data-len="50" data-unit="m">50 m</button>
+      <button role="radio" aria-checked="false" data-len="25" data-unit="yd">25 yd</button>
+    </div>
+  </div>
+
+  <section class="count" aria-label="Lap count">
+    <div class="count-cap" id="cap">Ready when you are</div>
+    <div class="num" id="num" role="status" aria-live="polite" aria-atomic="true">0</div>
+    <div class="rope" id="rope" aria-hidden="true"></div>
+    <div class="rope-note">Each float is one length of the rope, ten to a set</div>
+  </section>
+
+  <p class="err" id="err" role="alert" hidden>Could not save this swim on this device.</p>
+
+  <dl class="stats">
+    <div class="stat"><dt>Time</dt><dd id="time">0:00</dd></div>
+    <div class="stat"><dt>Distance</dt><dd id="dist">0 m</dd></div>
+    <div class="stat"><dt>Last lap</dt><dd id="split">&ndash;</dd></div>
+  </dl>
+
+  <p class="last" id="last"><span>No swims saved yet</span></p>
+
+  <button class="tap" id="tap">Count lap</button>
+  <div class="row">
+    <button class="ghost" id="undo" disabled>Undo lap</button>
+    <button class="ghost" id="finish" disabled>Finish swim</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var laps = [], start = 0, timer = null, elapsed = 0, len = 25, unit = "m";
+  var KEY = "lap.swims";
+
+  // placeholder: lap = one length (pool end to end). Confirm with product owner.
+  $("date").textContent = new Date().toLocaleDateString("en", { weekday: "long", day: "numeric", month: "short" });
+
+  var rope = $("rope");
+  for (var i = 0; i < 10; i++) rope.appendChild(document.createElement("i"));
+
+  function fmt(ms) {
+    var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    var p = function (n) { return n < 10 ? "0" + n : "" + n; };
+    return h ? h + ":" + p(m) + ":" + p(r) : m + ":" + p(r);
+  }
+  function render() {
+    var n = laps.length;
+    $("num").textContent = n;
+    $("cap").textContent = n ? (n === 1 ? "length" : "lengths") : "Ready when you are";
+    $("tap").textContent = n ? "Count lap" : "Start and count lap";
+    var f = rope.children, set = n % 10 === 0 && n > 0 ? 10 : n % 10;
+    for (var i = 0; i < 10; i++) f[i].className = i < set ? "on" : "";
+    $("dist").textContent = (n * len).toLocaleString("en") + " " + unit;
+    $("time").textContent = fmt(elapsed);
+    $("split").textContent = n ? ((n === 1 ? laps[0] : laps[n - 1] - laps[n - 2]) / 1000).toFixed(1) + " s" : "–";
+    $("undo").disabled = !n; $("finish").disabled = !n;
+    document.querySelectorAll("#seg button").forEach(function (b) { b.disabled = n > 0; });
+  }
+  function tick() { elapsed = Date.now() - start; $("time").textContent = fmt(elapsed); }
+
+  $("tap").addEventListener("click", function () {
+    if (!laps.length) { start = Date.now(); timer = setInterval(tick, 250); }
+    elapsed = Date.now() - start;
+    laps.push(elapsed);
+    render();
+    var el = $("num"); el.classList.add("bump"); setTimeout(function () { el.classList.remove("bump"); }, 150);
+    if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+  });
+  $("undo").addEventListener("click", function () {
+    laps.pop();
+    if (!laps.length) { clearInterval(timer); elapsed = 0; }
+    render();
+  });
+  $("finish").addEventListener("click", function () {
+    clearInterval(timer);
+    var rec = { at: Date.now(), laps: laps.length, dist: laps.length * len, unit: unit, ms: elapsed };
+    $("err").hidden = true;
+    try {
+      var all = JSON.parse(localStorage.getItem(KEY) || "[]"); all.unshift(rec);
+      localStorage.setItem(KEY, JSON.stringify(all.slice(0, 50)));
+    } catch (e) { $("err").hidden = false; }
+    laps = []; elapsed = 0; render(); showLast(rec);
+  });
+  $("seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.disabled) return;
+    len = +b.dataset.len; unit = b.dataset.unit;
+    document.querySelectorAll("#seg button").forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); });
+    render();
+  });
+
+  function showLast(r) {
+    if (!r) return;
+    $("last").innerHTML = "<span>Last swim</span><b>" + r.laps + " lengths &middot; " + r.dist.toLocaleString("en") + " " + r.unit + " &middot; " + fmt(r.ms) + "</b>";
+  }
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "[]"); showLast(saved[0]); } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>

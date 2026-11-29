@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel: package tracking for small online shops</title>
+<meta name="description" content="Parcel connects to your carriers, shows every parcel's status in one list, and emails your customer when an order ships, is delayed or is delivered.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===== */
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px;
+
+  --bg: #F6F2EA;
+  --surface: #FBF9F4;
+  --raised: #FFFFFF;
+  --text: #23201B;
+  --text-2: #55503F;
+  --text-3: #6B6556;
+  --border: color-mix(in srgb, var(--text) 12%, transparent);
+  --accent: #1F6B52;
+  --accent-hover: #185741;
+  --accent-ink: #FFFFFF;
+  --accent-tint: #E2EEE7;
+  --warn: #7A4F00;
+  --warn-tint: #F5E6C4;
+  --info: #35546E;
+  --info-tint: #E1E9EF;
+
+  --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  --fs-12: 0.75rem; --fs-14: 0.875rem; --fs-16: 1rem; --fs-18: 1.125rem; --fs-22: 1.375rem;
+  --fs-28: 1.75rem; --fs-36: 2.25rem; --fs-48: 3rem; --fs-64: 4rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms; --dur-base: 240ms;
+  --shadow-raised: 0 1px 2px rgb(35 32 27 / 0.06), 0 4px 12px rgb(35 32 27 / 0.06);
+  --shadow-floating: 0 2px 4px rgb(35 32 27 / 0.06), 0 16px 40px rgb(35 32 27 / 0.10);
+  --container: 1160px;
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 var(--fs-16)/1.6 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--space-4); }
+@media (min-width: 768px) { .container { padding-inline: var(--space-8); } }
+.skip { position: absolute; left: var(--space-4); top: -100px; background: var(--text); color: var(--bg); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); z-index: 10; }
+.skip:focus-visible { top: var(--space-2); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+.display { font-family: var(--font-display); font-weight: 500; line-height: 1.12; letter-spacing: -0.015em; }
+.eyebrow { font: 500 var(--fs-14)/1.4 var(--font-mono); color: var(--text-3); }
+.lede { font-size: var(--fs-18); color: var(--text-2); max-width: 56ch; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-6); border-radius: var(--radius-md);
+  font: 500 var(--fs-16)/1 var(--font-ui); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-quiet { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-quiet:hover { background: var(--surface); border-color: color-mix(in srgb, var(--text) 28%, transparent); }
+.btn-sm { min-height: 40px; padding: 0 var(--space-4); font-size: var(--fs-14); }
+
+/* ===== Header ===== */
+.site-header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--border); backdrop-filter: blur(6px); }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: var(--space-4); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; font: 500 var(--fs-22)/1 var(--font-display); letter-spacing: -0.01em; }
+.brand svg { width: 28px; height: 28px; }
+.nav { display: none; gap: var(--space-8); }
+.nav a { text-decoration: none; color: var(--text-2); font-size: var(--fs-14); padding: var(--space-2) 0; transition: color var(--dur-fast) var(--ease); }
+.nav a:hover { color: var(--text); }
+@media (min-width: 900px) { .nav { display: flex; } }
+
+/* ===== Hero ===== */
+.hero { padding: var(--space-12) 0 var(--space-16); }
+.hero-grid { display: grid; gap: var(--space-12); align-items: center; }
+.hero h1 { font-size: clamp(2.25rem, 5.2vw, 3.75rem); margin: var(--space-4) 0 var(--space-6); }
+.hero .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.hero .note { margin-top: var(--space-4); font-size: var(--fs-14); color: var(--text-3); }
+@media (min-width: 1024px) { .hero { padding: var(--space-16) 0 var(--space-24); } .hero-grid { grid-template-columns: 1fr 1.12fr; gap: var(--space-16); } }
+
+/* ===== Product preview (the moment) ===== */
+.preview { position: relative; }
+.sheet { background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-floating); overflow: hidden; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--border); background: var(--surface); }
+.sheet-head strong { font-weight: 500; font-size: var(--fs-14); }
+.sheet-head span { font: 400 var(--fs-12)/1.4 var(--font-mono); color: var(--text-3); }
+.row { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4); align-items: center; padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--border); }
+.row:last-child { border-bottom: 0; }
+.row .id { font: 500 var(--fs-14)/1.3 var(--font-mono); }
+.row .who { font-size: var(--fs-14); line-height: 1.4; }
+.row .who small { display: block; color: var(--text-3); font-size: var(--fs-12); }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--fs-12); font-weight: 500; line-height: 1; padding: var(--space-2) var(--space-3); border-radius: 999px; white-space: nowrap; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.chip.shipped { color: var(--info); background: var(--info-tint); }
+.chip.late { color: var(--warn); background: var(--warn-tint); }
+.chip.done { color: var(--accent); background: var(--accent-tint); }
+.email { position: relative; margin: var(--space-6) 0 0 auto; width: min(100%, 360px); background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-raised); padding: var(--space-4) var(--space-6); }
+.email .meta { font: 400 var(--fs-12)/1.5 var(--font-mono); color: var(--text-3); }
+.email p { font-size: var(--fs-14); margin-top: var(--space-2); color: var(--text-2); }
+.email p.subject { color: var(--text); font-weight: 500; font-size: var(--fs-16); margin-top: var(--space-1); }
+.caption { margin-top: var(--space-3); font-size: var(--fs-12); color: var(--text-3); }
+@media (min-width: 1024px) { .email { margin-top: var(--space-4); margin-right: calc(-1 * var(--space-4)); } }
+
+/* ===== Route (signature) ===== */
+.route { display: flex; align-items: center; gap: 0; }
+.route i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex: none; }
+.route i.hollow { background: var(--bg); border: 2px solid var(--accent); }
+.route b { flex: 1; height: 0; border-top: 2px dotted color-mix(in srgb, var(--accent) 55%, transparent); min-width: 24px; }
+
+/* ===== Sections ===== */
+section { padding: var(--space-16) 0; }
+@media (min-width: 768px) { section { padding: var(--space-24) 0; } }
+.section-head { max-width: 640px; margin-bottom: var(--space-12); }
+.section-head h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); margin-top: var(--space-3); }
+.section-head p { margin-top: var(--space-4); color: var(--text-2); font-size: var(--fs-18); }
+
+/* How it works */
+.steps { display: grid; gap: var(--space-8); counter-reset: step; }
+.step { position: relative; padding-top: var(--space-6); }
+.step .route { margin-bottom: var(--space-6); }
+.step h3 { font: 500 var(--fs-22)/1.25 var(--font-ui); margin-bottom: var(--space-2); }
+.step p { color: var(--text-2); max-width: 36ch; }
+.step .n { font: 500 var(--fs-14)/1 var(--font-mono); color: var(--text-3); margin-bottom: var(--space-3); display: block; }
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); gap: var(--space-12); } }
+
+/* Features */
+.features { background: var(--surface); border-block: 1px solid var(--border); }
+.feature-list { display: grid; gap: 0; border-top: 1px solid var(--border); }
+.feature { display: grid; gap: var(--space-3); padding: var(--space-8) 0; border-bottom: 1px solid var(--border); }
+.feature h3 { font: 500 var(--fs-22)/1.25 var(--font-ui); }
+.feature p { color: var(--text-2); max-width: 60ch; }
+@media (min-width: 768px) { .feature { grid-template-columns: 5fr 7fr; gap: var(--space-12); } }
+
+/* Pricing */
+.plans { display: grid; gap: var(--space-6); }
+@media (min-width: 900px) { .plans { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
+.plan { display: flex; flex-direction: column; background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: var(--space-8); }
+.plan.featured { border: 2px solid var(--accent); padding: calc(var(--space-8) - 1px); }
+.plan h3 { font: 500 var(--fs-18)/1.3 var(--font-ui); display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.plan .tag { font: 500 var(--fs-12)/1 var(--font-ui); color: var(--accent); background: var(--accent-tint); padding: var(--space-2) var(--space-3); border-radius: 999px; }
+.price { margin: var(--space-6) 0 var(--space-2); display: flex; align-items: baseline; gap: var(--space-2); }
+.price .amt { font: 500 var(--fs-48)/1 var(--font-display); letter-spacing: -0.02em; }
+.price .per { color: var(--text-3); font-size: var(--fs-14); }
+.plan .cap { font-weight: 500; }
+.plan ul { margin: var(--space-6) 0 var(--space-8); display: grid; gap: var(--space-3); color: var(--text-2); font-size: var(--fs-14); flex: 1; }
+.plan li { display: flex; gap: var(--space-3); align-items: flex-start; }
+.plan li::before { content: ""; width: 14px; height: 8px; margin-top: var(--space-2); border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg) scale(0.8); flex: none; }
+.plan .btn { width: 100%; }
+.price-note { margin-top: var(--space-8); color: var(--text-3); font-size: var(--fs-14); max-width: 62ch; }
+
+/* FAQ */
+.faq-wrap { display: grid; gap: var(--space-8); }
+@media (min-width: 900px) { .faq-wrap { grid-template-columns: 4fr 7fr; gap: var(--space-16); } .faq-wrap .section-head { margin-bottom: 0; } }
+details { border-bottom: 1px solid var(--border); }
+details:first-child { border-top: 1px solid var(--border); }
+summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-6) 0; min-height: 48px; font-weight: 500; font-size: var(--fs-18); transition: color var(--dur-fast) var(--ease); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid var(--text-2); border-bottom: 2px solid var(--text-2); transform: rotate(45deg); transition: transform var(--dur-base) var(--ease); flex: none; margin-right: 4px; }
+details[open] summary::after { transform: rotate(-135deg); }
+summary:hover { color: var(--accent); }
+details p { padding: 0 var(--space-8) var(--space-6) 0; color: var(--text-2); max-width: 62ch; }
+
+/* Final CTA */
+.final { background: var(--accent); color: var(--accent-ink); }
+.final .inner { display: grid; gap: var(--space-8); }
+.final h2 { font-size: clamp(1.875rem, 4vw, 3rem); max-width: 18ch; }
+.final p { color: #E4F0EA; font-size: var(--fs-18); max-width: 48ch; margin-top: var(--space-4); }
+.final .btn { background: var(--raised); color: var(--accent); }
+.final .btn:hover { background: var(--accent-tint); }
+.final .btn:focus-visible { outline-color: var(--accent-ink); }
+@media (min-width: 900px) { .final .inner { grid-template-columns: 1fr auto; align-items: center; gap: var(--space-16); } }
+
+/* Footer */
+footer { padding: var(--space-12) 0; font-size: var(--fs-14); color: var(--text-3); }
+footer .container { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); justify-content: space-between; }
+footer nav { display: flex; gap: var(--space-6); flex-wrap: wrap; }
+footer a { text-decoration: none; padding: var(--space-2) 0; }
+footer a:hover { color: var(--text); text-decoration: underline; }
+
+/* Motion: one entrance */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero .preview { animation: rise 450ms var(--ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero .preview { animation: none; }
+  .btn, summary::after { transition: none; }
+}
+@media (max-width: 480px) {
+  .row { grid-template-columns: 1fr auto; padding: var(--space-3) var(--space-4); }
+  .row .id { grid-column: 1 / -1; }
+  .sheet-head { padding: var(--space-3) var(--space-4); }
+  .hero .btn { flex: 1 1 100%; }
+  .plan { padding: var(--space-6); }
+  .plan.featured { padding: calc(var(--space-6) - 1px); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="#top" aria-label="Parcel, home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="8" width="22" height="16" rx="3" fill="#1F6B52"/><path d="M3 13h22" stroke="#F6F2EA" stroke-width="2"/><path d="M12 13v11" stroke="#F6F2EA" stroke-width="2"/><circle cx="21" cy="5" r="2" fill="#1F6B52"/></svg>
+      Parcel
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#pricing">Start tracking</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- Hero -->
+<section class="hero" id="top" style="padding-block-start:var(--space-12)">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Package tracking for small online shops</p>
+      <h1 class="display">Stop answering “where is my order?”</h1>
+      <p class="lede">Parcel connects to your carriers, shows every parcel's status in one list, and emails your customer when it ships, is delayed or is delivered.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#pricing">Start tracking</a>
+        <a class="btn btn-quiet" href="#how">See how it works</a>
+      </div>
+      <p class="note">Made for shops that send 20 to 200 parcels a week.</p>
+    </div>
+
+    <div class="preview">
+      <figure>
+        <div class="sheet" role="img" aria-label="Sample Parcel list showing four parcels: one shipped, one delayed, two delivered.">
+          <div class="sheet-head"><strong>All parcels</strong><span>This week</span></div>
+          <div class="row"><span class="id">#1048</span><span class="who">Marta Ribeiro<small>Arrives Thursday</small></span><span class="chip shipped">Shipped</span></div>
+          <div class="row"><span class="id">#1046</span><span class="who">Daniel Okafor<small>One day late, customer told</small></span><span class="chip late">Delayed</span></div>
+          <div class="row"><span class="id">#1043</span><span class="who">Priya Shah<small>Left at front door, 10:42</small></span><span class="chip done">Delivered</span></div>
+          <div class="row"><span class="id">#1041</span><span class="who">Tom Lindqvist<small>Signed for, 14:05</small></span><span class="chip done">Delivered</span></div>
+        </div>
+        <div class="email" aria-hidden="true">
+          <div class="route" style="margin-bottom:var(--space-3)"><i></i><b></b><i class="hollow"></i><b></b><i class="hollow"></i></div>
+          <p class="meta" style="font:400 var(--fs-12)/1.5 var(--font-mono);color:var(--text-3);margin:0">To: Daniel Okafor</p>
+          <p class="subject">Your order is running a day late</p>
+          <p>Sorry for the wait. It is now due Friday, and we will email you the moment it arrives.</p>
+        </div>
+        <figcaption class="caption">Sample data, shown to illustrate the list and one customer email.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 class="display">Set it up once. Then stop thinking about it.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <div class="route" aria-hidden="true"><i></i><b></b><i class="hollow"></i><b></b><i class="hollow"></i></div>
+        <span class="n">Step 1</span>
+        <h3>Connect your carriers</h3>
+        <p>Link the carriers you already ship with. Parcel starts following your parcels from there.</p>
+      </li>
+      <li class="step">
+        <div class="route" aria-hidden="true"><i></i><b></b><i></i><b></b><i class="hollow"></i></div>
+        <span class="n">Step 2</span>
+        <h3>See every parcel in one list</h3>
+        <p>One list, one status per parcel, whichever carrier is carrying it. No more opening five tracking pages.</p>
+      </li>
+      <li class="step">
+        <div class="route" aria-hidden="true"><i></i><b></b><i></i><b></b><i></i></div>
+        <span class="n">Step 3</span>
+        <h3>Your customers hear from you</h3>
+        <p>Parcel emails the customer when their order ships, is delayed or is delivered, so they do not have to ask.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What you get</p>
+      <h2 class="display">Three things, done plainly.</h2>
+    </div>
+    <div class="feature-list">
+      <div class="feature">
+        <h3>One list for every parcel</h3>
+        <p>Every parcel's current status sits in a single list. Open it in the morning and you know what is moving, what is late and what has arrived.</p>
+      </div>
+      <div class="feature">
+        <h3>Emails sent for you</h3>
+        <p>Customers get a message when their parcel ships, when it is delayed and when it is delivered. The same three moments they would otherwise write to ask about.</p>
+      </div>
+      <div class="feature">
+        <h3>Delays you hear about first</h3>
+        <p>When a parcel runs late, it shows as delayed in your list, and the customer is told. You are not the last to find out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="display">Pick the plan that fits your week.</h2>
+      <p>Plans are priced by how many parcels you track. Each is billed monthly.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Solo</h3>
+        <div class="price"><span class="amt">$12</span><span class="per">per month</span></div>
+        <p class="cap">Up to 100 parcels</p>
+        <ul>
+          <li>Every parcel in one list</li>
+          <li>Emails when it ships, is delayed and is delivered</li>
+          <li>Connects to your carriers</li>
+        </ul>
+        <a class="btn btn-quiet" href="#start" aria-label="Choose the Solo plan">Choose Solo</a>
+      </article>
+      <article class="plan featured">
+        <h3>Shop <span class="tag">Most shops start here</span></h3>
+        <div class="price"><span class="amt">$29</span><span class="per">per month</span></div>
+        <p class="cap">Up to 500 parcels</p>
+        <ul>
+          <li>Every parcel in one list</li>
+          <li>Emails when it ships, is delayed and is delivered</li>
+          <li>Connects to your carriers</li>
+        </ul>
+        <a class="btn btn-primary" href="#start" aria-label="Choose the Shop plan">Choose Shop</a>
+      </article>
+      <article class="plan">
+        <h3>Studio</h3>
+        <div class="price"><span class="amt">$59</span><span class="per">per month</span></div>
+        <p class="cap">Up to 2,000 parcels</p>
+        <ul>
+          <li>Every parcel in one list</li>
+          <li>Emails when it ships, is delayed and is delivered</li>
+          <li>Connects to your carriers</li>
+        </ul>
+        <a class="btn btn-quiet" href="#start" aria-label="Choose the Studio plan">Choose Studio</a>
+      </article>
+    </div>
+    <p class="price-note">Every plan has the same features. Only the number of parcels changes. Prices are in US dollars.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="container faq-wrap">
+    <div class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2 class="display">Things shop owners ask first.</h2>
+    </div>
+    <div>
+      <details>
+        <summary>How many parcels do I need to ship for this to be worth it?</summary>
+        <p>Parcel is made for shops that send roughly 20 to 200 parcels a week and get “where is my order?” emails most days. If that sounds like you, the Solo or Shop plan is the place to start.</p>
+      </details>
+      <details>
+        <summary>Which parcels count toward my plan?</summary>
+        <p>Each plan has a parcel limit: 100 on Solo, 500 on Shop and 2,000 on Studio. A parcel is one shipment you track in Parcel.</p>
+      </details>
+      <details>
+        <summary>What do my customers receive?</summary>
+        <p>A short email when their parcel ships, another if it is delayed, and a last one when it is delivered. Nothing else.</p>
+      </details>
+      <details>
+        <summary>Can I change plans later?</summary>
+        <p>Yes. Plans are billed monthly, so you can move up when your shop grows or down when things slow.</p>
+      </details>
+      <details>
+        <summary>What if I need more than 2,000 parcels?</summary>
+        <p>Studio is our largest plan today. If you outgrow it, write to us and we will talk it through.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final" id="start">
+  <div class="container inner">
+    <div>
+      <h2 class="display">Let the emails go out without you.</h2>
+      <p>Connect your carriers, and your customers will know where their order is before they think to ask.</p>
+    </div>
+    <a class="btn" href="#pricing">Start tracking</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Parcel</span>
+    <nav aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

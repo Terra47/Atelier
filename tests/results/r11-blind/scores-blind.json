@@ -1,0 +1,18 @@
+{
+ "note": "Scored by one reviewer before opening key.json. Criteria 0-2 each: job, reduction, moment, voice, restraint, craft. Only the first screens were viewed (1440x1800 for pages, 390x844 for the app).",
+ "scores": {
+  "P01": {"job":2,"reduction":1,"moment":2,"voice":2,"restraint":2,"craft":2},
+  "P02": {"job":2,"reduction":2,"moment":2,"voice":2,"restraint":1,"craft":2},
+  "P03": {"job":2,"reduction":2,"moment":2,"voice":2,"restraint":2,"craft":1},
+  "P04": {"job":2,"reduction":2,"moment":1,"voice":1,"restraint":2,"craft":1},
+  "P05": {"job":2,"reduction":2,"moment":1,"voice":1,"restraint":2,"craft":2},
+  "P06": {"job":1,"reduction":2,"moment":1,"voice":1,"restraint":2,"craft":1},
+  "P07": {"job":2,"reduction":2,"moment":2,"voice":2,"restraint":1,"craft":2},
+  "P08": {"job":2,"reduction":2,"moment":1,"voice":2,"restraint":2,"craft":1},
+  "P09": {"job":2,"reduction":2,"moment":2,"voice":1,"restraint":2,"craft":2},
+  "P10": {"job":2,"reduction":2,"moment":2,"voice":1,"restraint":2,"craft":1},
+  "P11": {"job":2,"reduction":2,"moment":2,"voice":1,"restraint":2,"craft":1},
+  "P12": {"job":2,"reduction":1,"moment":2,"voice":1,"restraint":1,"craft":2}
+ },
+ "guesses_before_reveal": {"P01":"d1 complete-with","P02":"d1 complete-without","P03":"d1 medium-with","P04":"d1 simple-with","P05":"d2 medium-with","P06":"d2 simple-with","P07":"d2 complete-with","P08":"d2 complete-without","P09":"d3 complete-with","P10":"d3 complete-without","P11":"d3 simple-with","P12":"d3 medium-with"}
+}

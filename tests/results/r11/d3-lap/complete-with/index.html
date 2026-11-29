@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A84FF">
+<meta name="color-scheme" content="light">
+<title>Lap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens. Nothing below this block uses a raw value. ---------- */
+:root {
+  color-scheme: light;
+
+  /* space, 4 base */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+
+  /* radius */
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-pad: 32px; --radius-full: 999px;
+
+  /* pool-deck neutrals, tinted toward cool tile */
+  --deck: #E3EBF2;
+  --bg: #F4F7FA;
+  --surface: #FFFFFF;
+  --raised: #EAF0F6;
+  --raised-2: #D5DFE9;
+  --text: #06121C;
+  --text-2: #3B4D5E;
+  --text-3: #566878;
+  --border: color-mix(in srgb, var(--text) 11%, transparent);
+  --border-strong: color-mix(in srgb, var(--text) 22%, transparent);
+
+  /* brand: pool blue is fill, deep blue is for text on light */
+  --accent: #0A84FF;
+  --accent-hi: #4DA3FF;
+  --accent-deep: #0A5FC4;
+  --accent-tint: #E1EFFF;
+  --accent-ink: #04121E;
+  --accent-ripple: color-mix(in srgb, var(--accent-ink) 16%, transparent);
+  --accent-ring: color-mix(in srgb, var(--accent-ink) 8%, transparent);
+  --danger: #B3261E;
+  --scrim: color-mix(in srgb, var(--text) 45%, transparent);
+
+  /* type */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-18: 18px; --fs-22: 22px; --fs-28: 28px; --fs-36: 36px; --fs-48: 48px; --fs-64: 64px;
+  --fs-display: clamp(88px, 15dvh, 168px);
+  --fw-regular: 400; --fw-medium: 500; --fw-strong: 600;
+  --track-display: -0.045em;
+  --track-tight: -0.02em;
+
+  /* shape of touch */
+  --target: 48px;
+  --target-lg: 56px;
+  --row: 40px;
+  --col: 440px;
+  --hairline: 1px;
+  --ring: 3px;
+
+  /* depth */
+  --shadow-raised: 0 1px 2px color-mix(in srgb, var(--text) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--text) 6%, transparent);
+  --shadow-floating: 0 -8px 32px color-mix(in srgb, var(--text) 18%, transparent);
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms; --dur-base: 240ms; --dur-slow: 420ms;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--deck);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-16);
+  line-height: 1.5;
+  font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+h1, h2, p, dl, dd, figure { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled, [aria-disabled="true"] { cursor: default; }
+:focus-visible { outline: var(--ring) solid var(--accent-deep); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.app {
+  max-width: var(--col);
+  margin-inline: auto;
+  background: var(--bg);
+  min-height: 100dvh;
+  border-inline: var(--hairline) solid var(--border);
+}
+
+/* ---------- First screen ---------- */
+.screen {
+  min-height: max(100dvh, 690px);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto auto;
+  padding: env(safe-area-inset-top) var(--space-4) env(safe-area-inset-bottom);
+}
+
+.top { display: flex; align-items: center; justify-content: space-between; min-height: var(--target-lg); padding-top: var(--space-2); }
+.brand { font-size: var(--fs-28); font-weight: var(--fw-strong); letter-spacing: var(--track-tight); line-height: 1; }
+
+.pool { display: flex; margin: 0; padding: var(--space-1); border: 0; background: var(--raised); border-radius: var(--radius-full); }
+.pool legend { padding: 0; }
+.pool label { position: relative; }
+.pool input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pool span {
+  display: grid; place-items: center;
+  min-width: 64px; height: var(--target);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-18); font-weight: var(--fw-medium);
+  color: var(--text-2);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.pool input:checked + span { background: var(--surface); color: var(--text); box-shadow: var(--shadow-raised); }
+.pool input:not(:checked):not(:disabled):hover + span { background: var(--raised-2); }
+.pool label:has(:focus-visible) { outline: var(--ring) solid var(--accent-deep); outline-offset: 2px; border-radius: var(--radius-full); }
+.pool input:disabled { cursor: default; }
+.pool input:disabled + span { color: var(--text-3); }
+.pool input:disabled:checked + span { box-shadow: none; background: var(--raised-2); color: var(--text); }
+
+.banner { margin-top: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--surface); border: var(--hairline) solid var(--danger); color: var(--danger); font-size: var(--fs-14); }
+
+.hero { padding-top: var(--space-4); }
+.count { display: flex; align-items: flex-end; gap: var(--space-3); }
+.count-n {
+  font-size: var(--fs-display); line-height: 0.8; font-weight: var(--fw-medium);
+  letter-spacing: var(--track-display);
+  padding-top: var(--space-3);
+  margin-left: calc(var(--space-1) * -1);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.count-n.bump { transform: scale(1.04); transform-origin: left bottom; }
+.count-n[data-digits="3"] { font-size: calc(var(--fs-display) * 0.78); }
+.count-cap { padding-bottom: var(--space-1); font-size: var(--fs-14); line-height: 1.35; color: var(--text-2); }
+.count-cap b { display: block; font-size: var(--fs-22); font-weight: var(--fw-medium); color: var(--text); line-height: 1.1; }
+
+.stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--space-3); margin-top: var(--space-4); padding-top: var(--space-3); border-top: var(--hairline) solid var(--border); }
+.stat dt { font-size: var(--fs-14); color: var(--text-2); }
+.stat dd { font-size: var(--fs-28); line-height: 1.15; font-weight: var(--fw-medium); letter-spacing: var(--track-tight); }
+.stat dd small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-2); letter-spacing: 0; margin-left: var(--space-1); }
+
+/* laps */
+.laps { min-height: calc(var(--target) + var(--row) * 3 + var(--space-2)); display: flex; flex-direction: column; padding-top: var(--space-2); }
+.laps-head { display: flex; align-items: center; justify-content: space-between; min-height: var(--target); }
+.laps-head h2 { font-size: var(--fs-16); font-weight: var(--fw-medium); color: var(--text-2); }
+.laps-actions { display: flex; gap: var(--space-1); }
+.link {
+  min-height: var(--target); padding-inline: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-16); font-weight: var(--fw-medium); color: var(--accent-deep);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.link:hover:not(:disabled) { background: var(--accent-tint); }
+.link:active:not(:disabled) { background: var(--raised-2); }
+.link:disabled { color: var(--text-3); opacity: 0.6; }
+.link.quiet { color: var(--text-2); }
+.link.danger { color: var(--danger); }
+
+.rows { list-style: none; margin: 0; padding: 0; min-height: 0; overflow: hidden; }
+.row {
+  display: grid; grid-template-columns: var(--space-8) 1fr auto; align-items: center; column-gap: var(--space-3);
+  height: var(--row); border-top: var(--hairline) solid var(--border);
+  font-size: var(--fs-18);
+}
+.row .n { color: var(--text-3); font-size: var(--fs-14); }
+.row .t { font-weight: var(--fw-medium); letter-spacing: var(--track-tight); }
+.row .p { color: var(--text-2); font-size: var(--fs-14); }
+.row.live { background: var(--accent-tint); border-radius: var(--radius-sm); border-top-color: transparent; padding-inline: var(--space-2); margin-inline: calc(var(--space-2) * -1); }
+.row.live .n, .row.live .p { color: var(--accent-deep); }
+.row.live .t { color: var(--accent-deep); }
+.rows-empty { padding-top: var(--space-2); color: var(--text-2); font-size: var(--fs-16); border-top: var(--hairline) solid var(--border); display: flex; align-items: center; justify-content: space-between; min-height: var(--target); gap: var(--space-3); }
+
+/* the lane rope: signature */
+.rope { position: relative; height: var(--space-6); margin-block: var(--space-2) var(--space-3); }
+.rope svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rope .float { fill: var(--border-strong); }
+.rope .line { stroke: var(--border-strong); stroke-width: var(--hairline); }
+.rope-dot {
+  position: absolute; left: 0; top: 50%;
+  width: var(--space-6); height: var(--space-6); margin-top: calc(var(--space-3) * -1);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  border: var(--space-1) solid var(--bg);
+  box-sizing: border-box;
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+/* the pad */
+.pad {
+  position: relative; overflow: hidden;
+  width: 100%; height: clamp(192px, 28dvh, 320px);
+  display: grid; place-content: center; justify-items: center; gap: var(--space-1);
+  background: var(--accent); color: var(--accent-ink);
+  border-radius: var(--radius-pad);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.pad:hover { background: var(--accent-hi); }
+.pad.pressed, .pad:active { background: var(--accent-hi); transform: scale(0.985); }
+.pad-word { font-size: var(--fs-64); line-height: 1; font-weight: var(--fw-medium); letter-spacing: var(--track-tight); position: relative; }
+.pad-sub { font-size: var(--fs-18); font-weight: var(--fw-medium); position: relative; }
+.pad-rings { position: absolute; right: calc(var(--space-16) * -1); bottom: calc(var(--space-16) * -1); width: 360px; height: 360px; pointer-events: none; }
+.pad-rings circle { fill: none; stroke: var(--accent-ring); stroke-width: 2; }
+.pad .ripple {
+  position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: var(--radius-full);
+  background: var(--accent-ripple); pointer-events: none;
+  animation: ripple var(--dur-slow) var(--ease) forwards;
+}
+@keyframes ripple { from { transform: scale(0.4); opacity: 1; } to { transform: scale(14); opacity: 0; } }
+
+.to-history {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--target-lg); width: 100%;
+  color: var(--text-2); font-size: var(--fs-16); font-weight: var(--fw-medium);
+  transition: color var(--dur-fast) var(--ease);
+}
+.to-history:hover { color: var(--text); }
+.to-history svg { width: var(--space-4); height: var(--space-4); stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+/* ---------- History ---------- */
+.history { padding: var(--space-12) var(--space-4) var(--space-12); border-top: var(--hairline) solid var(--border); background: var(--bg); scroll-margin-top: 0; }
+.history h2 { font-size: var(--fs-36); line-height: 1.1; font-weight: var(--fw-medium); letter-spacing: var(--track-tight); }
+.history-note { margin-top: var(--space-2); color: var(--text-2); font-size: var(--fs-14); }
+.cards { display: grid; gap: var(--space-3); margin-top: var(--space-6); padding: 0; list-style: none; }
+
+.card { background: var(--surface); border: var(--hairline) solid var(--border); border-radius: var(--radius-xl); padding: var(--space-6); box-shadow: var(--shadow-raised); }
+.card.example { background: transparent; box-shadow: none; border-style: dashed; border-color: var(--border-strong); }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); font-size: var(--fs-14); color: var(--text-2); }
+.card-head .tag { color: var(--accent-deep); font-weight: var(--fw-medium); }
+.card-big { margin-top: var(--space-3); font-size: var(--fs-64); line-height: 1; font-weight: var(--fw-medium); letter-spacing: var(--track-display); }
+.card-big small { font-size: var(--fs-22); font-weight: var(--fw-regular); color: var(--text-2); letter-spacing: 0; margin-left: var(--space-2); }
+.card .stats { margin-top: var(--space-6); }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: var(--space-12); margin-top: var(--space-6); }
+.bars i { flex: 1 1 0; max-width: var(--space-3); height: calc(var(--h) * 1%); min-width: 2px; background: var(--raised-2); border-radius: 2px 2px 0 0; }
+.bars i.best { background: var(--accent); }
+.card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-3); min-height: var(--target); font-size: var(--fs-14); color: var(--text-2); }
+.card-foot b { font-weight: var(--fw-medium); color: var(--text); }
+.card-foot .link { margin-right: calc(var(--space-3) * -1); }
+
+.history-empty { margin-top: var(--space-4); color: var(--text-2); }
+.history-empty p + p { margin-top: var(--space-1); }
+.foot { margin-top: var(--space-8); color: var(--text-3); font-size: var(--fs-14); }
+
+/* ---------- Sheet ---------- */
+dialog.sheet {
+  margin: auto auto 0; width: min(100%, var(--col)); max-width: none; max-height: 90dvh;
+  border: 0; padding: var(--space-6) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  background: var(--surface); color: var(--text);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--shadow-floating);
+}
+dialog.sheet[open] { animation: rise var(--dur-base) var(--ease); }
+dialog.sheet::backdrop { background: var(--scrim); }
+@keyframes rise { from { transform: translateY(var(--space-8)); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet h2 { font-size: var(--fs-28); line-height: 1.15; font-weight: var(--fw-medium); letter-spacing: var(--track-tight); }
+.sheet-sum { margin-top: var(--space-2); color: var(--text-2); font-size: var(--fs-18); }
+.sheet-actions { display: grid; gap: var(--space-2); margin-top: var(--space-6); }
+.btn {
+  min-height: var(--target-lg); border-radius: var(--radius-lg);
+  font-size: var(--fs-18); font-weight: var(--fw-medium);
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: var(--accent-hi); }
+.btn.secondary { background: var(--raised); color: var(--text); }
+.btn.secondary:hover { background: var(--raised-2); }
+.btn.danger { background: var(--raised); color: var(--danger); }
+.btn.danger:hover { background: var(--raised-2); }
+.btn:active { transform: scale(0.985); }
+.btn:disabled { opacity: 0.45; }
+
+/* ---------- Small screens and short screens ---------- */
+@media (max-height: 760px) {
+  :root { --fs-display: clamp(80px, 14dvh, 168px); }
+  .laps { min-height: calc(var(--target) + var(--row) * 2 + var(--space-2)); }
+  .pad-word { font-size: var(--fs-48); }
+  .row.hide-short { display: none; }
+}
+@media (max-width: 360px) {
+  .stat dd { font-size: var(--fs-22); }
+  .pool span { min-width: var(--space-16); }
+}
+@media (min-width: 441px) {
+  .app { box-shadow: var(--shadow-raised); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  .pad .ripple { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <main>
+    <section class="screen" aria-label="Lap counter">
+      <div class="head">
+      <header class="top">
+        <h1 class="brand">Lap</h1>
+        <fieldset class="pool" id="pool">
+          <legend class="sr">Pool length</legend>
+          <label><input type="radio" name="pool" value="25" checked><span>25 m</span></label>
+          <label><input type="radio" name="pool" value="50"><span>50 m</span></label>
+        </fieldset>
+      </header>
+
+      <div class="banner" id="banner" role="status" hidden>Storage is blocked. This session will not be saved.</div>
+      </div>
+
+      <div class="hero">
+        <div class="count">
+          <div class="count-n" id="count" data-digits="1">0</div>
+          <p class="count-cap"><b id="lapword">laps</b><span id="one-lap">One lap is 25 m</span></p>
+        </div>
+        <dl class="stats">
+          <div class="stat"><dt>Distance</dt><dd id="dist">0<small>m</small></dd></div>
+          <div class="stat"><dt>Time</dt><dd id="time">0:00</dd></div>
+          <div class="stat"><dt>Pace</dt><dd id="pace">&ndash;<small>/100 m</small></dd></div>
+        </dl>
+      </div>
+
+      <section class="laps" aria-label="Lap times">
+        <div class="laps-head">
+          <h2>Laps</h2>
+          <div class="laps-actions">
+            <button class="link quiet" id="undo" type="button" disabled>Undo lap</button>
+            <button class="link" id="finish" type="button" disabled>Finish</button>
+          </div>
+        </div>
+        <ol class="rows" id="rows"></ol>
+        <div class="rows-empty" id="rows-empty"></div>
+      </section>
+
+      <div class="rope" aria-hidden="true">
+        <svg preserveAspectRatio="none" viewBox="0 0 400 24">
+          <line class="line" x1="0" y1="12" x2="400" y2="12"></line>
+          <g class="float" id="floats"></g>
+        </svg>
+        <div class="rope-dot" id="dot"></div>
+      </div>
+
+      <button class="pad" id="pad" type="button" aria-describedby="live">
+        <svg class="pad-rings" viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="60"/><circle cx="180" cy="180" r="110"/><circle cx="180" cy="180" r="160"/><circle cx="180" cy="180" r="210"/></svg>
+        <span class="pad-word" id="pad-word">Start</span>
+        <span class="pad-sub" id="pad-sub">Tap to start the clock</span>
+      </button>
+
+      <button class="to-history" id="to-history" type="button">
+        <span id="to-history-label">Sessions</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+      </button>
+    </section>
+
+    <section class="history" id="history" aria-labelledby="history-h">
+      <h2 id="history-h">Sessions</h2>
+      <p class="history-note">Each bar is a lap. Taller is faster.</p>
+      <div id="history-body"></div>
+      <p class="foot">Saved on this device. No account. Nothing is shared.</p>
+    </section>
+  </main>
+</div>
+
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+  <h2 id="sheet-h"></h2>
+  <p class="sheet-sum" id="sheet-sum"></p>
+  <div class="sheet-actions" id="sheet-actions"></div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'lap.v1', GUARD = 1000;
+  var params = new URLSearchParams(location.search);
+  var demo = params.get('demo');
+  var S = { pool: 25, history: [], active: null, saved: null };
+  var storageBlocked = false, lastTap = 0, pendingDelete = null;
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var o = JSON.parse(raw); if (o && Array.isArray(o.history)) { S.pool = o.pool === 50 ? 50 : 25; S.history = o.history; S.active = o.active || null; } }
+    } catch (e) { storageBlocked = true; }
+  }
+  function save() {
+    if (demo) return;
+    try { localStorage.setItem(KEY, JSON.stringify({ pool: S.pool, history: S.history, active: S.active })); storageBlocked = false; }
+    catch (e) { storageBlocked = true; }
+  }
+
+  /* ---- sample data, only with ?demo ---- */
+  function makeDemo() {
+    var day = 86400000, now = Date.now();
+    function gen(n, base, seed) {
+      var out = [];
+      for (var i = 0; i < n; i++) {
+        var wob = Math.sin(i * 1.7 + seed) * 0.03 + Math.cos(i * 0.6 + seed * 2) * 0.02;
+        out.push(Math.round(base * (1 + wob + i / n * 0.1) * 100) * 10);
+      }
+      return out;
+    }
+    var d = new Date(now - day); d.setHours(7, 10, 0, 0);
+    var d2 = new Date(now - 3 * day); d2.setHours(18, 25, 0, 0);
+    var d3 = new Date(now - 6 * day); d3.setHours(7, 5, 0, 0);
+    var d4 = new Date(now - 9 * day); d4.setHours(12, 40, 0, 0);
+    return [
+      { id: 1, date: +d, pool: 50, laps: gen(30, 88, 1) },
+      { id: 2, date: +d2, pool: 25, laps: gen(40, 43, 2) },
+      { id: 3, date: +d3, pool: 25, laps: gen(24, 46, 3) },
+      { id: 4, date: +d4, pool: 50, laps: gen(20, 92, 4) }
+    ];
+  }
+
+  /* ---- format ---- */
+  var $ = function (id) { return document.getElementById(id); };
+  function p2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtLap(ms) { var t = Math.floor(ms / 100), m = Math.floor(t / 600), s = Math.floor((t % 600) / 10); return m + ':' + p2(s) + '.' + (t % 10); }
+  function fmtTotal(ms) { var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? h + ':' + p2(m) + ':' + p2(s % 60) : m + ':' + p2(s % 60); }
+  function fmtPace(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ':' + p2(sec % 60); }
+  function fmtNum(n) { return n.toLocaleString('en-US'); }
+  function fmtDate(ms) {
+    var d = new Date(ms);
+    return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '') + ', ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+  function lapsOf(marks) { return marks.map(function (m, i) { return m - (i ? marks[i - 1] : 0); }); }
+
+  /* ---- actions ---- */
+  function tap(x, y) {
+    var now = Date.now();
+    if (!S.active) { S.active = { start: now, marks: [] }; S.saved = null; lastTap = now; say('Clock started.'); }
+    else {
+      if (now - lastTap < GUARD) return;
+      S.active.marks.push(now - S.active.start); lastTap = now;
+      var n = S.active.marks.length, ms = lapsOf(S.active.marks)[n - 1];
+      say('Lap ' + n + ', ' + fmtLap(ms) + '.');
+      bump();
+    }
+    if (navigator.vibrate) { try { navigator.vibrate(18); } catch (e) {} }
+    ripple(x, y);
+    save(); render();
+  }
+  function undo() {
+    if (!S.active || !S.active.marks.length) return;
+    S.active.marks.pop(); lastTap = 0; say('Last lap removed.'); save(); render();
+  }
+  function say(t) { $('live').textContent = t; }
+  function bump() { var c = $('count'); c.classList.add('bump'); setTimeout(function () { c.classList.remove('bump'); }, 120); }
+  function ripple(x, y) {
+    var pad = $('pad'), r = pad.getBoundingClientRect(), el = document.createElement('span');
+    el.className = 'ripple';
+    el.style.left = (x == null ? r.width / 2 : x - r.left) + 'px';
+    el.style.top = (y == null ? r.height / 2 : y - r.top) + 'px';
+    pad.appendChild(el); setTimeout(function () { el.remove(); }, 460);
+  }
+
+  /* ---- sheet ---- */
+  var sheet = $('sheet'), lastFocus = null;
+  function openSheet(title, summary, actions) {
+    lastFocus = document.activeElement;
+    $('sheet-h').textContent = title; $('sheet-sum').textContent = summary;
+    var box = $('sheet-actions'); box.textContent = '';
+    actions.forEach(function (a) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + a.kind; b.textContent = a.label;
+      b.addEventListener('click', function () { sheet.close(); a.run(); }); box.appendChild(b);
+    });
+    sheet.showModal();
+  }
+  sheet.addEventListener('close', function () { if (lastFocus && lastFocus.focus) lastFocus.focus(); });
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
+
+  function summaryOf(laps, pool) {
+    var dist = laps.length * pool;
+    return laps.length + (laps.length === 1 ? ' lap, ' : ' laps, ') + fmtNum(dist) + ' m, ' + fmtTotal(sum(laps));
+  }
+  function finish() {
+    if (!S.active || !S.active.marks.length) return;
+    var laps = lapsOf(S.active.marks), pool = S.pool;
+    openSheet('Nice swim.', summaryOf(laps, pool), [
+      { kind: 'primary', label: 'Save session', run: function () {
+        S.history.unshift({ id: Date.now(), date: S.active.start, pool: pool, laps: laps });
+        S.saved = fmtNum(laps.length * pool) + ' m'; S.active = null; save(); render(); say('Session saved.');
+      } },
+      { kind: 'secondary', label: 'Keep swimming', run: function () {} },
+      { kind: 'danger', label: 'Discard', run: function () { S.active = null; S.saved = null; save(); render(); say('Session discarded.'); } }
+    ]);
+  }
+  function askDelete(id) {
+    var s = S.history.filter(function (h) { return h.id === id; })[0]; if (!s) return;
+    openSheet('Delete this session?', fmtDate(s.date) + ', ' + fmtNum(s.laps.length * s.pool) + ' m. This cannot be undone.', [
+      { kind: 'danger', label: 'Delete session', run: function () { S.history = S.history.filter(function (h) { return h.id !== id; }); save(); render(); say('Session deleted.'); } },
+      { kind: 'secondary', label: 'Keep it', run: function () {} }
+    ]);
+  }
+
+  /* ---- render ---- */
+  function elapsed() { return S.active ? Date.now() - S.active.start : 0; }
+
+  function render() {
+    var a = S.active, pool = S.pool;
+    var marks = a ? a.marks : [], n = marks.length, laps = lapsOf(marks);
+    var cnt = $('count'); cnt.textContent = n; cnt.setAttribute('data-digits', String(n).length >= 3 ? 3 : 1);
+    $('lapword').textContent = n === 1 ? 'lap' : 'laps';
+    $('one-lap').textContent = 'One lap is ' + pool + ' m';
+    $('dist').innerHTML = fmtNum(n * pool) + '<small>m</small>';
+    $('pace').innerHTML = n ? fmtPace(marks[n - 1] / 1000 / (n * pool) * 100) + '<small>/100 m</small>' : '&ndash;<small>/100 m</small>';
+
+    document.querySelectorAll('input[name=pool]').forEach(function (i) { i.checked = +i.value === pool; i.disabled = !!a; });
+    $('undo').disabled = !n; $('finish').disabled = !n;
+
+    $('pad-word').textContent = a ? 'Tap' : 'Start';
+    $('pad-sub').textContent = a ? 'at the wall, lap ' + (n + 1) : 'Tap to start the clock';
+    $('pad').setAttribute('aria-label', a ? 'Count lap ' + (n + 1) : 'Start the clock');
+
+    // rope marker: far wall after an odd lap
+    moveDot();
+
+    // rows: live lap first, then the latest finished laps
+    var rows = $('rows'), html = '';
+    if (a) {
+      html += '<li class="row live"><span class="n">' + (n + 1) + '</span><span class="t" id="live-t">0:00.0</span><span class="p">now</span></li>';
+      for (var i = n - 1, k = 0; i >= 0 && k < 2; i--, k++) {
+        html += '<li class="row' + (k ? ' hide-short' : '') + '"><span class="n">' + (i + 1) + '</span><span class="t">' + fmtLap(laps[i]) + '</span><span class="p">' + fmtPace(laps[i] / 1000 / pool * 100) + ' /100 m</span></li>';
+      }
+    }
+    rows.innerHTML = html; rows.hidden = !a;
+    var empty = $('rows-empty');
+    if (a) { empty.hidden = true; }
+    else {
+      empty.hidden = false;
+      empty.innerHTML = S.saved
+        ? '<span>Saved. ' + S.saved + ' in the books.</span>'
+        : '<span>Lap times land here.</span>';
+    }
+
+    $('banner').hidden = !storageBlocked;
+    $('to-history-label').textContent = S.history.length ? 'Sessions, ' + S.history.length : 'Sessions';
+    renderHistory();
+    tick();
+  }
+
+  function tick() {
+    if (!S.active) { $('time').textContent = '0:00'; return; }
+    var e = elapsed(); $('time').textContent = fmtTotal(e);
+    var m = S.active.marks, last = m.length ? m[m.length - 1] : 0, lt = $('live-t');
+    if (lt) lt.textContent = fmtLap(Math.max(0, e - last));
+  }
+
+  function moveDot() {
+    var rope = document.querySelector('.rope'), dot = $('dot');
+    var far = S.active && S.active.marks.length % 2 === 1;
+    var w = rope.clientWidth - dot.offsetWidth;
+    dot.style.transform = 'translateX(' + (far ? w : 0) + 'px)';
+  }
+
+  function cardHTML(s, example) {
+    var pool = s.pool, laps = s.laps, total = sum(laps), dist = laps.length * pool;
+    var min = Math.min.apply(null, laps), max = Math.max.apply(null, laps);
+    var bi = laps.indexOf(min);
+    var bars = laps.map(function (t, i) {
+      var h = max === min ? 100 : 30 + 70 * (max - t) / (max - min);
+      return '<i style="--h:' + Math.round(h) + '"' + (i === bi ? ' class="best"' : '') + '></i>';
+    }).join('');
+    return '<article class="card' + (example ? ' example' : '') + '">' +
+      '<div class="card-head"><span>' + (example ? 'Example' : fmtDate(s.date)) + '</span><span class="' + (example ? 'tag' : '') + '">' + pool + ' m pool</span></div>' +
+      '<p class="card-big">' + fmtNum(dist) + '<small>m</small></p>' +
+      '<dl class="stats"><div class="stat"><dt>Time</dt><dd>' + fmtTotal(total) + '</dd></div>' +
+      '<div class="stat"><dt>Pace</dt><dd>' + fmtPace(total / 1000 / dist * 100) + '<small>/100 m</small></dd></div>' +
+      '<div class="stat"><dt>Laps</dt><dd>' + laps.length + '</dd></div></dl>' +
+      '<div class="bars" role="img" aria-label="Lap times, ' + laps.length + ' laps, fastest ' + fmtLap(min) + '">' + bars + '</div>' +
+      '<div class="card-foot"><span>Fastest lap <b>' + fmtLap(min) + '</b></span>' +
+      (example ? '' : '<button class="link danger" type="button" data-del="' + s.id + '" aria-label="Delete session of ' + fmtDate(s.date) + '">Delete</button>') +
+      '</div></article>';
+  }
+
+  function renderHistory() {
+    var body = $('history-body');
+    if (S.history.length) {
+      body.innerHTML = '<ul class="cards">' + S.history.map(function (s) { return '<li>' + cardHTML(s) + '</li>'; }).join('') + '</ul>';
+    } else {
+      var ex = { pool: 25, laps: [44100, 42800, 43500, 41900, 42300, 41200, 40800, 41700, 40400, 39900, 40900, 41500, 40100, 39600, 40300, 41000, 40700, 39800, 40200, 39400] };
+      body.innerHTML = '<div class="history-empty"><p>No sessions yet.</p><p>Finish a swim and it lands here.</p></div><ul class="cards"><li>' + cardHTML(ex, true) + '</li></ul>';
+    }
+  }
+
+  /* ---- wiring ---- */
+  var pad = $('pad');
+  pad.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault(); pad.classList.add('pressed'); tap(e.clientX, e.clientY);
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { pad.addEventListener(t, function () { pad.classList.remove('pressed'); }); });
+  pad.addEventListener('click', function (e) { if (e.detail === 0) tap(); }); // keyboard
+  $('undo').addEventListener('click', undo);
+  $('finish').addEventListener('click', finish);
+  $('to-history').addEventListener('click', function () { $('history').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  document.querySelectorAll('input[name=pool]').forEach(function (i) { i.addEventListener('change', function () { if (!S.active) { S.pool = +i.value; save(); render(); } }); });
+  $('history-body').addEventListener('click', function (e) { var b = e.target.closest('[data-del]'); if (b) askDelete(+b.getAttribute('data-del')); });
+  addEventListener('resize', moveDot);
+
+  // rope floats
+  (function () { var g = $('floats'), h = ''; for (var i = 0; i < 25; i++) h += '<rect x="' + (i * 16 + 4) + '" y="9" width="8" height="6" rx="3"/>'; g.innerHTML = h; })();
+
+  load();
+  if (demo) {
+    S.history = makeDemo();
+    if (demo === 'run') {
+      var marks = [], t = 0, base = [41200, 40800, 42100, 41500, 40300, 40900, 41800, 40100, 41100, 40600, 41700, 40800, 41300];
+      base.forEach(function (b) { t += b; marks.push(t); });
+      S.active = { start: Date.now() - t - 12400, marks: marks }; S.pool = 25;
+    }
+  }
+  render();
+  setInterval(tick, 100);
+})();
+</script>
+</body>
+</html>

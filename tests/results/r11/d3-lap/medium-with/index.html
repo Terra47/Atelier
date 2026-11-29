@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EAF3F5">
+<title>Lap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;
+  --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;--radius-2xl:24px;
+  --bg:#EAF3F5;--surface:#F6FAFB;--raised:#FFFFFF;
+  --text:#08202B;--text-2:#35505C;--text-3:#4F6772;
+  --border:color-mix(in srgb,var(--text) 12%,transparent);
+  --border-strong:color-mix(in srgb,var(--text) 55%,transparent);
+  --accent:#C23A06;--accent-ink:#FFFFFF;--accent-press:#A02F04;
+  --good:#17603F;
+  --font-ui:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-num:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --ease:cubic-bezier(0.22,1,0.36,1);--dur-fast:150ms;--dur-base:240ms;--dur-slow:360ms;
+  --shadow-raised:0 1px 2px rgba(8,32,43,.10),0 2px 8px rgba(8,32,43,.06);
+  --shadow-float:0 -8px 32px rgba(8,32,43,.18);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font-ui);min-height:100dvh;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:max(var(--space-2),env(safe-area-inset-top)) var(--space-4) max(var(--space-4),env(safe-area-inset-bottom));gap:var(--space-3)}
+.num{font-family:var(--font-num);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0;line-height:1}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.brand{font:500 22px/1 var(--font-ui);display:flex;align-items:center;gap:var(--space-2)}
+.brand svg{width:28px;height:12px}
+.btn-text{min-height:48px;padding:0 var(--space-4);border-radius:var(--radius-lg);font-weight:500;border:2px solid var(--border-strong);background:var(--raised);transition:background-color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.btn-text:hover{background:var(--surface)}
+.btn-text:active{transform:scale(.97);background:var(--bg)}
+.btn-text[disabled]{color:var(--text-3);border-color:var(--border);background:transparent;cursor:not-allowed}
+
+/* hero */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);padding-top:var(--space-2)}
+.hero-label{font-size:16px;color:var(--text-2);font-weight:500}
+.count{font-size:clamp(128px,40vw,176px);display:block;margin-top:var(--space-1)}
+.dist{text-align:right;padding-bottom:var(--space-3)}
+.dist .num{font-size:56px;display:block}
+.dist small{font-size:16px;color:var(--text-2)}
+.msg{font-size:18px;font-weight:500;min-height:28px}
+
+/* rope: signature */
+.rope{position:relative;height:20px;display:flex;align-items:center;justify-content:space-between;padding:0 2px}
+.rope::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--border-strong);transform:translateY(-50%)}
+.rope i{position:relative;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--border-strong);transition:background-color var(--dur-base) var(--ease),border-color var(--dur-base) var(--ease)}
+.rope i.on{background:var(--accent);border-color:var(--accent)}
+.rope i.pop{animation:pop var(--dur-base) var(--ease)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:var(--space-2)}
+.stat{background:var(--raised);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-2) var(--space-3)}
+.stat span{display:block;font-size:14px;color:var(--text-2)}
+.stat .num{font-size:32px;display:block;margin-top:2px}
+.stat.live{border:2px solid var(--text)}
+
+/* laps */
+.laps{list-style:none;padding:0;background:var(--raised);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.laps li{display:grid;grid-template-columns:56px 1fr auto auto;gap:var(--space-3);align-items:baseline;padding:0 var(--space-3);height:40px;line-height:40px;border-top:1px solid var(--border);font-size:16px}
+.laps li:first-child{border-top:0}
+.laps .n{color:var(--text-2)}
+.laps .t{font-size:24px;font-family:var(--font-num);font-weight:600;font-variant-numeric:tabular-nums}
+.laps .d{font-size:14px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.laps .best{font-size:14px;font-weight:600;color:var(--good)}
+.laps li.empty{display:block;height:auto;line-height:1.4;padding:var(--space-3);color:var(--text-2);font-size:16px}
+.laps-wrap{max-height:122px;overflow:auto;border-radius:var(--radius-lg)}
+
+/* controls */
+.row{display:grid;grid-template-columns:auto 1fr 1fr;gap:var(--space-2);align-items:stretch}
+.seg{display:flex;border:2px solid var(--text);border-radius:var(--radius-lg);overflow:hidden;background:var(--raised)}
+.seg button{min-width:64px;min-height:48px;padding:0 var(--space-3);font-weight:600;transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+.seg button+button{border-left:2px solid var(--text)}
+.seg button[aria-checked="true"]{background:var(--text);color:var(--bg)}
+.seg button:not([aria-checked="true"]):hover{background:var(--surface)}
+.seg button:not([aria-checked="true"]):active{background:var(--bg)}
+.seg.locked{border-color:var(--border-strong)}
+.seg.locked button{cursor:not-allowed}
+.seg.locked button+button{border-color:var(--border-strong)}
+.seg.locked button[aria-checked="true"]{background:var(--text-2)}
+.seg.locked button:not([aria-checked="true"]){color:var(--text-3)}
+
+.pad{flex:1;min-height:168px;border-radius:var(--radius-2xl);background:var(--accent);color:var(--accent-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);box-shadow:var(--shadow-raised);transition:background-color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.pad:hover{background:var(--accent-press)}
+.pad:active{transform:scale(.985);background:var(--accent-press)}
+.pad:focus-visible{outline-color:var(--text);outline-offset:4px}
+.pad b{font:600 64px/1 var(--font-num);letter-spacing:0}
+.pad span{font-size:18px;font-weight:500}
+
+/* history sheet */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:82dvh;background:var(--surface);color:var(--text);border-radius:var(--radius-2xl) var(--radius-2xl) 0 0;box-shadow:var(--shadow-float);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:rise var(--dur-slow) var(--ease)}
+dialog::backdrop{background:rgba(8,32,43,.55)}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.handle{width:48px;height:4px;border-radius:2px;background:var(--border-strong);margin:var(--space-3) auto 0}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-4)}
+.sheet-head h2{font:500 22px/1.2 var(--font-ui)}
+.sessions{list-style:none;padding:0 var(--space-4) max(var(--space-4),env(safe-area-inset-bottom));overflow:auto;display:grid;gap:var(--space-2)}
+.sessions li{background:var(--raised);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-3) var(--space-4);display:grid;grid-template-columns:1fr auto;gap:0 var(--space-4);align-items:center}
+.sessions .when{color:var(--text-2);font-size:14px}
+.sessions .big{font-size:36px;text-align:right}
+.sessions .meta{font-size:16px}
+.sessions .unit{font-size:14px;color:var(--text-2);text-align:right}
+.sessions li.empty{display:block;color:var(--text-2);border-style:dashed}
+.state-note{padding:0 var(--space-4) var(--space-3);color:var(--text-2);font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:max(var(--space-4),env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--text);color:var(--bg);padding:var(--space-3) var(--space-6);border-radius:var(--radius-xl);font-weight:500;transition:opacity var(--dur-base) var(--ease),transform var(--dur-base) var(--ease);z-index:5;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-height:700px){
+  .count{font-size:112px}.dist .num{font-size:44px}.pad{min-height:120px}.laps-wrap{max-height:82px}
+}
+@media (min-width:481px){.app{padding-top:var(--space-6)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1 class="brand">
+      <svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="6" r="4" fill="var(--accent)"/><circle cx="14" cy="6" r="4" fill="var(--accent)"/><circle cx="22" cy="6" r="4" fill="var(--accent)"/></svg>
+      Lap
+    </h1>
+    <button class="btn-text" id="openHistory" type="button">History</button>
+  </header>
+
+  <section aria-label="Count">
+    <div class="hero">
+      <div>
+        <div class="hero-label">Laps</div>
+        <span class="num count" id="count">0</span>
+      </div>
+      <div class="dist">
+        <span class="num" id="dist">0</span>
+        <small id="distUnit">metres</small>
+      </div>
+    </div>
+    <div class="rope" id="rope" aria-hidden="true"></div>
+  </section>
+
+  <p class="msg" id="msg" role="status" aria-live="polite">Pick your pool. Tap to start.</p>
+
+  <section class="stats" aria-label="Times">
+    <div class="stat live"><span>This lap</span><b class="num" id="cur">0:00.0</b></div>
+    <div class="stat"><span>Last lap</span><b class="num" id="last">--</b></div>
+    <div class="stat"><span>Total</span><b class="num" id="total">0:00</b></div>
+  </section>
+
+  <div class="laps-wrap">
+    <ul class="laps" id="laps" aria-label="Lap times, newest first"></ul>
+  </div>
+
+  <div class="row">
+    <div class="seg" id="seg" role="radiogroup" aria-label="Pool length">
+      <button type="button" role="radio" aria-checked="true" data-len="25">25 m</button>
+      <button type="button" role="radio" aria-checked="false" data-len="50">50 m</button>
+    </div>
+    <button class="btn-text" id="undo" type="button" disabled>Undo lap</button>
+    <button class="btn-text" id="finish" type="button" disabled>Finish</button>
+  </div>
+
+  <button class="pad" id="pad" type="button" aria-describedby="padHint">
+    <b id="padMain">Start</b>
+    <span id="padHint">Tap, then tap again at each wall</span>
+  </button>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="handle" aria-hidden="true"></div>
+  <div class="sheet-head"><h2 id="sheetTitle">Your swims</h2><button class="btn-text" id="closeHistory" type="button">Close</button></div>
+  <p class="state-note" id="stateNote" hidden></p>
+  <ul class="sessions" id="sessions"></ul>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var KEY="lap.sessions.v1", BEADS=10;
+  var len=25, running=false, t0=0, marks=[], tick=null, memory=null, storageOk=true, wake=null;
+
+  function fmt(ms,tenths){
+    var s=Math.max(0,ms)/1000, m=Math.floor(s/60), r=s-m*60;
+    var sec=tenths?r.toFixed(1):Math.floor(r)+"";
+    if(sec.length<(tenths?4:2))sec="0"+sec;
+    return m+":"+sec;
+  }
+  function loadSessions(){
+    if(memory)return memory;
+    try{var raw=localStorage.getItem(KEY);if(raw)return JSON.parse(raw);}catch(e){storageOk=false;}
+    var d=Date.now(),day=86400000;
+    return [
+      {id:1,at:d-day,laps:32,len:25,ms:1632000},
+      {id:2,at:d-3*day,laps:20,len:50,ms:1710000},
+      {id:3,at:d-6*day,laps:24,len:25,ms:1236000}
+    ];
+  }
+  function saveSessions(list){
+    memory=list;
+    try{localStorage.setItem(KEY,JSON.stringify(list));}catch(e){storageOk=false;}
+  }
+
+  var rope=$("rope");
+  for(var b=0;b<BEADS;b++)rope.appendChild(document.createElement("i"));
+  function drawRope(pop){
+    var n=marks.length, on=n===0?0:((n-1)%BEADS)+1, beads=rope.children;
+    for(var i=0;i<BEADS;i++){beads[i].className=i<on?"on":"";}
+    if(pop&&on>0){beads[on-1].classList.add("pop");}
+  }
+
+  function lapTimes(){
+    var out=[],prev=t0;
+    for(var i=0;i<marks.length;i++){out.push(marks[i]-prev);prev=marks[i];}
+    return out;
+  }
+  function render(pop){
+    var n=marks.length, times=lapTimes();
+    $("count").textContent=n;
+    $("dist").textContent=(n*len).toLocaleString("en");
+    $("distUnit").textContent="metres in a "+len+" m pool";
+    $("last").textContent=n?fmt(times[n-1],true):"--";
+    $("padMain").textContent=running?"Lap":"Start";
+    $("padHint").textContent=running?"Tap when you touch the wall":"Tap, then tap again at each wall";
+    $("undo").disabled=!n; $("finish").disabled=!running;
+    var seg=$("seg"); seg.classList.toggle("locked",running);
+    Array.prototype.forEach.call(seg.children,function(btn){
+      btn.setAttribute("aria-checked",String(+btn.dataset.len===len));
+      btn.setAttribute("aria-disabled",String(running));
+    });
+    var ul=$("laps"); ul.innerHTML="";
+    if(!n){
+      var e=document.createElement("li");e.className="empty";
+      e.textContent=running?"Swim to the wall. Your first lap time lands here.":"Lap times land here, newest on top.";
+      ul.appendChild(e);
+    }else{
+      var best=Math.min.apply(null,times);
+      for(var i=n-1;i>=0;i--){
+        var li=document.createElement("li");
+        var d=i>0?(times[i]-times[i-1])/1000:null;
+        li.innerHTML='<span class="n">Lap '+(i+1)+'</span><span class="t">'+fmt(times[i],true)+'</span><span class="d">'+(d===null?"":(d>0?"+":"−")+Math.abs(d).toFixed(1)+" s")+'</span><span class="best">'+(n>1&&times[i]===best?"Best":"")+'</span>';
+        ul.appendChild(li);
+      }
+    }
+    drawRope(pop);
+    update();
+  }
+  function update(){
+    if(!running){$("cur").textContent="0:00.0";return;}
+    var now=performance.now(), last=marks.length?marks[marks.length-1]:t0;
+    $("cur").textContent=fmt(now-last,true);
+    $("total").textContent=fmt(now-t0,false);
+  }
+  function say(t){$("msg").textContent=t;}
+  function toast(t){
+    var el=$("toast");el.textContent=t;el.classList.add("show");
+    clearTimeout(toast.h);toast.h=setTimeout(function(){el.classList.remove("show")},3500);
+  }
+
+  function lap(){
+    var now=performance.now();
+    if(!running){
+      running=true;t0=now;marks=[];
+      tick=setInterval(update,100);
+      say("Go. Steady start.");
+      try{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){wake=w}).catch(function(){})}catch(e){}
+      render(false);
+    }else{
+      marks.push(now);
+      var n=marks.length,t=lapTimes(),msg;
+      if(n%10===0)msg=n+" laps. Strong.";
+      else if(n===1)msg="Lap 1. Good start.";
+      else{var d=(t[n-1]-t[n-2])/1000;
+        msg=d<-0.5?"Lap "+n+". "+Math.abs(d).toFixed(1)+" s quicker.":d>1.5?"Lap "+n+". Easy does it.":"Lap "+n+". Steady.";}
+      say(msg);
+      try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+      render(true);
+    }
+  }
+  function undo(){
+    if(!marks.length)return;
+    marks.pop();say("Lap removed. Keep going.");render(false);
+  }
+  function finish(){
+    var n=marks.length;
+    clearInterval(tick);running=false;
+    try{if(wake){wake.release();wake=null}}catch(e){}
+    if(n>0){
+      var list=loadSessions();list.unshift({id:Date.now(),at:Date.now(),laps:n,len:len,ms:marks[n-1]-t0});
+      saveSessions(list);
+      toast("Saved. "+n+" laps, "+(n*len).toLocaleString("en")+" m. Nice work.");
+    }else toast("Nothing to save yet. Next time.");
+    marks=[];t0=0;say("Pick your pool. Tap to start.");
+    $("total").textContent="0:00";
+    render(false);
+  }
+
+  $("pad").addEventListener("click",lap);
+  $("undo").addEventListener("click",undo);
+  $("finish").addEventListener("click",finish);
+  $("seg").addEventListener("click",function(e){
+    var btn=e.target.closest("button");if(!btn)return;
+    if(running){toast("Pool length is locked while you swim. Finish first.");return;}
+    len=+btn.dataset.len;render(false);
+  });
+
+  function dayLabel(ts){
+    var d=new Date(ts),n=new Date(),a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+    var diff=Math.round((b-a)/86400000),time=d.toLocaleTimeString("en",{hour:"numeric",minute:"2-digit"});
+    if(diff===0)return "Today, "+time;if(diff===1)return "Yesterday, "+time;
+    return d.toLocaleDateString("en",{weekday:"short",day:"numeric",month:"short"})+", "+time;
+  }
+  function renderHistory(){
+    var list=loadSessions(),ul=$("sessions");ul.innerHTML="";
+    var note=$("stateNote");
+    note.hidden=storageOk;if(!storageOk)note.textContent="Saving is off in this browser. Swims last until you close the page.";
+    if(!list.length){var li=document.createElement("li");li.className="empty";li.textContent="No swims yet. Your first one will be here.";ul.appendChild(li);return;}
+    list.forEach(function(s){
+      var li=document.createElement("li"),avg=s.ms/s.laps;
+      li.innerHTML='<div><div class="when">'+dayLabel(s.at)+'</div><div class="meta">'+s.laps+' laps in a '+s.len+' m pool</div><div class="when">'+fmt(s.ms,false)+' total, '+fmt(avg,false)+' per lap</div></div>'+
+        '<div><div class="num big">'+(s.laps*s.len).toLocaleString("en")+'</div><div class="unit">metres</div></div>';
+      ul.appendChild(li);
+    });
+  }
+  $("openHistory").addEventListener("click",function(){renderHistory();$("sheet").showModal();});
+  $("closeHistory").addEventListener("click",function(){$("sheet").close();});
+  $("sheet").addEventListener("click",function(e){if(e.target===this)this.close();});
+
+  render(false);
+})();
+</script>
+</body>
+</html>

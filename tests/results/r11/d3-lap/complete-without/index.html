@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F7FB">
+<title>Lap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0A84FF; --blue-deep:#0060C7; --ink:#0B1B2E; --ink-2:#44566B; --ink-3:#6B7C90;
+  --bg:#F4F7FB; --card:#FFFFFF; --line:#D9E2EC; --tint:#E3F0FF;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+
+header{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.03em}
+.seg{display:flex;background:#E4EBF3;border-radius:14px;padding:4px}
+.seg button{min-width:64px;height:44px;border-radius:11px;font-weight:700;font-size:16px;color:var(--ink-2)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(11,27,46,.18)}
+.seg button:disabled{opacity:.45}
+
+.hero{padding:20px 0 8px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.laps{font-size:176px;line-height:.9;font-weight:800;letter-spacing:-.06em;margin:6px 0 0 -6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:14px 0 14px 14px;border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.stat small{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase}
+.msg{margin-top:14px;font-size:17px;font-weight:500;color:var(--ink-2);min-height:26px}
+
+.tap{display:block;width:100%;height:240px;margin-top:16px;border-radius:32px;background:var(--blue);color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 10px 0 var(--blue-deep);transition:transform .08s,box-shadow .08s;touch-action:manipulation;user-select:none}
+.tap:active,.tap.hit{transform:translateY(8px);box-shadow:0 2px 0 var(--blue-deep)}
+.tap svg{position:absolute;inset:0;width:100%;height:100%}
+.tap span{position:relative;display:block;font-size:44px;font-weight:800;letter-spacing:-.03em}
+.tap em{position:relative;display:block;font-style:normal;font-size:16px;font-weight:600;opacity:.9;margin-top:6px}
+.tap .in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.actions{display:flex;gap:12px;margin-top:26px}
+.btn{flex:1;height:60px;border-radius:18px;font-weight:700;font-size:17px;border:2px solid var(--ink);color:var(--ink)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+
+h2{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:40px 0 12px}
+.splits{list-style:none;padding:0}
+.splits li{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:19px;font-weight:600}
+.splits li span:first-child{color:var(--ink-3);font-size:15px}
+.splits li.best span:last-child{color:var(--blue-deep)}
+.splits li.best span:last-child::after{content:" fastest";font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.empty{color:var(--ink-3);font-size:16px;padding:6px 0}
+
+.card{background:var(--card);border-radius:24px;padding:18px;margin-bottom:12px;border:1px solid var(--line)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start}
+.card .date{font-size:15px;font-weight:600;color:var(--ink-2)}
+.card .dist{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:6px}
+.card .dist small{font-size:18px;font-weight:700;color:var(--ink-3);letter-spacing:0;margin-left:2px}
+.chip{font-size:13px;font-weight:700;background:var(--tint);color:var(--blue-deep);border-radius:99px;padding:5px 10px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:44px;margin:16px 0 14px}
+.bars i{flex:1;background:var(--blue);border-radius:3px 3px 1px 1px;min-height:4px;opacity:.9}
+.row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:12px}
+.row div small{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.row div b{font-size:18px;font-weight:700}
+footer{margin-top:28px;font-size:14px;color:var(--ink-3);line-height:1.5}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#0A84FF"/><path d="M5 12q2.5-3 5 0t5 0 5 0 5 0M5 19q2.5-3 5 0t5 0 5 0 5 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+    Lap
+  </div>
+  <div class="seg" role="group" aria-label="Pool length">
+    <button id="p25" aria-pressed="true">25 m</button>
+    <button id="p50" aria-pressed="false">50 m</button>
+  </div>
+</header>
+
+<section class="hero" aria-live="off">
+  <div class="eyebrow">Laps</div>
+  <div class="laps num" id="laps">0</div>
+  <div class="stats">
+    <div class="stat"><small>Distance</small><b class="num" id="dist">0 m</b></div>
+    <div class="stat"><small>Time</small><b class="num" id="elapsed">0:00</b></div>
+    <div class="stat"><small>Pace /100 m</small><b class="num" id="pace">--</b></div>
+  </div>
+  <p class="msg" id="msg" aria-live="polite">Pick a length. Tap at the wall.</p>
+</section>
+
+<button class="tap" id="tap" aria-label="Count a lap">
+  <svg viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round">
+      <path d="M-10 60q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0"/>
+      <path d="M-10 120q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0"/>
+      <path d="M-10 180q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0"/>
+    </g>
+  </svg>
+  <div class="in"><span>Tap lap</span><em id="tapsub">First tap starts the clock</em></div>
+</button>
+
+<div class="actions">
+  <button class="btn" id="undo" disabled>Undo</button>
+  <button class="btn solid" id="finish" disabled>Finish and save</button>
+</div>
+
+<h2>This session</h2>
+<ol class="splits" id="splits"><li class="empty" style="border:0">No laps yet.</li></ol>
+
+<h2>History</h2>
+<div id="history"></div>
+
+<footer>Sessions are saved on this device. No account. One lap is one length.</footer>
+</main>
+
+<script>
+(function(){
+  var KEY='lap.sessions.v1';
+  var $=function(i){return document.getElementById(i)};
+  var len=25, start=0, last=0, splits=[], timer=null;
+
+  function fmt(ms,d){var s=ms/1000,m=Math.floor(s/60),r=s-m*60;
+    return m+':'+(r<10?'0':'')+r.toFixed(d||0)}
+  function paceOf(totalMs,laps,l){return laps?totalMs/laps*(100/l):0}
+  function load(){try{var v=JSON.parse(localStorage.getItem(KEY));if(v)return v}catch(e){}
+    var d=Date.now(),day=864e5;
+    return [
+      {t:d-1*day,len:25,s:mk(25,36,40,32,6)},
+      {t:d-3*day,len:50,s:mk(50,44,76,56,5)},
+      {t:d-6*day,len:25,s:mk(25,38,60,34,5)}];}
+  function mk(l,n,base,sp){var a=[];for(var i=0;i<n;i++)a.push(Math.round((base+Math.sin(i*1.3)*sp*0.5+i*0.15)*1000/ (l===50?1:2.2)));return a}
+  function save(h){try{localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}}
+  var hist=load();
+
+  function tick(){
+    var n=Date.now()-start;$('elapsed').textContent=fmt(n);
+  }
+  function render(){
+    var n=splits.length,total=splits.reduce(function(a,b){return a+b},0);
+    $('laps').textContent=n;
+    $('dist').textContent=(n*len).toLocaleString('en')+' m';
+    $('pace').textContent=n?fmt(paceOf(total,n,len)):'--';
+    $('undo').disabled=!n;$('finish').disabled=!n;
+    $('p25').disabled=$('p50').disabled=n>0;
+    var ol=$('splits');
+    if(!n){ol.innerHTML='<li class="empty" style="border:0">No laps yet.</li>';}
+    else{var best=Math.min.apply(null,splits);
+      ol.innerHTML=splits.map(function(v,i){return{v:v,i:i}}).reverse().slice(0,6).map(function(o){
+        return '<li class="'+(o.v===best&&n>1?'best':'')+'"><span>Lap '+(o.i+1)+'</span><span class="num">'+fmt(o.v,1)+'</span></li>'}).join('');}
+    $('tapsub').textContent=n?'Last lap '+fmt(splits[n-1],1):'First tap starts the clock';
+    var msgs=['Pick a length. Tap at the wall.','Under way.','Steady.','Good rhythm.','Keep it easy.'];
+    $('msg').textContent=n===0?msgs[0]:(n%10===0?n*len+' m. Nicely done.':msgs[1+(n%3)]);
+  }
+  function renderHist(){
+    var h=$('history');
+    if(!hist.length){h.innerHTML='<p class="empty">Nothing saved yet. Finish a swim to keep it.</p>';return}
+    h.innerHTML=hist.map(function(s){
+      var n=s.s.length,tot=s.s.reduce(function(a,b){return a+b},0),mx=Math.max.apply(null,s.s),mn=Math.min.apply(null,s.s);
+      var d=new Date(s.t),ds=d.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'});
+      var bars=s.s.map(function(v){return '<i style="height:'+Math.round(30+70*(1-(v-mn)/((mx-mn)||1))*0.7+ (v===mn?0:0))+'%"></i>'}).join('');
+      return '<article class="card"><div class="top"><div><div class="date">'+ds+'</div><div class="dist num">'+(n*s.len).toLocaleString('en')+'<small> m</small></div></div><span class="chip">'+s.len+' m pool</span></div>'
+        +'<div class="bars" aria-hidden="true">'+bars+'</div>'
+        +'<div class="row"><div><small>Time</small><b class="num">'+fmt(tot)+'</b></div><div><small>Laps</small><b class="num">'+n+'</b></div><div><small>Pace /100 m</small><b class="num">'+fmt(paceOf(tot,n,s.len))+'</b></div></div></article>'}).join('');
+  }
+  function setLen(l){len=l;$('p25').setAttribute('aria-pressed',l===25);$('p50').setAttribute('aria-pressed',l===50);render()}
+  $('p25').onclick=function(){setLen(25)};$('p50').onclick=function(){setLen(50)};
+
+  $('tap').addEventListener('click',function(){
+    var now=Date.now();
+    if(!start){start=now;last=now;timer=setInterval(tick,200)}
+    splits.push(now-last);last=now;
+    if(navigator.vibrate)navigator.vibrate(30);
+    var b=$('tap');b.classList.add('hit');setTimeout(function(){b.classList.remove('hit')},90);
+    render();tick();
+  });
+  $('undo').onclick=function(){
+    if(!splits.length)return;var v=splits.pop();
+    if(!splits.length){clearInterval(timer);start=0;last=0;$('elapsed').textContent='0:00'}
+    else{start+=0;last-=v;}
+    render();
+  };
+  $('finish').onclick=function(){
+    if(!splits.length)return;
+    hist.unshift({t:Date.now(),len:len,s:splits.slice()});save(hist);
+    clearInterval(timer);start=0;last=0;splits=[];$('elapsed').textContent='0:00';
+    render();renderHist();$('msg').textContent='Saved. Rest well.';
+  };
+  render();renderHist();
+})();
+</script>
+</body>
+</html>

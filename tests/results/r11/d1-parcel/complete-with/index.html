@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel: package tracking for small online shops</title>
+<meta name="description" content="Parcel connects to your carriers, lists every parcel's status in one place and emails your customer when it ships, is delayed or is delivered.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--space-32:128px;
+  --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;--radius-full:999px;
+  --bg:#F7F6F2;--surface:#FFFFFF;--raised:#FBFAF7;--sunk:#EFEDE6;
+  --text:#15171C;--text-2:#454A56;--text-3:#636877;
+  --border:color-mix(in srgb,var(--text) 11%,transparent);
+  --border-strong:color-mix(in srgb,var(--text) 22%,transparent);
+  --accent:#1F4FD8;--accent-ink:#FFFFFF;--accent-hover:#1A43B8;--accent-tint:#E8EEFC;
+  --ok:#1E6B45;--ok-tint:#E2F1E8;--warn:#8F5200;--warn-tint:#FBEFD9;
+  --font-ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --fs-12:.75rem;--fs-14:.875rem;--fs-16:1rem;--fs-18:1.125rem;--fs-22:1.375rem;--fs-28:1.75rem;--fs-36:2.25rem;--fs-48:3rem;--fs-64:4rem;
+  --ease:cubic-bezier(.22,1,.36,1);--dur-fast:150ms;--dur-base:240ms;--dur-slow:420ms;
+  --shadow-1:0 1px 2px rgba(21,23,28,.06),0 1px 1px rgba(21,23,28,.04);
+  --shadow-2:0 1px 2px rgba(21,23,28,.05),0 12px 32px -12px rgba(21,23,28,.18);
+  --container:1160px;--gutter:24px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:var(--fs-16);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:var(--space-4);top:var(--space-4);transform:translateY(-200%);background:var(--text);color:var(--bg);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);z-index:50;transition:transform var(--dur-fast) var(--ease)}
+.skip:focus-visible{transform:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--radius-sm)}
+
+/* type */
+.display{font-family:var(--font-display);font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h1.display{font-size:clamp(2.75rem,5.6vw,4.5rem)}
+h2.display{font-size:clamp(2.125rem,3.8vw,3.25rem);line-height:1.08}
+.lede{font-size:var(--fs-18);color:var(--text-2);max-width:36rem}
+.eyebrow{font-size:var(--fs-14);font-weight:500;color:var(--accent);display:flex;align-items:center;gap:var(--space-2)}
+.num{font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:48px;padding:0 var(--space-6);border-radius:var(--radius-md);font:500 var(--fs-16)/1 var(--font-ui);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-secondary{background:var(--surface);color:var(--text);border-color:var(--border-strong)}
+.btn-secondary:hover{background:var(--sunk)}
+.btn-sm{height:40px;padding:0 var(--space-4);font-size:var(--fs-14)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.btn-light{background:var(--accent-ink);color:var(--accent)}
+.btn-light:hover{background:var(--accent-tint)}
+.btn-light:focus-visible{outline-color:var(--accent-ink)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:var(--space-2);font-weight:600;font-size:var(--fs-18);text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;gap:var(--space-8)}
+.nav ul a{font-size:var(--fs-14);color:var(--text-2);text-decoration:none;padding:var(--space-2) 0;transition:color var(--dur-fast) var(--ease)}
+.nav ul a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:var(--space-16) 0 var(--space-24)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-12);align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:var(--space-6);align-items:flex-start}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.reassure{font-size:var(--fs-14);color:var(--text-3)}
+
+/* product window */
+.win{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius-xl);box-shadow:var(--shadow-2);overflow:hidden}
+.win-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border);background:var(--raised)}
+.win-title{font-size:var(--fs-14);font-weight:500}
+.win-note{font-size:var(--fs-12);color:var(--text-3)}
+.chips{display:flex;gap:var(--space-2);flex-wrap:wrap;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border)}
+.chip{font:500 var(--fs-14)/1 var(--font-ui);padding:var(--space-2) var(--space-3);min-height:32px;border-radius:var(--radius-full);border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.chip:hover{background:var(--sunk)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip .c{color:inherit;opacity:.7;margin-left:var(--space-1)}
+.tbl{width:100%}
+.row{display:grid;grid-template-columns:76px minmax(0,1.3fr) 92px 112px 104px;gap:var(--space-3);align-items:center;padding:0 var(--space-4);min-height:48px;border-bottom:1px solid var(--border);font-size:var(--fs-14);width:100%;text-align:left;background:transparent;border-left:0;border-right:0;border-top:0;font-family:inherit;color:inherit}
+.row.head{min-height:36px;font-size:var(--fs-12);color:var(--text-3);font-weight:500;background:var(--raised)}
+button.row{cursor:pointer;transition:background-color var(--dur-fast) var(--ease)}
+button.row:hover{background:var(--raised)}
+button.row[aria-selected="true"]{background:var(--accent-tint);box-shadow:inset 2px 0 0 var(--accent)}
+.row .r{text-align:right}
+.row .id{color:var(--text-3)}
+.row .who{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:var(--space-1);font-size:var(--fs-12);font-weight:500;padding:var(--space-1) var(--space-3) var(--space-1) var(--space-2);border-radius:var(--radius-full);white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.shipped{background:var(--accent-tint);color:var(--accent)}
+.pill.delayed{background:var(--warn-tint);color:var(--warn)}
+.pill.delivered{background:var(--ok-tint);color:var(--ok)}
+.empty{padding:var(--space-8) var(--space-4);font-size:var(--fs-14);color:var(--text-3)}
+.mail{padding:var(--space-4);background:var(--raised);display:grid;gap:var(--space-2)}
+.mail-h{display:flex;justify-content:space-between;gap:var(--space-3);font-size:var(--fs-12);color:var(--text-3)}
+.mail-s{font-weight:500;font-size:var(--fs-14)}
+.mail-b{font-size:var(--fs-14);color:var(--text-2);max-width:52ch}
+
+/* signature: route line */
+.route{display:flex;align-items:center;gap:0;width:100%}
+.route i{width:10px;height:10px;border-radius:50%;border:2px solid var(--accent);background:var(--surface);flex:none}
+.route i.on{background:var(--accent)}
+.route i.warn{border-color:var(--warn);background:var(--warn)}
+.route i.ok{border-color:var(--ok);background:var(--ok)}
+.route b{height:0;border-top:2px dotted var(--border-strong);flex:1}
+.route b.on{border-top:2px solid var(--accent)}
+
+section{scroll-margin-top:72px}
+.sec{padding:var(--space-24) 0}
+.sec-head{display:grid;gap:var(--space-4);max-width:44rem;margin-bottom:var(--space-12)}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8);counter-reset:s;border-top:1px solid var(--border-strong);padding-top:var(--space-8)}
+.step{display:grid;gap:var(--space-4);align-content:start}
+.step-n{font-family:var(--font-display);font-size:var(--fs-36);line-height:1;color:var(--accent)}
+.step h3{font-size:var(--fs-22);font-weight:500;line-height:1.25}
+.step p{color:var(--text-2)}
+.step-vis{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-4);min-height:148px;display:grid;align-content:center;gap:var(--space-3)}
+.carriers{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.carrier{font-size:var(--fs-14);font-weight:500;padding:var(--space-1) var(--space-3);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface)}
+.carrier.more{border-style:dashed;color:var(--accent);border-color:var(--accent)}
+.mini{display:grid;gap:var(--space-2);font-size:var(--fs-14)}
+.mini div{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding-bottom:var(--space-2);border-bottom:1px solid var(--border)}
+.mini div:last-child{border:0;padding:0}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-4)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:var(--space-8);display:flex;flex-direction:column;gap:var(--space-4);box-shadow:var(--shadow-1)}
+.card h3{font-size:var(--fs-22);font-weight:500;line-height:1.25}
+.card p{color:var(--text-2);max-width:40ch}
+.c-a{grid-column:span 7}.c-b{grid-column:span 5}.c-c{grid-column:span 4}.c-d{grid-column:span 4}.c-e{grid-column:span 4}
+.big{font-family:var(--font-display);font-size:clamp(4rem,8vw,6.5rem);line-height:.9;color:var(--accent);letter-spacing:-.02em}
+.timeline{display:grid;gap:var(--space-4);margin-top:auto}
+.tl{display:grid;grid-template-columns:96px 1fr;gap:var(--space-3);align-items:center;font-size:var(--fs-14)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:auto}
+.months span{height:48px;border-radius:var(--radius-sm);background:var(--accent-tint);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.months span:last-child{background:var(--accent);border-color:var(--accent)}
+.months-l{display:flex;justify-content:space-between;font-size:var(--fs-12);color:var(--text-3)}
+.carrier-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--space-1);margin-top:auto}
+.carrier-grid span{aspect-ratio:1;border-radius:3px;background:var(--sunk)}
+.carrier-grid span.k{background:var(--accent)}
+
+/* pricing */
+.price-tool{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-8);padding:var(--space-6);background:var(--sunk);border-radius:var(--radius-xl);margin-bottom:var(--space-6)}
+.price-tool label{font-weight:500}
+.price-tool output{font-variant-numeric:tabular-nums;font-weight:500}
+.slider{flex:1;min-width:200px;display:grid;gap:var(--space-2)}
+input[type=range]{width:100%;accent-color:var(--accent);height:24px;cursor:pointer}
+.tool-res{font-size:var(--fs-14);color:var(--text-2);min-width:16rem}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);align-items:stretch}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:var(--space-8);display:flex;flex-direction:column;gap:var(--space-6);transition:border-color var(--dur-base) var(--ease),box-shadow var(--dur-base) var(--ease)}
+.plan[data-fit="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow-2)}
+.plan h3{font-size:var(--fs-18);font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.fit{font-size:var(--fs-12);font-weight:500;color:var(--accent);opacity:0;transition:opacity var(--dur-base) var(--ease)}
+.plan[data-fit="true"] .fit{opacity:1}
+.price{display:flex;align-items:baseline;gap:var(--space-2)}
+.price strong{font-family:var(--font-display);font-weight:400;font-size:var(--fs-64);line-height:1;letter-spacing:-.02em}
+.price span{color:var(--text-3);font-size:var(--fs-14)}
+.cap{font-size:var(--fs-18);font-weight:500}
+.incl{display:grid;gap:var(--space-3);font-size:var(--fs-14);color:var(--text-2);padding-top:var(--space-6);border-top:1px solid var(--border);margin-top:auto}
+.incl li{display:flex;gap:var(--space-3);align-items:flex-start}
+.incl svg{flex:none;margin-top:var(--space-1);color:var(--accent)}
+.fine{font-size:var(--fs-14);color:var(--text-3);margin-top:var(--space-6)}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--space-12)}
+.faq details{border-top:1px solid var(--border-strong)}
+.faq details:last-child{border-bottom:1px solid var(--border-strong)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:var(--space-4);align-items:center;padding:var(--space-6) 0;font-size:var(--fs-18);font-weight:500;min-height:48px;transition:color var(--dur-fast) var(--ease)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--accent)}
+.faq summary::after{content:"";width:12px;height:12px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:transform var(--dur-base) var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 var(--space-12) var(--space-6) 0;color:var(--text-2);max-width:60ch}
+
+/* cta */
+.cta{background:var(--accent);color:var(--accent-ink);padding:var(--space-24) 0;position:relative;overflow:hidden}
+.cta-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-12);align-items:center}
+.cta h2{font-size:clamp(2.25rem,4.4vw,3.75rem);color:var(--accent-ink)}
+.cta p{color:var(--accent-ink);font-size:var(--fs-18);max-width:34rem}
+.cta .actions{display:flex;flex-direction:column;gap:var(--space-3);align-items:flex-start}
+.cta .reassure{color:var(--accent-ink)}
+.cta .route i{border-color:var(--accent-ink);background:var(--accent)}
+.cta .route i.on{background:var(--accent-ink)}
+.cta .route b{border-top-color:color-mix(in srgb,var(--accent-ink) 55%,transparent)}
+.cta .route b.on{border-top-color:var(--accent-ink)}
+.cta-lbl{display:flex;justify-content:space-between;font-size:var(--fs-14);color:var(--accent-ink);margin-top:var(--space-2)}
+
+footer{padding:var(--space-12) 0;font-size:var(--fs-14);color:var(--text-3)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);align-items:center}
+.foot ul{display:flex;gap:var(--space-6)}
+.foot a{text-decoration:none;color:var(--text-2)}
+.foot a:hover{color:var(--accent)}
+
+/* entrance */
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(12px);animation:rise var(--dur-slow) var(--ease) forwards}
+  .rise.d1{animation-delay:80ms}.rise.d2{animation-delay:160ms}
+  @keyframes rise{to{opacity:1;transform:none}}
+}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:var(--space-12)}
+  .feat .card{grid-column:span 12}
+  .c-c,.c-d,.c-e{grid-column:span 12}
+  .faq-grid,.cta-in{grid-template-columns:1fr;gap:var(--space-8)}
+}
+@media (max-width:860px){
+  .steps,.plans{grid-template-columns:1fr}
+  .sec{padding:var(--space-16) 0}
+  .hero{padding:var(--space-8) 0 var(--space-16)}
+  .cta{padding:var(--space-16) 0}
+  .nav ul{display:none}
+}
+@media (max-width:560px){
+  :root{--gutter:16px}
+  .row{grid-template-columns:minmax(0,1fr) 104px;padding:var(--space-2) var(--space-4)}
+  .row .id,.row .car,.row .eta{display:none}
+  .row.head .eta,.row.head .car,.row.head .id{display:none}
+  .card,.plan{padding:var(--space-6)}
+  .btn{width:100%}
+  .hero-actions .btn{width:100%}
+  .nav .btn{width:auto}
+  .faq details p{padding-right:0}
+  .foot ul{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Parcel, home">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3" fill="currentColor" style="color:var(--accent)"/><path d="M2 10h20" stroke="var(--accent-ink)" stroke-width="1.5"/><path d="M9 10v4" stroke="var(--accent-ink)" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Parcel
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#start">Start free trial</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow rise">Package tracking for small online shops</p>
+      <h1 class="display rise d1">&ldquo;Where is my order?&rdquo; now answers itself.</h1>
+      <p class="lede rise d2">Parcel connects to your carriers, shows every parcel&rsquo;s status in one list, and emails the customer when it ships, is delayed or is delivered. Your inbox gets quieter.</p>
+      <div class="hero-actions rise d2">
+        <a class="btn btn-primary" href="#start">Start free trial</a>
+        <a class="btn btn-secondary" href="#how">See how it works</a>
+      </div>
+      <p class="reassure rise d2">14 days free. No card needed.</p>
+    </div>
+
+    <figure class="win rise d2" aria-label="Sample Parcel shipment list">
+      <div class="win-bar">
+        <span class="win-title">All parcels</span>
+        <span class="win-note">Sample data</span>
+      </div>
+      <div class="chips" role="group" aria-label="Filter by status" id="filters">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All<span class="c num" data-c="all"></span></button>
+        <button class="chip" type="button" data-f="shipped" aria-pressed="false">Shipped<span class="c num" data-c="shipped"></span></button>
+        <button class="chip" type="button" data-f="delayed" aria-pressed="false">Delayed<span class="c num" data-c="delayed"></span></button>
+        <button class="chip" type="button" data-f="delivered" aria-pressed="false">Delivered<span class="c num" data-c="delivered"></span></button>
+      </div>
+      <div class="tbl" id="tbl">
+        <div class="row head" aria-hidden="true"><span class="id">Order</span><span>Customer</span><span class="car">Carrier</span><span>Status</span><span class="eta r">Estimate</span></div>
+        <div id="rows"></div>
+      </div>
+      <div class="mail" aria-live="polite">
+        <div class="mail-h"><span>Email to <span id="m-to"></span></span><span>Sent automatically</span></div>
+        <p class="mail-s" id="m-sub"></p>
+        <p class="mail-b" id="m-body"></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How it works</p>
+      <h2 class="display">Three steps, one of which is already done by the carrier.</h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n" aria-hidden="true">1</span>
+        <h3>Connect your carriers</h3>
+        <p>Parcel works with DHL, UPS, FedEx, USPS, Royal Mail and 35 more carriers. Connect the ones you ship with.</p>
+        <div class="step-vis" aria-label="Carriers: DHL, UPS, FedEx, USPS, Royal Mail and 35 more">
+          <div class="carriers"><span class="carrier">DHL</span><span class="carrier">UPS</span><span class="carrier">FedEx</span><span class="carrier">USPS</span><span class="carrier">Royal Mail</span><span class="carrier more">+35 more</span></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">2</span>
+        <h3>Read one list</h3>
+        <p>Every parcel, every carrier, one status each. No more opening five tracking pages to answer one email.</p>
+        <div class="step-vis" aria-hidden="true">
+          <div class="mini">
+            <div><span>#4821 UPS</span><span class="pill delayed">Delayed</span></div>
+            <div><span>#4820 Royal Mail</span><span class="pill shipped">Shipped</span></div>
+            <div><span>#4819 DHL</span><span class="pill delivered">Delivered</span></div>
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">3</span>
+        <h3>Customers hear it from Parcel</h3>
+        <p>An email goes out when a parcel ships, when it is delayed and when it is delivered. You do not write any of them at 11pm.</p>
+        <div class="step-vis" aria-hidden="true">
+          <div class="route"><i class="on"></i><b class="on"></b><i class="warn"></i><b></b><i class="ok"></i></div>
+          <div class="tl" style="grid-template-columns:1fr 1fr 1fr;font-size:12px;color:var(--text-3)"><span>Ships</span><span style="text-align:center">Delayed</span><span style="text-align:right">Delivered</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="features" style="background:var(--raised);border-block:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Features</p>
+      <h2 class="display">Not many features. They each do one job.</h2>
+    </div>
+    <div class="feat">
+      <article class="card c-a">
+        <h3>Every parcel in one list</h3>
+        <p>Status, carrier and estimate side by side, whichever carrier is carrying it. Filter to the delayed ones and deal with those first.</p>
+        <div class="step-vis" style="margin-top:auto" aria-hidden="true">
+          <div class="mini">
+            <div><span class="num">#4821 &nbsp;Ines Marques</span><span>UPS</span><span class="pill delayed">Delayed</span></div>
+            <div><span class="num">#4818 &nbsp;Dario Conti</span><span>FedEx</span><span class="pill shipped">Shipped</span></div>
+            <div><span class="num">#4817 &nbsp;Priya Nair</span><span>USPS</span><span class="pill delivered">Delivered</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="card c-b">
+        <h3>Three emails, sent for you</h3>
+        <p>One when it ships, one if it is delayed, one when it is delivered. That covers most of the &ldquo;where is my order?&rdquo; mail.</p>
+        <div class="timeline" aria-hidden="true">
+          <div class="tl"><span class="pill shipped">Shipped</span><div class="route"><i class="on"></i><b class="on"></b><i></i><b></b><i></i></div></div>
+          <div class="tl"><span class="pill delayed">Delayed</span><div class="route"><i class="on"></i><b class="on"></b><i class="warn"></i><b></b><i></i></div></div>
+          <div class="tl"><span class="pill delivered">Delivered</span><div class="route"><i class="on"></i><b class="on"></b><i class="on"></i><b class="on"></b><i class="ok"></i></div></div>
+        </div>
+      </article>
+      <article class="card c-c">
+        <div class="big num" aria-hidden="true">40</div>
+        <h3>Carriers supported</h3>
+        <p>DHL, UPS, FedEx, USPS, Royal Mail and 35 more.</p>
+        <div class="carrier-grid" aria-hidden="true"></div>
+      </article>
+      <article class="card c-d">
+        <div class="big num" aria-hidden="true">8</div>
+        <h3>Languages for customer emails</h3>
+        <p>Customers get the update in a language they read, which saves a reply asking what it says.</p>
+      </article>
+      <article class="card c-e">
+        <h3>Twelve months of history</h3>
+        <p>Shipment data is kept for 12 months, so last spring&rsquo;s complaint can still be looked up.</p>
+        <div class="months" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="months-l" aria-hidden="true"><span>12 months ago</span><span>Today</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="display">Priced by parcels. Everything else is included.</h2>
+      <p class="lede">Every plan has all the carriers, all 8 languages and 12 months of history. Only the parcel limit changes.</p>
+    </div>
+
+    <div class="price-tool">
+      <div class="slider">
+        <label for="wk">Parcels you ship a week: <output id="wk-out" for="wk">60</output></label>
+        <input id="wk" type="range" min="20" max="200" step="5" value="60">
+      </div>
+      <p class="tool-res" id="tool-res" aria-live="polite"></p>
+    </div>
+
+    <div class="plans">
+      <article class="plan" data-plan="solo">
+        <h3>Solo <span class="fit">Fits your volume</span></h3>
+        <div class="price"><strong class="num">$12</strong><span>per month</span></div>
+        <p class="cap">Up to 100 parcels</p>
+        <a class="btn btn-secondary" href="#start">Start free trial</a>
+        <ul class="incl">
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>DHL, UPS, FedEx, USPS, Royal Mail and 35 more</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Emails when it ships, is delayed, is delivered</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Customer emails in 8 languages</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Shipment data kept 12 months</li>
+        </ul>
+      </article>
+      <article class="plan" data-plan="shop">
+        <h3>Shop <span class="fit">Fits your volume</span></h3>
+        <div class="price"><strong class="num">$29</strong><span>per month</span></div>
+        <p class="cap">Up to 500 parcels</p>
+        <a class="btn btn-primary" href="#start">Start free trial</a>
+        <ul class="incl">
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>DHL, UPS, FedEx, USPS, Royal Mail and 35 more</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Emails when it ships, is delayed, is delivered</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Customer emails in 8 languages</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Shipment data kept 12 months</li>
+        </ul>
+      </article>
+      <article class="plan" data-plan="studio">
+        <h3>Studio <span class="fit">Fits your volume</span></h3>
+        <div class="price"><strong class="num">$59</strong><span>per month</span></div>
+        <p class="cap">Up to 2,000 parcels</p>
+        <a class="btn btn-secondary" href="#start">Start free trial</a>
+        <ul class="incl">
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>DHL, UPS, FedEx, USPS, Royal Mail and 35 more</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Emails when it ships, is delayed, is delivered</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Customer emails in 8 languages</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Shipment data kept 12 months</li>
+        </ul>
+      </article>
+    </div>
+    <p class="fine">The slider turns weekly parcels into a rough monthly count (about 4.3 weeks). Every plan starts with the 14-day free trial, no card needed.</p>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div class="sec-head" style="margin:0">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="display">Questions, answered once, here.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Which carriers does Parcel support?</summary>
+        <p>DHL, UPS, FedEx, USPS, Royal Mail and 35 more carriers. If you ship with more than one, they all land in the same list.</p>
+      </details>
+      <details>
+        <summary>When does my customer get an email?</summary>
+        <p>Three times: when the parcel ships, if it is delayed, and when it is delivered. If nothing goes wrong, that is two emails and no complaints.</p>
+      </details>
+      <details>
+        <summary>What languages are the emails in?</summary>
+        <p>Customer emails go out in 8 languages, so a customer can read the update in one they know.</p>
+      </details>
+      <details>
+        <summary>Do I need a card to try it?</summary>
+        <p>No. The trial lasts 14 days and asks for no card.</p>
+      </details>
+      <details>
+        <summary>How long is my shipment data kept?</summary>
+        <p>12 months.</p>
+      </details>
+      <details>
+        <summary>Which plan do I need?</summary>
+        <p>Plans are counted in parcels per month. Solo covers up to 100, Shop up to 500 and Studio up to 2,000. At 20 parcels a week you are comfortably inside Solo. The slider above does the rest of the arithmetic.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="start">
+  <div class="wrap cta-in">
+    <div style="display:grid;gap:var(--space-6)">
+      <h2 class="display">Let the carrier be late. Your customer will already know.</h2>
+      <p>Connect your carriers and Parcel does the telling. Fourteen days free, no card needed.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-light" href="#start" id="trial">Start free trial</a>
+      <p class="reassure">No card needed. Shipment data is kept 12 months.</p>
+      <div style="width:100%;margin-top:var(--space-4)" aria-hidden="true">
+        <div class="route"><i class="on"></i><b class="on"></b><i class="on"></i><b class="on"></b><i class="on"></i></div>
+        <div class="cta-lbl"><span>Shipped</span><span>Delayed</span><span>Delivered</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Parcel. Package tracking for small online shops.</span>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var shop="Fernside Ceramics";
+  var data=[
+    {id:"4821",n:"Ines Marques",c:"UPS",s:"delayed",e:"Thu 3 Dec"},
+    {id:"4820",n:"Tom Beckett",c:"Royal Mail",s:"shipped",e:"Tue 1 Dec"},
+    {id:"4819",n:"Hannah Voss",c:"DHL",s:"delivered",e:"Sat 28 Nov"},
+    {id:"4818",n:"Dario Conti",c:"FedEx",s:"shipped",e:"Wed 2 Dec"},
+    {id:"4817",n:"Priya Nair",c:"USPS",s:"delivered",e:"Fri 27 Nov"},
+    {id:"4816",n:"Lena Okafor",c:"DHL",s:"shipped",e:"Tue 1 Dec"}
+  ];
+  var label={shipped:"Shipped",delayed:"Delayed",delivered:"Delivered"};
+  var filter="all",sel="4821";
+  var rows=document.getElementById("rows");
+  function mail(p){
+    var f=p.n.split(" ")[0],sub,body;
+    if(p.s==="shipped"){sub="Your order #"+p.id+" has shipped";body="Hi "+f+", your order left "+shop+" today with "+p.c+". Estimated delivery: "+p.e+".";}
+    if(p.s==="delayed"){sub="Your order #"+p.id+" is delayed";body="Hi "+f+", your "+p.c+" parcel is running late. New estimate: "+p.e+". Nothing to do on your side. We will write again when it arrives.";}
+    if(p.s==="delivered"){sub="Your order #"+p.id+" was delivered";body="Hi "+f+", your "+p.c+" parcel was delivered on "+p.e+". If something is wrong, reply to this email.";}
+    document.getElementById("m-to").textContent=p.n;
+    document.getElementById("m-sub").textContent=sub;
+    document.getElementById("m-body").textContent=body;
+  }
+  function render(){
+    var list=data.filter(function(p){return filter==="all"||p.s===filter});
+    rows.textContent="";
+    if(!list.length){var d=document.createElement("p");d.className="empty";d.textContent="No parcels with this status. That is usually good news.";rows.appendChild(d);return}
+    if(!list.some(function(p){return p.id===sel})) sel=list[0].id;
+    list.forEach(function(p){
+      var b=document.createElement("button");
+      b.type="button";b.className="row";b.setAttribute("aria-selected",p.id===sel);
+      b.innerHTML='<span class="id num">#'+p.id+'</span><span class="who">'+p.n+'</span><span class="car">'+p.c+'</span><span><span class="pill '+p.s+'">'+label[p.s]+'</span></span><span class="eta r num">'+p.e+'</span>';
+      b.addEventListener("click",function(){sel=p.id;render()});
+      rows.appendChild(b);
+    });
+    mail(data.filter(function(p){return p.id===sel})[0]);
+  }
+  document.querySelectorAll("[data-c]").forEach(function(el){
+    var k=el.getAttribute("data-c");
+    el.textContent=k==="all"?data.length:data.filter(function(p){return p.s===k}).length;
+  });
+  document.querySelectorAll("#filters .chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      filter=c.getAttribute("data-f");
+      document.querySelectorAll("#filters .chip").forEach(function(x){x.setAttribute("aria-pressed",x===c)});
+      render();
+    });
+  });
+  render();
+  var g=document.querySelector('.carrier-grid');for(var i=0;i<40;i++){var q=document.createElement('span');if(i<5)q.className='k';g.appendChild(q)}
+
+  var wk=document.getElementById("wk"),out=document.getElementById("wk-out"),res=document.getElementById("tool-res");
+  function plan(){
+    var w=+wk.value,m=Math.round(w*4.3),p=m<=100?"solo":m<=500?"shop":"studio";
+    var name={solo:"Solo",shop:"Shop",studio:"Studio"}[p];
+    out.textContent=w;
+    res.textContent="About "+m+" parcels a month. "+name+" covers that.";
+    document.querySelectorAll(".plan").forEach(function(el){el.setAttribute("data-fit",el.getAttribute("data-plan")===p)});
+  }
+  wk.addEventListener("input",plan);plan();
+})();
+</script>
+</body>
+</html>

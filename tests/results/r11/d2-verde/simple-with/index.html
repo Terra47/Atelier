@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verde, small-batch olive oil</title>
+<meta name="description" content="Verde is a small-batch olive oil. Product page with placeholders for facts the maker has not supplied yet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+  --bg: #f6f3ea; --surface: #efebde; --raised: #fbf9f3;
+  --text: #20240f; --text-2: #4b4f3b; --text-3: #5f634e;
+  --border: color-mix(in srgb, var(--text) 12%, transparent);
+  --accent: #3f5220; --accent-ink: #f6f3ea; --accent-hover: #34441a;
+  --oil: #b9a23a; --glass: #4a5c25;
+  --danger: #8a3b2a;
+  --font-ui: "Figtree", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); --dur-fast: 150ms; --dur-base: 240ms;
+  --fs-12: 12px; --fs-14: 14px; --fs-16: 16px; --fs-18: 18px; --fs-22: 22px; --fs-28: 28px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: 400 var(--fs-16)/1.6 var(--font-ui); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--space-4); }
+@media (min-width: 768px) { .wrap { padding: 0 var(--space-6); } }
+@media (min-width: 1024px) { .wrap { padding: 0 var(--space-8); } }
+
+/* placeholder marker: the one visible way to say "not supplied yet" */
+.ph { border-bottom: 1.5px dashed var(--danger); color: var(--text-2); }
+
+header.top { border-bottom: 1px solid var(--border); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.mark { font: 500 var(--fs-22)/1 var(--font-display); text-decoration: none; letter-spacing: 0; }
+nav a { font-size: var(--fs-14); color: var(--text-2); text-decoration: none; margin-left: var(--space-6); padding: var(--space-3) 0; transition: color var(--dur-fast) var(--ease); }
+nav a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.crumbs { font-size: var(--fs-14); color: var(--text-3); padding: var(--space-6) 0 var(--space-4); }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+
+.product { display: grid; gap: var(--space-8); padding-bottom: var(--space-16); }
+@media (min-width: 900px) { .product { grid-template-columns: 1fr 1fr; gap: var(--space-12); align-items: start; } .stage { position: sticky; top: var(--space-6); } }
+
+.stage { background: var(--surface); border-radius: var(--radius-lg); aspect-ratio: 1 / 1.05; display: grid; place-items: center; position: relative; overflow: hidden; }
+.stage svg { width: min(50%, 260px); margin-bottom: var(--space-6); height: auto; display: block; }
+.stage .cap { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-3); text-align: center; font-size: var(--fs-12); color: var(--text-3); }
+
+.eyebrow { font-size: var(--fs-14); color: var(--text-3); }
+h1 { font: 500 clamp(36px, 5vw, 56px)/1.1 var(--font-display); letter-spacing: -0.02em; margin: var(--space-2) 0 var(--space-3); }
+.lede { font-size: var(--fs-18); color: var(--text-2); max-width: 46ch; }
+.priceRow { display: flex; align-items: baseline; gap: var(--space-4); flex-wrap: wrap; margin: var(--space-6) 0 var(--space-2); }
+.price { font: 500 var(--fs-28)/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.avail { font-size: var(--fs-14); color: var(--text-2); }
+.note { font-size: var(--fs-14); color: var(--text-3); }
+
+fieldset { border: 0; padding: 0; margin: var(--space-6) 0 0; min-width: 0; }
+legend { font-size: var(--fs-14); font-weight: 500; padding: 0; margin-bottom: var(--space-2); }
+.opts { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.opts label { cursor: pointer; }
+.opts input { position: absolute; opacity: 0; pointer-events: none; }
+.opts label > span { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-4); border: 1px solid color-mix(in srgb, var(--text) 35%, transparent); border-radius: var(--radius-md); background: var(--raised); font-size: var(--fs-14); transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+.opts label:hover span { border-color: var(--text); }
+.opts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.opts input:checked + span { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.opts input:checked + span::before { content: ""; width: 6px; height: 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+.opts input:disabled + span { opacity: .55; text-decoration: line-through; cursor: not-allowed; }
+.opts input:checked + span .ph { color: var(--accent-ink); border-color: var(--accent-ink); }
+
+.buy { display: flex; gap: var(--space-3); margin-top: var(--space-6); flex-wrap: wrap; }
+.qty { display: inline-flex; align-items: center; border: 1px solid color-mix(in srgb, var(--text) 35%, transparent); border-radius: var(--radius-md); background: var(--raised); }
+.qty button { width: 48px; height: 48px; border: 0; background: none; font: 500 var(--fs-18) var(--font-ui); color: var(--text); cursor: pointer; border-radius: var(--radius-md); transition: background-color var(--dur-fast) var(--ease); }
+.qty button:hover:not(:disabled) { background: var(--surface); }
+.qty button:disabled { color: var(--text-3); opacity: .5; cursor: not-allowed; }
+.qty output { min-width: 32px; text-align: center; font-variant-numeric: tabular-nums; }
+.btn { flex: 1 1 200px; min-height: 48px; padding: 0 var(--space-6); border: 0; border-radius: var(--radius-md); background: var(--accent); color: var(--accent-ink); font: 500 var(--fs-16) var(--font-ui); cursor: pointer; transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.btn:hover:not(:disabled) { background: var(--accent-hover); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { background: color-mix(in srgb, var(--text) 18%, var(--bg)); color: var(--text-2); cursor: not-allowed; }
+.status { min-height: 24px; margin-top: var(--space-3); font-size: var(--fs-14); color: var(--text-2); }
+
+.trust { list-style: none; padding: 0; margin: var(--space-8) 0 0; border-top: 1px solid var(--border); }
+.trust li { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--border); font-size: var(--fs-14); }
+.trust li span:first-child { color: var(--text-2); }
+
+section.band { border-top: 1px solid var(--border); padding: var(--space-16) 0; }
+.grid2 { display: grid; gap: var(--space-8); }
+@media (min-width: 900px) { .grid2 { grid-template-columns: 1fr 1.4fr; gap: var(--space-12); } }
+h2 { font: 500 clamp(28px, 3.4vw, 36px)/1.2 var(--font-display); letter-spacing: -0.01em; }
+.prose p { max-width: 62ch; color: var(--text-2); }
+.prose p + p { margin-top: var(--space-4); }
+dl.facts { display: grid; grid-template-columns: minmax(110px, 1fr) 2fr; }
+dl.facts dt, dl.facts dd { padding: var(--space-3) 0; border-bottom: 1px solid var(--border); font-size: var(--fs-16); }
+dl.facts dt { color: var(--text-2); }
+dl.facts dd { margin: 0; }
+dl.facts dt:first-of-type, dl.facts dt:first-of-type + dd { border-top: 1px solid var(--border); }
+
+.lot { display: inline-flex; flex-direction: column; border: 1.5px solid var(--text); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); font-size: var(--fs-12); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.lot b { font-weight: 500; font-size: var(--fs-14); }
+.stage .lot { position: absolute; right: var(--space-4); top: var(--space-4); background: var(--raised); }
+
+details { border-bottom: 1px solid var(--border); }
+details:first-of-type { border-top: 1px solid var(--border); }
+summary { cursor: pointer; padding: var(--space-4) 0; font-weight: 500; list-style: none; display: flex; justify-content: space-between; min-height: 48px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: var(--fs-22); color: var(--text-2); }
+details[open] summary::after { content: "\2212"; }
+details p { padding: 0 0 var(--space-4); color: var(--text-2); max-width: 62ch; }
+
+footer { border-top: 1px solid var(--border); padding: var(--space-8) 0 var(--space-24); font-size: var(--fs-14); color: var(--text-3); }
+footer .wrap { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+
+.sticky { display: none; }
+@media (max-width: 899px) {
+  .sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); background: var(--raised); border-top: 1px solid var(--border); }
+  .sticky .p { font: 500 var(--fs-18) var(--font-display); }
+  .sticky .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Verde, home">Verde</a>
+    <nav aria-label="Primary"><a href="#details">Details</a><a href="#shipping">Shipping</a><a href="#questions">Questions</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <p class="crumbs"><a href="#top">Shop</a> / Olive oil / Verde</p>
+
+    <div class="product">
+      <div class="stage" role="img" aria-label="Drawn illustration of a Verde olive oil bottle. A placeholder until product photography is supplied.">
+        <span class="lot" aria-hidden="true">Lot <b class="ph">no. TBC</b>Harvest <span class="ph">year TBC</span></span>
+        <svg viewBox="0 0 160 300" aria-hidden="true">
+          <rect x="62" y="6" width="36" height="26" rx="4" fill="var(--text)"/>
+          <path d="M66 32h28v36c0 14 30 26 30 62v146a10 10 0 0 1-10 10H46a10 10 0 0 1-10-10V130c0-36 30-48 30-62z" fill="var(--glass)"/>
+          <path d="M66 32h28v36c0 14 30 26 30 62v22H36v-22c0-36 30-48 30-62z" fill="#000" opacity=".12"/>
+          <rect x="36" y="150" width="88" height="112" fill="var(--oil)" opacity=".28"/>
+          <rect x="46" y="168" width="68" height="76" rx="2" fill="var(--bg)"/>
+          <text x="80" y="202" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="22" fill="var(--text)">Verde</text>
+          <line x1="58" y1="214" x2="102" y2="214" stroke="var(--text)" stroke-width="1"/>
+          <text x="80" y="230" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8" fill="var(--text-2)">Small-batch</text>
+          <path d="M50 120v120" stroke="#fff" stroke-width="3" opacity=".18" stroke-linecap="round"/>
+        </svg>
+        <span class="cap">Illustration. Product photography to come.</span>
+      </div>
+
+      <div class="info">
+        <p class="eyebrow">Small-batch olive oil</p>
+        <h1>Verde</h1>
+        <p class="lede">An olive oil made in small batches. Origin, harvest and pressing details are listed below once the maker confirms them.</p>
+
+        <div class="priceRow">
+          <span class="price" id="price"><span class="ph">Price TBC</span></span>
+          <span class="avail"><span class="ph">Availability and dispatch date TBC</span></span>
+        </div>
+        <p class="note">Tax and shipping shown at checkout. Final rules <span class="ph">TBC</span>.</p>
+
+        <fieldset>
+          <legend>Size</legend>
+          <div class="opts">
+            <label><input type="radio" name="size" value="a" checked><span><span class="ph">Size A TBC</span></span></label>
+            <label><input type="radio" name="size" value="b"><span><span class="ph">Size B TBC</span></span></label>
+            <label><input type="radio" name="size" value="c" disabled><span>Size C, unavailable</span></label>
+          </div>
+        </fieldset>
+
+        <div class="buy">
+          <div class="qty" role="group" aria-label="Quantity">
+            <button type="button" id="minus" aria-label="Decrease quantity" disabled>&minus;</button>
+            <output id="q" aria-live="polite">1</output>
+            <button type="button" id="plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn" id="add">Add to cart</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+
+        <ul class="trust">
+          <li><span>Shipping</span><span class="ph">Cost and time TBC</span></li>
+          <li><span>Returns</span><span class="ph">Policy TBC</span></li>
+          <li><span>Payment</span><span class="ph">Methods TBC</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section class="band" id="details">
+    <div class="wrap grid2">
+      <div><h2>The oil</h2></div>
+      <div>
+        <dl class="facts">
+          <dt>Type</dt><dd>Olive oil, small batch</dd>
+          <dt>Grade</dt><dd><span class="ph">e.g. extra virgin, to confirm</span></dd>
+          <dt>Olive variety</dt><dd><span class="ph">TBC</span></dd>
+          <dt>Origin</dt><dd><span class="ph">Region and grove TBC</span></dd>
+          <dt>Harvest</dt><dd><span class="ph">Year and month TBC</span></dd>
+          <dt>Pressing</dt><dd><span class="ph">Method and date TBC</span></dd>
+          <dt>Acidity</dt><dd><span class="ph">Lab value TBC</span></dd>
+          <dt>Volume</dt><dd><span class="ph">TBC</span></dd>
+          <dt>Storage</dt><dd><span class="ph">Guidance and best-before TBC</span></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap grid2">
+      <div><h2>On the table</h2></div>
+      <div class="prose">
+        <p><span class="ph">Tasting notes TBC. Describe aroma, flavor and finish as the maker tastes them.</span></p>
+        <p><span class="ph">Ways to use it TBC. A line or two on what it is best for.</span></p>
+        <p><span class="ph">The story of the batch TBC. Who makes it, where, and why in small batches.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="shipping">
+    <div class="wrap grid2">
+      <div><h2>Shipping and returns</h2></div>
+      <div class="prose">
+        <p><span class="ph">Shipping zones, cost, and delivery estimate TBC.</span></p>
+        <p><span class="ph">Returns and breakage policy TBC.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="questions">
+    <div class="wrap grid2">
+      <div><h2>Questions</h2></div>
+      <div>
+        <details><summary>Where is it made?</summary><p><span class="ph">Answer TBC by the maker.</span></p></details>
+        <details><summary>How should I store it?</summary><p><span class="ph">Answer TBC by the maker.</span></p></details>
+        <details><summary>When will my order arrive?</summary><p><span class="ph">Answer TBC by the maker.</span></p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Verde</span><span><span class="ph">Contact and legal details TBC</span></span></div></footer>
+
+<div class="sticky" aria-hidden="false">
+  <span class="p" id="price2"><span class="ph">Price TBC</span></span>
+  <button type="button" class="btn" id="add2">Add to cart</button>
+</div>
+
+<script>
+(function () {
+  var q = 1, qEl = document.getElementById('q'), minus = document.getElementById('minus'),
+      plus = document.getElementById('plus'), status = document.getElementById('status');
+  function render() { qEl.textContent = q; minus.disabled = q <= 1; plus.disabled = q >= 10; }
+  minus.addEventListener('click', function () { if (q > 1) { q--; render(); } });
+  plus.addEventListener('click', function () { if (q < 10) { q++; render(); } });
+  function add() {
+    var size = document.querySelector('input[name=size]:checked');
+    status.textContent = 'Added ' + q + ' to cart (demo only, no cart is connected yet).';
+    status.style.color = 'var(--accent)';
+  }
+  document.getElementById('add').addEventListener('click', add);
+  document.getElementById('add2').addEventListener('click', add);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "P01": "d1-parcel.complete-with",
+ "P02": "d1-parcel.complete-without",
+ "P03": "d1-parcel.medium-with",
+ "P04": "d1-parcel.simple-with",
+ "P05": "d2-verde.medium-with",
+ "P06": "d2-verde.simple-with",
+ "P07": "d2-verde.complete-with",
+ "P08": "d2-verde.complete-without",
+ "P09": "d3-lap.complete-with",
+ "P10": "d3-lap.complete-without",
+ "P11": "d3-lap.simple-with",
+ "P12": "d3-lap.medium-with"
+}

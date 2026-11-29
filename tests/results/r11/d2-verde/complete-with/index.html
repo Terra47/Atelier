@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verde olive oil, 500 ml, 18 euros</title>
+<meta name="description" content="Verde: cold-pressed Arbequina olive oil from one family farm in Alentejo. Harvested in October, bottled in November. 500 ml, 18 euros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: every value used below lives here ---------- */
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --space-24: 96px; --space-32: 128px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 16px;
+
+  --bg: #F5EFE0;          /* cream */
+  --surface: #EDE5D0;     /* cream, one step down */
+  --raised: #FBF7EC;
+  --text: #23280F;        /* ink with olive in it */
+  --text-2: #4A4E31;
+  --text-3: #5E613F;
+  --border: color-mix(in srgb, var(--text) 12%, transparent);
+  --accent: #5A6B2A;      /* Verde olive, brand */
+  --accent-deep: #46541F;
+  --accent-ink: #F8F3E4;
+  --glass: #1B2110;       /* dark glass */
+  --on-accent-2: #E4E8CC; /* soft text on olive */
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --t-12: 0.75rem; --t-14: 0.875rem; --t-16: 1rem; --t-18: 1.125rem;
+  --t-22: 1.375rem; --t-28: 1.75rem; --t-36: 2.25rem; --t-48: 3rem;
+  --t-hero: clamp(2.75rem, 7.2vw, 6.5rem);
+  --t-h2: clamp(2.25rem, 4.6vw, 4rem);
+  --t-fig: clamp(3rem, 6vw, 5.5rem);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms; --dur-base: 240ms; --dur-slow: 600ms;
+  --gutter: 20px;
+  --max: 1200px;
+}
+@media (min-width: 768px) { :root { --gutter: 32px; } }
+@media (min-width: 1280px) { :root { --gutter: 48px; } }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-ui); font-size: var(--t-16); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3 { word-spacing: 0.08em; font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1.08; font-variation-settings: "opsz" 144; }
+h3 { font-weight: 500; font-size: var(--t-22); line-height: 1.25; font-variation-settings: "opsz" 36; }
+p { margin: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+.on-olive :focus-visible { outline-color: var(--accent-ink); }
+.wrap { width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: var(--space-4); top: -100px; background: var(--text); color: var(--bg); padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); z-index: 20; }
+.skip:focus { top: var(--space-4); }
+.caption { font-size: var(--t-14); line-height: 1.5; color: var(--text-3); max-width: 44ch; }
+.caption b { font-weight: 500; color: var(--text); margin-right: var(--space-2); }
+.tnum { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-8); border-radius: var(--radius-md);
+  font: 500 var(--t-16)/1 var(--font-ui); border: 1px solid transparent; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink);
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.btn:hover { background: var(--accent-deep); }
+.btn:active { transform: translateY(1px) scale(0.99); }
+.btn[disabled], .btn[aria-disabled="true"] { background: var(--surface); color: var(--text-3); cursor: not-allowed; border-color: var(--border); }
+.btn.is-done { background: var(--text); color: var(--bg); }
+
+/* ---------- Header ---------- */
+.site-head { position: absolute; inset: 0 0 auto 0; z-index: 5; }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+.mark { font: 500 var(--t-28)/1 var(--font-display); text-decoration: none; letter-spacing: -0.01em; }
+.nav { display: none; gap: var(--space-8); }
+.nav a { text-decoration: none; font-size: var(--t-14); font-weight: 500; padding: var(--space-3) 0; border-bottom: 1px solid transparent; transition: border-color var(--dur-fast) var(--ease); }
+.nav a:hover { border-bottom-color: currentColor; }
+.basket { font-size: var(--t-14); font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: var(--space-2); }
+.basket output { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 var(--space-2); border-radius: 12px; border: 1px solid currentColor; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) { .nav { display: flex; } }
+
+/* ---------- Hero (the moment) ---------- */
+.hero { background: var(--accent); color: var(--accent-ink); padding-top: 112px; position: relative; overflow: hidden; }
+.hero-grid { display: grid; gap: var(--space-12); padding-bottom: var(--space-16); }
+.hero .eyebrow { font-size: var(--t-14); color: var(--on-accent-2); display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); }
+.hero .eyebrow::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+.hero h1 { font-size: var(--t-hero); letter-spacing: -0.015em; max-width: 11ch; }
+.hero h1 em { font-style: italic; }
+.hero .lead { font-size: var(--t-18); color: var(--on-accent-2); max-width: 44ch; margin-top: var(--space-6); }
+.bottle-stage { display: grid; place-items: end center; min-height: 360px; }
+.bottle-stage svg { width: min(300px, 62vw); height: auto; }
+.buy {
+  margin-top: var(--space-8); background: var(--bg); color: var(--text); border-radius: var(--radius-lg);
+  padding: var(--space-6); max-width: 460px;
+}
+.buy-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.price { font: 400 var(--t-36)/1 var(--font-display); font-variation-settings: "opsz" 72; }
+.size { font-size: var(--t-14); color: var(--text-2); }
+.buy-row { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--raised); }
+.qty button { width: 44px; height: 46px; border: 0; background: transparent; color: var(--text); font: 500 var(--t-18)/1 var(--font-ui); cursor: pointer; border-radius: var(--radius-md); transition: background-color var(--dur-fast) var(--ease); }
+.qty button:hover { background: var(--surface); }
+.qty button:active { transform: scale(0.96); }
+.qty button:disabled { color: var(--text-3); cursor: not-allowed; background: transparent; opacity: 0.55; }
+.qty output { min-width: 28px; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
+.buy .btn { flex: 1; padding-inline: var(--space-4); }
+.ship-line { margin-top: var(--space-4); font-size: var(--t-14); color: var(--text-2); display: grid; gap: var(--space-2); }
+.ship-line .total { display: flex; justify-content: space-between; color: var(--text); font-weight: 500; }
+.meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.meter i { height: 3px; background: var(--border); border-radius: 2px; transition: background-color var(--dur-base) var(--ease); }
+.meter i.on { background: var(--accent); }
+@media (min-width: 1024px) {
+  .hero { padding-top: 128px; }
+  .hero-grid { grid-template-columns: 7fr 5fr; align-items: end; gap: var(--space-8); padding-bottom: 0; }
+  .hero-copy { padding-bottom: var(--space-16); }
+  .bottle-stage { min-height: 640px; }
+  .bottle-stage svg { width: min(340px, 100%); }
+}
+
+/* entrance: one, on load */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *, .bottle-stage { animation: rise var(--dur-slow) var(--ease) both; }
+  .hero-copy > :nth-child(2) { animation-delay: 80ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 160ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 240ms; }
+  .bottle-stage { animation-delay: 120ms; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Sections ---------- */
+section { padding-block: var(--space-16); }
+@media (min-width: 1024px) { section { padding-block: var(--space-24); } }
+.sec-label { display: flex; align-items: baseline; gap: var(--space-3); font-size: var(--t-14); color: var(--text-3); margin-bottom: var(--space-6); border-top: 1px solid var(--border); padding-top: var(--space-3); }
+.sec-label b { font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+h2 { font-size: var(--t-h2); letter-spacing: -0.01em; max-width: 14ch; }
+.two { display: grid; gap: var(--space-12); }
+@media (min-width: 1024px) { .two { grid-template-columns: 5fr 6fr; gap: var(--space-16); align-items: start; } .two.flip { grid-template-columns: 6fr 5fr; } }
+
+/* photo slots: empty surfaces of exact size, art brief in comments */
+.slot { background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); width: 100%; }
+.slot.r45 { aspect-ratio: 4 / 5; }
+.slot.r54 { aspect-ratio: 5 / 4; }
+.slot.r32 { aspect-ratio: 3 / 2; }
+figure { margin: 0; display: grid; gap: var(--space-3); }
+
+/* facts */
+.figs { display: grid; gap: var(--space-8); margin-top: var(--space-12); }
+.fig { border-top: 1px solid var(--border); padding-top: var(--space-4); display: grid; gap: var(--space-1); }
+.fig .n { font: 400 var(--t-fig)/1 var(--font-display); letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: lining-nums; }
+.fig .l { font-size: var(--t-14); color: var(--text-2); }
+@media (min-width: 768px) { .figs { grid-template-columns: repeat(3, 1fr); } }
+.specs { margin: var(--space-12) 0 0; display: grid; }
+.specs div { display: flex; justify-content: space-between; gap: var(--space-6); padding: var(--space-3) 0; border-top: 1px solid var(--border); }
+.specs div:last-child { border-bottom: 1px solid var(--border); }
+.specs dt { color: var(--text-2); font-size: var(--t-14); }
+.specs dd { margin: 0; font-weight: 500; text-align: right; }
+.prose { max-width: 46ch; color: var(--text-2); font-size: var(--t-18); line-height: 1.65; margin-top: var(--space-6); }
+
+/* farm */
+.farm { background: var(--surface); }
+.farm .slot { background: var(--bg); }
+.timeline { margin-top: var(--space-12); display: grid; gap: var(--space-6); max-width: 520px; }
+.tl { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); padding-top: var(--space-6); }
+.tl::before { content: ""; position: absolute; top: 4px; left: 0; right: 0; height: 1px; background: var(--text); opacity: 0.4; }
+.tl > div { position: relative; }
+.tl > div::before { content: ""; position: absolute; top: calc(-1 * var(--space-6) + 0px); left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.tl b { display: block; font: 500 var(--t-22)/1.2 var(--font-display); }
+.tl span { font-size: var(--t-14); color: var(--text-2); }
+
+/* how to use */
+.uses { display: grid; gap: var(--space-8); margin-top: var(--space-12); counter-reset: u; }
+.use { border-top: 1px solid var(--border); padding-top: var(--space-4); display: grid; gap: var(--space-2); }
+.use::before { counter-increment: u; content: "0" counter(u); font: 400 var(--t-14)/1 var(--font-ui); color: var(--text-3); font-variant-numeric: tabular-nums; }
+.use p { color: var(--text-2); max-width: 36ch; }
+@media (min-width: 768px) { .uses { grid-template-columns: repeat(3, 1fr); } }
+
+/* shipping */
+.ship { background: var(--accent); color: var(--accent-ink); }
+.ship .sec-label { color: var(--on-accent-2); border-top-color: color-mix(in srgb, var(--accent-ink) 30%, transparent); }
+.ship .sec-label b { color: var(--accent-ink); }
+.ship-grid { display: grid; gap: var(--space-8); margin-top: var(--space-12); }
+.ship-grid > div { border-top: 1px solid color-mix(in srgb, var(--accent-ink) 30%, transparent); padding-top: var(--space-4); }
+.ship-grid .n { font: 400 var(--t-fig)/1 var(--font-display); letter-spacing: -0.03em; }
+.ship-grid .l { color: var(--on-accent-2); margin-top: var(--space-2); max-width: 28ch; }
+.ship .note { margin-top: var(--space-12); color: var(--on-accent-2); max-width: 52ch; }
+@media (min-width: 768px) { .ship-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* faq */
+.faq { margin-top: var(--space-12); max-width: 760px; }
+details { border-top: 1px solid var(--border); }
+details:last-child { border-bottom: 1px solid var(--border); }
+summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 64px; padding: var(--space-4) 0; font: 500 var(--t-22)/1.3 var(--font-display); font-variation-settings: "opsz" 36; transition: color var(--dur-fast) var(--ease); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform var(--dur-base) var(--ease); margin-right: 4px; }
+details[open] summary::after { transform: rotate(-135deg); }
+summary:hover { color: var(--accent); }
+details p { color: var(--text-2); padding: 0 var(--space-12) var(--space-6) 0; max-width: 56ch; }
+
+/* footer */
+footer { padding-block: var(--space-12); border-top: 1px solid var(--border); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); align-items: baseline; }
+footer p { font-size: var(--t-14); color: var(--text-3); }
+
+/* sticky buy bar, phones only, shown when the hero buy box is out of view */
+.sticky { position: fixed; inset: auto 0 0 0; z-index: 10; background: var(--bg); border-top: 1px solid var(--border); padding: var(--space-3) var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); transform: translateY(110%); transition: transform var(--dur-base) var(--ease); }
+.sticky.show { transform: none; }
+.sticky .btn { min-height: 44px; padding-inline: var(--space-6); }
+.sticky span { font: 400 var(--t-22)/1 var(--font-display); }
+.sticky small { display: block; font: 400 var(--t-12)/1.3 var(--font-ui); color: var(--text-3); }
+@media (min-width: 1024px) { .sticky { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head on-olive" style="color: var(--accent-ink)">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Verde, home">Verde</a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#product">The oil</a>
+      <a href="#farm">The farm</a>
+      <a href="#use">How to use it</a>
+      <a href="#shipping">Shipping</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="basket" href="#buy" aria-label="Basket, 0 bottles">Basket <output id="count" aria-live="polite">0</output></a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero: the moment is one drawn bottle in dark glass on olive -->
+  <div class="hero on-olive" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Harvest 2026 &middot; Alentejo, Portugal</p>
+        <h1>One farm.<br>One harvest.<br><em>2,400 bottles.</em></h1>
+        <p class="lead">Verde is cold-pressed Arbequina olive oil from a single family farm in Alentejo. Harvested in October, bottled in November.</p>
+
+        <form class="buy" id="buy" aria-label="Buy Verde olive oil">
+          <div class="buy-top">
+            <span class="price tnum">&euro;18</span>
+            <span class="size">500 ml, dark glass</span>
+          </div>
+          <div class="buy-row">
+            <div class="qty" role="group" aria-label="Quantity">
+              <button type="button" id="minus" aria-label="Remove one bottle" disabled>&minus;</button>
+              <output id="qty" aria-live="polite">1</output>
+              <button type="button" id="plus" aria-label="Add one bottle">+</button>
+            </div>
+            <button class="btn" type="submit" id="add">Add to basket</button>
+          </div>
+          <div class="ship-line">
+            <div class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+            <p id="shipmsg">Shipping in Portugal is &euro;4.90. Add 2 bottles and it is free.</p>
+            <p class="total"><span>Total with shipping</span><span class="tnum" id="total">&euro;22.90</span></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="bottle-stage">
+        <!-- Drawn in code: dark glass, cream label. Replace with photography when it arrives. -->
+        <svg viewBox="0 0 240 600" role="img" aria-label="Illustration of the Verde bottle: dark glass, cream label">
+          <path d="M96 12h48v22h-48z" fill="#2c3418"/>
+          <path d="M98 34h44v84c0 22 6 34 18 52 14 20 24 40 24 76v318c0 14-10 24-24 24H80c-14 0-24-10-24-24V238c0-36 10-56 24-76 12-18 18-30 18-52z" fill="#1B2110"/>
+          <path d="M104 40v78c0 24 7 38 20 58" fill="none" stroke="#F8F3E4" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+          <path d="M72 250v320" fill="none" stroke="#F8F3E4" stroke-opacity="0.14" stroke-width="2" stroke-linecap="round"/>
+          <rect x="76" y="318" width="88" height="170" rx="4" fill="#F5EFE0"/>
+          <text x="120" y="372" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="24" fill="#23280F">Verde</text>
+          <line x1="96" y1="388" x2="144" y2="388" stroke="#5A6B2A" stroke-width="1.5"/>
+          <text x="120" y="414" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#4A4E31">Arbequina</text>
+          <text x="120" y="432" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#4A4E31">Alentejo</text>
+          <text x="120" y="468" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" fill="#4A4E31">500 ml</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 Product -->
+  <section id="product" aria-labelledby="h-product">
+    <div class="wrap">
+      <div class="two">
+        <figure>
+          <!-- ART BRIEF slot 1: product photo, 4:5, 960x1200 at 2x.
+               Subject: the 500 ml dark glass bottle, label facing camera. Setting: plain cream surface.
+               Light: soft window light from the left. Palette: cream #F5EFE0, olive #5A6B2A. Calm area: top third.
+               Style: editorial photo. Exclude: text overlays, logos other than the label, props with brands.
+               Alt: "The Verde 500 ml bottle in dark glass on a cream surface". File: verde-bottle.avif -->
+          <div class="slot r45" role="img" aria-label="Photograph to come: the Verde bottle on a cream surface"></div>
+          <figcaption class="caption"><b>Fig. 1</b>The 500 ml bottle. Dark glass.</figcaption>
+        </figure>
+        <div>
+          <p class="sec-label"><b>01</b> The oil</p>
+          <h2 id="h-product">Arbequina, cold-pressed, nothing added to the story.</h2>
+          <p class="prose">A small-batch olive oil pressed cold from Arbequina olives. Harvest 2026 came to 2,400 bottles, and this is one of them. The bottle is dark glass.</p>
+          <div class="figs">
+            <div class="fig"><span class="n tnum">&lt;0.3%</span><span class="l">Acidity</span></div>
+            <div class="fig"><span class="n tnum">2026</span><span class="l">Harvest</span></div>
+            <div class="fig"><span class="n tnum">2,400</span><span class="l">Bottles produced</span></div>
+          </div>
+          <dl class="specs">
+            <div><dt>Olive</dt><dd>Arbequina</dd></div>
+            <div><dt>Pressing</dt><dd>Cold-pressed</dd></div>
+            <div><dt>Origin</dt><dd>One family farm, Alentejo</dd></div>
+            <div><dt>Bottle</dt><dd>500 ml, dark glass</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Farm -->
+  <section id="farm" class="farm" aria-labelledby="h-farm">
+    <div class="wrap">
+      <div class="two flip">
+        <div>
+          <p class="sec-label"><b>02</b> The farm</p>
+          <h2 id="h-farm">Grown on one family farm in Alentejo.</h2>
+          <p class="prose">Every olive in the bottle comes from the same farm. The olives are harvested in October and the oil is bottled in November, so the season is short and the bottle says which one it is: 2026.</p>
+          <div class="timeline" aria-label="Season: harvest in October, bottling in November">
+            <div class="tl">
+              <div><b>October</b><span>Harvest</span></div>
+              <div><b>November</b><span>Bottling</span></div>
+            </div>
+          </div>
+        </div>
+        <figure>
+          <!-- ART BRIEF slot 2: the grove, 5:4, 1600x1280 at 2x.
+               Subject: Arbequina olive trees on the family farm in Alentejo, harvest light. No people required.
+               Light: low, warm side light. Palette: the page olive and cream. Calm area: sky, top third.
+               Style: editorial landscape photo. Exclude: text, drone-grid patterns, stock-farm clichés.
+               Alt: "Arbequina olive trees on the family farm in Alentejo". File: verde-farm.avif -->
+          <div class="slot r54" role="img" aria-label="Photograph to come: Arbequina olive trees on the family farm in Alentejo"></div>
+          <figcaption class="caption"><b>Fig. 2</b>The olive trees on the family farm, Alentejo.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Use -->
+  <section id="use" aria-labelledby="h-use">
+    <div class="wrap">
+      <p class="sec-label"><b>03</b> How to use it</p>
+      <h2 id="h-use">Use it where you can taste it.</h2>
+      <div class="uses">
+        <div class="use"><h3>Finish</h3><p>Pour it over a finished dish, at the table, so the oil is the last thing you smell.</p></div>
+        <div class="use"><h3>Dress</h3><p>Whisk it into a dressing or drizzle it over bread. Few ingredients let it speak.</p></div>
+        <div class="use"><h3>Keep</h3><p>The bottle is dark glass for a reason. Store it away from light and from the heat of the stove.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Shipping -->
+  <section id="shipping" class="ship on-olive" aria-labelledby="h-ship">
+    <div class="wrap">
+      <p class="sec-label"><b>04</b> Shipping</p>
+      <h2 id="h-ship">Delivered in Portugal in 2 to 4 business days.</h2>
+      <div class="ship-grid">
+        <div><div class="n tnum">&euro;4.90</div><p class="l">Shipping in Portugal</p></div>
+        <div><div class="n tnum">&euro;0</div><p class="l">Shipping on orders above &euro;45</p></div>
+        <div><div class="n tnum">14 days</div><p class="l">To return a bottle, if it is unopened</p></div>
+      </div>
+      <p class="note">Three bottles come to &euro;54, so they ship free. Delivery and prices on this page are for Portugal.</p>
+    </div>
+  </section>
+
+  <!-- 05 FAQ -->
+  <section id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <p class="sec-label"><b>05</b> FAQ</p>
+      <h2 id="h-faq">Questions, answered plainly.</h2>
+      <div class="faq">
+        <details><summary>Where do the olives grow?</summary><p>On one family farm in Alentejo, Portugal. The variety is Arbequina.</p></details>
+        <details><summary>When is it harvested and bottled?</summary><p>The olives are harvested in October and the oil is bottled in November. This is the 2026 harvest.</p></details>
+        <details><summary>How much was made?</summary><p>2,400 bottles of 500 ml from the 2026 harvest.</p></details>
+        <details><summary>What is the acidity?</summary><p>Below 0.3 percent.</p></details>
+        <details><summary>How much is shipping, and how long does it take?</summary><p>Shipping in Portugal is &euro;4.90 and free above &euro;45. Delivery takes 2 to 4 business days.</p></details>
+        <details><summary>Can I return it?</summary><p>Yes, within 14 days, if the bottle is unopened.</p></details>
+        <details><summary>Do you ship outside Portugal?</summary><p>This page covers delivery in Portugal only.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Verde, back to top">Verde</a>
+    <p>Cold-pressed Arbequina olive oil. Alentejo, Portugal.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <div><span class="tnum" id="stickyprice">&euro;18</span><small>500 ml &middot; Verde</small></div>
+  <button class="btn" type="button" id="stickyadd" tabindex="-1">Add to basket</button>
+</div>
+
+<script>
+(function () {
+  var PRICE = 18, SHIP = 4.9, FREE_ABOVE = 45, MAX = 12;
+  var qty = 1, inBasket = 0;
+  var q = document.getElementById('qty'), minus = document.getElementById('minus'), plus = document.getElementById('plus');
+  var msg = document.getElementById('shipmsg'), total = document.getElementById('total'), add = document.getElementById('add');
+  var count = document.getElementById('count'), basket = document.querySelector('.basket');
+  var bars = document.querySelectorAll('.meter i'), sticky = document.getElementById('sticky'), stickyAdd = document.getElementById('stickyadd');
+  var fmt = function (n) { return '€' + n.toFixed(2).replace('.00', ''); };
+  var fmt2 = function (n) { return '€' + n.toFixed(2); };
+
+  function render() {
+    var sub = qty * PRICE, free = sub > FREE_ABOVE, ship = free ? 0 : SHIP;
+    q.textContent = qty;
+    minus.disabled = qty <= 1; plus.disabled = qty >= MAX;
+    total.textContent = fmt2(sub + ship);
+    if (free) msg.textContent = 'Shipping is free on this order.';
+    else {
+      var need = Math.ceil((FREE_ABOVE + 0.01 - sub) / PRICE);
+      msg.textContent = 'Shipping in Portugal is €4.90. Add ' + need + (need === 1 ? ' bottle' : ' bottles') + ' and it is free.';
+    }
+    bars.forEach(function (b, i) { b.classList.toggle('on', i < Math.min(qty, 3)); });
+  }
+  minus.addEventListener('click', function () { if (qty > 1) { qty--; render(); } });
+  plus.addEventListener('click', function () { if (qty < MAX) { qty++; render(); } });
+
+  var timer;
+  function addToBasket() {
+    inBasket += qty;
+    count.textContent = inBasket;
+    basket.setAttribute('aria-label', 'Basket, ' + inBasket + (inBasket === 1 ? ' bottle' : ' bottles'));
+    [add, stickyAdd].forEach(function (b) { b.classList.add('is-done'); b.textContent = 'Added to basket'; });
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      [add, stickyAdd].forEach(function (b) { b.classList.remove('is-done'); b.textContent = 'Add to basket'; });
+    }, 2200);
+  }
+  document.getElementById('buy').addEventListener('submit', function (e) { e.preventDefault(); addToBasket(); });
+  stickyAdd.addEventListener('click', addToBasket);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      var out = !en[0].isIntersecting && en[0].boundingClientRect.top < 0;
+      sticky.classList.toggle('show', out);
+      sticky.setAttribute('aria-hidden', out ? 'false' : 'true');
+      stickyAdd.tabIndex = out ? 0 : -1;
+    }).observe(document.getElementById('buy'));
+  }
+  render();
+})();
+</script>
+</body>
+</html>
