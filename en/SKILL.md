@@ -1,0 +1,71 @@
+---
+name: atelier
+description: Designs and builds professional-grade front-ends. Use it to create a UI from scratch with a real design system, to redesign an existing screen, or to repair vibecoded UI (default gradients, emoji icons, uneven spacing, template copy, missing states). Works with plain HTML and CSS and with any component framework.
+---
+
+# Atelier
+
+Atelier makes an AI build front-ends the way a design studio does: it decides the design first, writes the decision down as tokens, builds only from those tokens, and proves the result with a check instead of a feeling. The goal is a screen that looks designed for one product and has none of the usual signs of generated UI.
+
+## Pick the mode
+
+| Mode | When | Result |
+| --- | --- | --- |
+| **Create** | There is no UI yet | A new design system and the screens built on it |
+| **Redesign** | A UI exists and the user wants a new look | Same content and flow, new visual system |
+| **Repair** | A UI exists and mostly works, but looks generated | Only the defects found in the audit are fixed |
+
+If the mode is unclear, ask one question. If an existing UI is already good, say so and stop. Changing a good screen is a defect.
+
+## Workflow
+
+1. **Understand.** Say in one sentence what the user wants. Look at the screen or the code before judging it. Render it if you can.
+2. **Audit** (Redesign and Repair). List every defect with its location, using `references/audit.md`. Mark each P0, P1 or P2.
+3. **Direction** (all modes). Fill the direction card from `references/direction.md`: product, audience, three concrete adjectives, four dials, palette, type, one signature detail. Show it to the user and wait for approval. Skip the wait only if the user said to just go ahead.
+4. **System.** Write the tokens as one file of CSS custom properties (or the project's own token format). Values come from `references/foundations.md`, moved by the dials. No value used in the build may live outside this file.
+5. **Build.** Work in this order and finish each layer across the whole screen before the next: structure and spacing, color, type, components, states, copy, visuals, motion. Use `references/components.md` and `references/layouts.md`.
+6. **Verify.** Run `node scripts/verify.mjs <path>` and fix everything it reports. Then render at 1440, 768 and 390 pixels wide and look at each. Use `references/accessibility.md` as the last gate.
+7. **Report.** Give the direction card, what changed per layer, the verify result, and what you could not check.
+
+Ask the user a question only when the answer changes the design. Group the questions in one message and offer a suggested answer for each.
+
+## Which references to read
+
+Read a file once, when its step starts. Do not read all of them up front.
+
+| Step | File |
+| --- | --- |
+| Audit | `references/audit.md` |
+| Direction | `references/direction.md` |
+| System and build | `references/foundations.md` |
+| Components and states | `references/components.md` |
+| Page composition | `references/layouts.md` |
+| Text | `references/copy.md` |
+| Images and icons | `references/visuals.md` |
+| Final gate | `references/accessibility.md` |
+
+## Hard rules
+
+- Decide before you draw. No code is written before the direction card is approved, unless the user waived it.
+- Tokens only. Every color, size, space, radius, shadow and duration comes from the token file.
+- Keep what is real. Existing brand colors, logos, content, features and section order stay unless the user asks otherwise. A brand color is an anchor, not a suggestion.
+- One accent, used with intent. Richness goes into one or two moments that matter, never into the chrome.
+- Every interactive element has all of its states: default, hover, focus-visible, active, disabled. Every data view has empty, loading and error states.
+- Real content. No lorem ipsum, no `[X]`, no `123,456`. If the data is invented, make it plausible and say so in the report.
+- Do not replace one trend with another. Removing purple gradients and adding glass or neon is the same defect.
+- Do not invent features, claims or testimonials.
+- Say what you did not verify. Never report a check you did not run.
+
+## Report format
+
+```
+Mode: Create | Redesign | Repair
+Direction: <the card, five lines>
+Changed: <one line per layer>
+Verify: <result of verify.mjs, viewport checks>
+Not checked: <honest list>
+```
+
+## With RoundTable
+
+If the project uses RoundTable, the project's design anchor wins over any choice in this skill. Follow its question, plan, one-step, balance flow, and offer to record the approved tokens in memory only after the user agrees.

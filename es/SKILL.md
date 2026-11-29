@@ -1,0 +1,71 @@
+---
+name: atelier
+description: Diseña y construye front-ends de nivel profesional. Úsalo para crear una interfaz desde cero con un sistema de diseño real, para rediseñar una pantalla existente o para reparar una interfaz generada sin criterio (degradados por defecto, emojis como íconos, espaciado irregular, textos de plantilla, estados faltantes). Funciona con HTML y CSS puros y con cualquier framework de componentes.
+---
+
+# Atelier
+
+Atelier hace que una IA construya front-ends como lo hace un estudio de diseño: primero decide el diseño, escribe esa decisión como tokens, construye únicamente a partir de esos tokens y comprueba el resultado con una verificación en lugar de una impresión. El objetivo es una pantalla que se vea diseñada para un solo producto y que no tenga ninguna de las señales habituales de una interfaz generada.
+
+## Elige el modo
+
+| Modo | Cuándo | Resultado |
+| --- | --- | --- |
+| **Crear** (Create) | Todavía no hay interfaz | Un nuevo sistema de diseño y las pantallas construidas sobre él |
+| **Rediseñar** (Redesign) | Existe una interfaz y el usuario quiere un nuevo aspecto | El mismo contenido y flujo, con un nuevo sistema visual |
+| **Reparar** (Repair) | Existe una interfaz que en general funciona, pero parece generada | Solo se corrigen los defectos encontrados en la auditoría |
+
+Si el modo no está claro, haz una sola pregunta. Si una interfaz existente ya es buena, dilo y detente. Cambiar una pantalla buena es un defecto.
+
+## Flujo de trabajo
+
+1. **Entender.** Di en una frase qué quiere el usuario. Mira la pantalla o el código antes de juzgarlos. Renderízala si puedes.
+2. **Auditar** (Rediseñar y Reparar). Enumera cada defecto con su ubicación, usando `references/audit.md`. Marca cada uno como P0, P1 o P2.
+3. **Dirección** (todos los modos). Completa la ficha de dirección de `references/direction.md`: producto, audiencia, tres adjetivos concretos, cuatro diales, paleta, tipografía, un detalle distintivo. Muéstrasela al usuario y espera su aprobación. Omite la espera solo si el usuario dijo que se siguiera adelante sin consultar.
+4. **Sistema.** Escribe los tokens en un único archivo de propiedades personalizadas de CSS (o en el formato de tokens del propio proyecto). Los valores salen de `references/foundations.md`, ajustados por los diales. Ningún valor usado en la construcción puede vivir fuera de este archivo.
+5. **Construir.** Trabaja en este orden y termina cada capa en toda la pantalla antes de pasar a la siguiente: estructura y espaciado, color, tipografía, componentes, estados, textos, recursos visuales, movimiento. Usa `references/components.md` y `references/layouts.md`.
+6. **Verificar.** Ejecuta `node scripts/verify.mjs <ruta>` y corrige todo lo que reporte. Luego renderiza con 1440, 768 y 390 píxeles de ancho y revisa cada resultado. Usa `references/accessibility.md` como última barrera.
+7. **Informar.** Entrega la ficha de dirección, lo que cambió en cada capa, el resultado de la verificación y lo que no pudiste comprobar.
+
+Hazle una pregunta al usuario solo cuando la respuesta cambie el diseño. Agrupa las preguntas en un solo mensaje y ofrece una respuesta sugerida para cada una.
+
+## Qué referencias leer
+
+Lee cada archivo una sola vez, cuando comience su paso. No los leas todos por adelantado.
+
+| Paso | Archivo |
+| --- | --- |
+| Auditoría | `references/audit.md` |
+| Dirección | `references/direction.md` |
+| Sistema y construcción | `references/foundations.md` |
+| Componentes y estados | `references/components.md` |
+| Composición de páginas | `references/layouts.md` |
+| Texto | `references/copy.md` |
+| Imágenes e íconos | `references/visuals.md` |
+| Barrera final | `references/accessibility.md` |
+
+## Reglas innegociables
+
+- Decide antes de dibujar. No se escribe código antes de que se apruebe la ficha de dirección, salvo que el usuario haya renunciado a ella.
+- Solo tokens. Cada color, tamaño, espacio, radio, sombra y duración sale del archivo de tokens.
+- Conserva lo que es real. Los colores de marca, logotipos, contenidos, funciones y orden de secciones existentes se mantienen salvo que el usuario pida lo contrario. Un color de marca es un ancla, no una sugerencia.
+- Un solo acento, usado con intención. La riqueza visual se concentra en uno o dos momentos que importan, nunca en el marco de la interfaz.
+- Todo elemento interactivo tiene todos sus estados: predeterminado, hover, focus-visible, active y disabled. Toda vista de datos tiene estados vacío, de carga y de error.
+- Contenido real. Nada de lorem ipsum, ni `[X]`, ni `123,456`. Si los datos son inventados, hazlos verosímiles y dilo en el informe.
+- No reemplaces una tendencia por otra. Quitar los degradados morados para agregar vidrio o neón es el mismo defecto.
+- No inventes funciones, afirmaciones ni testimonios.
+- Di lo que no verificaste. Nunca informes una comprobación que no ejecutaste.
+
+## Formato del informe
+
+```
+Modo: Crear | Rediseñar | Reparar
+Dirección: <la ficha, cinco líneas>
+Cambios: <una línea por capa>
+Verificación: <resultado de verify.mjs, revisiones por viewport>
+Sin comprobar: <lista honesta>
+```
+
+## Con RoundTable
+
+Si el proyecto usa RoundTable, el ancla de diseño del proyecto prevalece sobre cualquier decisión de esta skill. Sigue su flujo de pregunta, plan, un paso, balance, y ofrece registrar los tokens aprobados en la memoria solo después de que el usuario esté de acuerdo.
