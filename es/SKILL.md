@@ -13,10 +13,22 @@ Atelier hace que una IA construya front-ends como lo hace un estudio de diseño:
 | Modo | Cuándo | Resultado |
 | --- | --- | --- |
 | **Crear** (Create) | Todavía no hay interfaz | Un nuevo sistema de diseño y las pantallas construidas sobre él |
-| **Rediseñar** (Redesign) | Existe una interfaz y el usuario quiere un nuevo aspecto | El mismo contenido y flujo, con un nuevo sistema visual |
+| **Rediseñar** (Redesign) | Existe una interfaz y el usuario quiere un nuevo aspecto | Un nuevo sistema visual. Hasta dónde llega lo define el nivel de ambición de más abajo |
 | **Reparar** (Repair) | Existe una interfaz que en general funciona, pero parece generada | Solo se corrigen los defectos encontrados en la auditoría |
 
 Si el modo no está claro, haz una sola pregunta. Si una interfaz existente ya es buena, dilo y detente. Cambiar una pantalla buena es un defecto.
+
+## Ambición e intake
+
+Hasta dónde llegar decide el resultado más que cualquier otra cosa. Lee primero `references/intake.md`. Califica el prompt de L0 (vacío) a L3 (rico), hace la pregunta de ambición antes que cualquier otra y termina en un brief que el usuario confirma.
+
+| Ambición | Conserva | Cambia |
+| --- | --- | --- |
+| **1 Pulir** | Estructura, contenido, flujo | Sistema visual, defectos, estados |
+| **2 Retrabajar** | El objetivo, los hechos, las anclas de marca | Composición, jerarquía, redacción, lo que se elimina |
+| **3 Reinventar** | El producto y la función | Todo lo demás |
+
+Nunca des por hecha la ambición 1 cuando el usuario pida algo "profesional", "como esta referencia" o "tan bueno como el después". Pregunta. Si el usuario dice que se siga adelante, usa los valores por defecto del archivo de intake y márcalos como suposiciones. Las referencias que entregue el usuario pasan por `references/references.md`.
 
 ## Dimensiona el trabajo
 
@@ -40,7 +52,7 @@ Mantén la salida ligera: el menor HTML y CSS que sostenga el diseño. Nada de t
 
 ## Flujo de trabajo
 
-1. **Entender.** Di en una frase qué quiere el usuario. Mira la pantalla o el código antes de juzgarlos. Renderízala si puedes. Detecta el stack con `references/stacks/detect.md` y lee solo los archivos de stack que indique.
+1. **Entender y hacer el intake.** Califica el prompt, define la ambición y la profundidad, y escribe el brief (`references/intake.md`). Di en una frase qué quiere el usuario. Mira la pantalla o el código antes de juzgarlos. Renderízala si puedes. Detecta el stack con `references/stacks/detect.md` y lee solo los archivos de stack que indique.
 2. **Auditar** (Rediseñar y Reparar). Enumera cada defecto con su ubicación, usando `references/audit.md`. Marca cada uno como P0, P1 o P2.
 3. **Dirección** (todos los modos). Completa la ficha de dirección de `references/direction.md`: producto, audiencia, tres adjetivos concretos, cuatro diales, paleta, tipografía, un detalle distintivo. Muéstrasela al usuario y espera su aprobación. Omite la espera solo si el usuario dijo que se siguiera adelante sin consultar.
 4. **Sistema.** Escribe los tokens en un único archivo de propiedades personalizadas de CSS (o en el formato de tokens del propio proyecto). Los valores salen de `references/foundations.md`, ajustados por los diales. Ningún valor usado en la construcción puede vivir fuera de este archivo.
@@ -63,6 +75,8 @@ Lee cada archivo una sola vez, cuando comience su paso. No los leas todos por ad
 
 | Paso | Archivo |
 | --- | --- |
+| Intake y brief | `references/intake.md` |
+| Referencias que dio el usuario | `references/references.md` |
 | Auditoría | `references/audit.md` |
 | Dirección | `references/direction.md` |
 | Sistema y construcción | `references/foundations.md` |
@@ -79,7 +93,7 @@ Lee cada archivo una sola vez, cuando comience su paso. No los leas todos por ad
 - Decide antes de dibujar. No se escribe código antes de que se apruebe la ficha de dirección, salvo que el usuario haya renunciado a ella.
 - Solo tokens. Cada color, tamaño, espacio, radio, sombra y duración sale del archivo de tokens.
 - Usa el stack del proyecto. Construye con su framework, su método de estilos y su biblioteca de componentes, aplica un tema a la biblioteca en lugar de sobrescribirla y no agregues ningún framework ni dependencia sin preguntar.
-- Conserva lo que es real. Los colores de marca, logotipos, contenidos, funciones y orden de secciones existentes se mantienen salvo que el usuario pida lo contrario. Un color de marca es un ancla, no una sugerencia.
+- Conserva lo que es real. Los colores de marca, los logotipos, los hechos y la función del producto siempre se conservan, y un color de marca es un ancla, no una sugerencia. El contenido, las funciones, el orden de las secciones y el flujo existentes se conservan en la ambición 1. En la ambición 2 se conservan el objetivo y los hechos. En la ambición 3 solo se conservan el producto y la función.
 - Un solo acento, usado con intención. La riqueza visual se concentra en uno o dos momentos que importan, nunca en el marco de la interfaz.
 - Todo elemento interactivo tiene todos sus estados: predeterminado, hover, focus-visible, active y disabled. Toda vista de datos tiene estados vacío, de carga y de error.
 - Contenido real. Nada de lorem ipsum, ni `[X]`, ni `123,456`. Si los datos son inventados, hazlos verosímiles y dilo en el informe.
@@ -90,7 +104,8 @@ Lee cada archivo una sola vez, cuando comience su paso. No los leas todos por ad
 ## Formato del informe
 
 ```
-Modo: Crear | Rediseñar | Reparar
+Modo: Crear | Rediseñar | Reparar      Nivel: L0 a L3      Ambición: 1 a 3      Profundidad: rápida | estándar | estudio
+Supuesto: <cada suposición hecha sin preguntar>
 Dirección: <la ficha, cinco líneas>
 Cambios: <una línea por capa>
 Verificación: <resultado de verify.mjs, revisiones por viewport>

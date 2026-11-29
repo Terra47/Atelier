@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfare: Create your account</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f4f6; font-family: Inter, Arial, sans-serif; color: #111827; }
+  .screen { max-width: 390px; margin: 0 auto; background: #fff; min-height: 100vh; padding: 16px; }
+  .banner { height: 72px; border-radius: 6px; background: linear-gradient(120deg, #0ea5c6, #0b7285); color: #fff; font-weight: 800; font-size: 18px; display: flex; align-items: center; padding: 0 12px; }
+  h1 { font-size: 15px; margin: 16px 0 2px; }
+  .sub { font-size: 10px; color: #6b7280; margin: 0 0 14px; }
+  label { display: block; font-size: 10px; font-weight: 600; margin: 10px 0 4px; }
+  .field { display: flex; align-items: center; gap: 8px; border: 1px solid #d1d5db; border-radius: 6px; padding: 9px 10px; background: #f9fafb; }
+  .field svg { width: 13px; height: 13px; stroke: #6b7280; fill: none; stroke-width: 1.6; flex: none; }
+  .field input, .field select { border: 0; background: transparent; flex: 1; font-size: 10px; color: #111827; outline: none; }
+  .hint { font-size: 8px; color: #6b7280; margin: 6px 0 10px; line-height: 1.4; }
+  .check { display: flex; gap: 8px; align-items: flex-start; font-size: 9px; margin: 6px 0; }
+  .check input { margin: 0; }
+  .signup { width: 100%; border: 0; border-radius: 4px; background: #0f766e; color: #fff; font-weight: 700; font-size: 11px; letter-spacing: .08em; padding: 12px; margin-top: 12px; }
+  .or { text-align: center; font-size: 8px; color: #6b7280; margin: 12px 0 8px; display: flex; align-items: center; gap: 8px; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: #e5e7eb; }
+  .social { display: flex; gap: 6px; }
+  .social button { flex: 1; border: 0; border-radius: 4px; padding: 10px 0; color: #fff; font-size: 9px; font-weight: 700; }
+  .g { background: #dc4437; } .a { background: #000; } .p { background: #16a34a; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 9px; color: #374151; margin-top: 16px; }
+  .foot a { color: #0f766e; font-weight: 700; text-decoration: none; }
+  .foot select { font-size: 9px; border: 1px solid #d1d5db; border-radius: 4px; padding: 3px 6px; background: #fff; }
+</style>
+</head>
+<body>
+<main class="screen">
+  <div class="banner">Wayfare</div>
+  <h1>Create Your Account</h1>
+  <p class="sub">Please fill in all of the fields below to get started.</p>
+  <form>
+    <label for="name">Full Name *</label>
+    <div class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input id="name" placeholder="Enter your full name as it appears on your passport"></div>
+    <label for="email">Email Address *</label>
+    <div class="field"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="email" type="email" placeholder="example@email.com"></div>
+    <label for="phone">Phone Number *</label>
+    <div class="field"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><input id="phone" type="tel" placeholder="+1 (__) __-___"></div>
+    <label for="pw">Password *</label>
+    <div class="field"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pw" type="password" placeholder="Enter your password"></div>
+    <label for="pw2">Confirm Password *</label>
+    <div class="field"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pw2" type="password" placeholder="Re-enter your password"></div>
+    <label for="country">Country *</label>
+    <div class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="country"><option>Select your country</option><option>Brazil</option><option>Portugal</option><option>United States</option></select></div>
+    <p class="hint">*Password must be 8 to 20 characters with at least one uppercase letter, one lowercase letter, one number and one special character (!@#$%^&amp;*). It cannot contain your name or email address.</p>
+    <div class="check"><input type="checkbox" id="news"><label for="news" style="font-weight:400;margin:0;font-size:9px">Send me the newsletter, travel deals and offers from Wayfare and its partners.</label></div>
+    <div class="check"><input type="checkbox" id="terms"><label for="terms" style="font-weight:400;margin:0;font-size:9px">I have read and agree to the Terms of Service and Privacy Policy. *</label></div>
+    <button class="signup" type="submit">SIGN UP</button>
+  </form>
+  <div class="or">OR</div>
+  <div class="social"><button class="g">Google</button><button class="a">Apple</button><button class="p">Phone</button></div>
+  <div class="foot"><a href="#">Skip</a><span>Already have an account? <a href="#">Login</a></span><select aria-label="Language"><option>English</option><option>Português</option></select></div>
+</main>
+</body>
+</html>

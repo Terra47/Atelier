@@ -4,7 +4,7 @@ Decide the design in words before drawing anything. A direction is short, specif
 
 ## 1. Brief
 
-Answer these from the request, the code and the content on the page. Ask the user only about what you cannot infer, and state each assumption in one line.
+Start from the brief written in intake (`intake.md`) and from the reference sheet if there is one (`references.md`). Answer these from the request, the code and the content on the page. Ask the user only about what you cannot infer, and state each assumption in one line.
 
 - **Product.** What it does, in one plain sentence.
 - **Audience and moment.** Who uses it, where, doing what, how often.
@@ -51,6 +51,7 @@ Choose one or two places where the screen gets rich: a real chart, a well made p
 Show this to the user and wait for approval.
 
 ```
+Ambition:   <1 polish | 2 rework | 3 reinvent>   References: <what each gave, or none>
 Product:    <one sentence>
 Character:  <three adjectives>   Dials: density N, shape N, contrast N, tone N
 World:      <place or material>

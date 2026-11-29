@@ -4,7 +4,7 @@ Decida o design em palavras antes de desenhar qualquer coisa. Uma direção é c
 
 ## 1. Briefing
 
-Responda a partir do pedido, do código e do conteúdo da página. Pergunte ao usuário apenas o que você não consegue inferir e registre cada suposição em uma linha.
+Parta do briefing escrito no intake (`intake.md`) e da folha de referências, se houver (`references.md`). Responda a partir do pedido, do código e do conteúdo da página. Pergunte ao usuário apenas o que você não consegue inferir e registre cada suposição em uma linha.
 
 - **Produto.** O que ele faz, em uma frase simples.
 - **Público e momento.** Quem usa, onde, fazendo o quê, com que frequência.
@@ -51,6 +51,7 @@ Escolha um ou dois lugares onde a tela fica rica: um gráfico real, uma prévia 
 Mostre isto ao usuário e espere a aprovação.
 
 ```
+Ambição:    <1 polir | 2 retrabalhar | 3 reinventar>   Referências: <o que cada uma forneceu, ou nenhuma>
 Produto:    <uma frase>
 Caráter:    <três adjetivos>   Dials: densidade N, forma N, contraste N, tom N
 Mundo:      <lugar ou material>

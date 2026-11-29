@@ -13,10 +13,22 @@ Atelier makes an AI build front-ends the way a design studio does: it decides th
 | Mode | When | Result |
 | --- | --- | --- |
 | **Create** | There is no UI yet | A new design system and the screens built on it |
-| **Redesign** | A UI exists and the user wants a new look | Same content and flow, new visual system |
+| **Redesign** | A UI exists and the user wants a new look | A new visual system. How far it goes is the ambition level below |
 | **Repair** | A UI exists and mostly works, but looks generated | Only the defects found in the audit are fixed |
 
 If the mode is unclear, ask one question. If an existing UI is already good, say so and stop. Changing a good screen is a defect.
+
+## Ambition and intake
+
+How far to go decides the result more than anything else. Read `references/intake.md` first. It rates the prompt from L0 (bare) to L3 (rich), asks the ambition question before any other, and ends in a brief the user confirms.
+
+| Ambition | Keeps | Changes |
+| --- | --- | --- |
+| **1 Polish** | Structure, content, flow | Visual system, defects, states |
+| **2 Rework** | The goal, the facts, brand anchors | Composition, hierarchy, wording, what is removed |
+| **3 Reinvent** | The product and the job | Everything else |
+
+Never assume ambition 1 when the user asks for "professional", "like this reference" or "as good as the after". Ask. If the user says to go ahead, use the defaults in the intake file and mark them as assumptions. References the user gives go through `references/references.md`.
 
 ## Size the work
 
@@ -40,7 +52,7 @@ Keep the output lean: the smallest markup and CSS that carry the design. No unus
 
 ## Workflow
 
-1. **Understand.** Say in one sentence what the user wants. Look at the screen or the code before judging it. Render it if you can. Detect the stack with `references/stacks/detect.md` and read only the stack files it points to.
+1. **Understand and intake.** Rate the prompt, settle the ambition and depth, and write the brief (`references/intake.md`). Say in one sentence what the user wants. Look at the screen or the code before judging it. Render it if you can. Detect the stack with `references/stacks/detect.md` and read only the stack files it points to.
 2. **Audit** (Redesign and Repair). List every defect with its location, using `references/audit.md`. Mark each P0, P1 or P2.
 3. **Direction** (all modes). Fill the direction card from `references/direction.md`: product, audience, three concrete adjectives, four dials, palette, type, one signature detail. Show it to the user and wait for approval. Skip the wait only if the user said to just go ahead.
 4. **System.** Write the tokens as one file of CSS custom properties (or the project's own token format). Values come from `references/foundations.md`, moved by the dials. No value used in the build may live outside this file.
@@ -63,6 +75,8 @@ Read a file once, when its step starts. Do not read all of them up front.
 
 | Step | File |
 | --- | --- |
+| Intake and brief | `references/intake.md` |
+| References the user gave | `references/references.md` |
 | Audit | `references/audit.md` |
 | Direction | `references/direction.md` |
 | System and build | `references/foundations.md` |
@@ -79,7 +93,7 @@ Read a file once, when its step starts. Do not read all of them up front.
 - Decide before you draw. No code is written before the direction card is approved, unless the user waived it.
 - Tokens only. Every color, size, space, radius, shadow and duration comes from the token file.
 - Use the project's stack. Build in its framework, styling method and component library, theme the library instead of overriding it, and add no framework or dependency without asking.
-- Keep what is real. Existing brand colors, logos, content, features and section order stay unless the user asks otherwise. A brand color is an anchor, not a suggestion.
+- Keep what is real. Brand colors, logos, facts and the product's job always stay, and a brand color is an anchor, not a suggestion. Existing content, features, section order and flow stay at ambition 1. At ambition 2 the goal and the facts stay. At ambition 3 only the product and the job stay.
 - One accent, used with intent. Richness goes into one or two moments that matter, never into the chrome.
 - Every interactive element has all of its states: default, hover, focus-visible, active, disabled. Every data view has empty, loading and error states.
 - Real content. No lorem ipsum, no `[X]`, no `123,456`. If the data is invented, make it plausible and say so in the report.
@@ -90,7 +104,8 @@ Read a file once, when its step starts. Do not read all of them up front.
 ## Report format
 
 ```
-Mode: Create | Redesign | Repair
+Mode: Create | Redesign | Repair      Level: L0 to L3      Ambition: 1 to 3      Depth: quick | standard | studio
+Assumed: <every guess made without asking>
 Direction: <the card, five lines>
 Changed: <one line per layer>
 Verify: <result of verify.mjs, viewport checks>
