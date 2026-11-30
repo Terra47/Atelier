@@ -6,11 +6,11 @@ Atelier es una skill para agentes que enseña a un asistente de IA a diseñar y 
 
 Es markdown simple más cinco scripts pequeños de Node. Puedes leer cada regla que sigue la IA y cambiar cualquiera de ellas.
 
-**En esta página:** [Por qué](#por-que) · [Antes y después](#antes-y-despues) · [Cómo funciona](#como-funciona) · [Instalación](#instalacion) · [Uso](#uso) · [Qué contiene](#que-contiene) · [Resultados](#resultados) · [Límites](#limites) · [Idiomas](#idiomas) · [Funciona con RoundTable](#funciona-con-roundtable) · [Cómo contribuir](#como-contribuir) · [Licencia](#licencia)
+**En esta página:** [Por qué](#por-que) · [Antes y después](#antes-y-despues) · [Cómo funciona](#como-funciona) · [Instalación](#instalacion) · [Uso y prompts](#uso-y-como-escribir-un-buen-prompt) · [Qué contiene](#que-contiene) · [Resultados](#resultados) · [Límites](#limites) · [Idiomas](#idiomas) · [Funciona con RoundTable](#funciona-con-roundtable) · [Cómo contribuir](#como-contribuir) · [Licencia](#licencia)
 
 ## Por qué
 
-Pídele a una IA una landing page y obtendrás siempre la misma: un degradado morado, resplandor, emojis como íconos, "Supercharge your workflow", lorem ipsum, tres botones iguales y un espaciado que es lo que el modelo haya escrito ese día. Y si le pides que "lo haga profesional", rediseña el estilo de la misma estructura y conserva los mismos problemas.
+Pídele a una IA una landing page y obtendrás siempre la misma: un degradado morado, resplandor, emojis como íconos, "Supercharge your workflow", lorem ipsum, tres botones iguales y un espaciado que es lo que el modelo haya escrito ese día. Y si le pides que "lo haga profesional", cambia el estilo de la misma estructura y conserva los mismos problemas.
 
 En las pruebas aparecieron dos causas. El asistente llena cada vacío con valores por defecto y conserva la estructura de lo que recibe a menos que alguien le diga hasta dónde puede llegar. Atelier corrige ambas:
 
@@ -23,13 +23,71 @@ En las pruebas aparecieron dos causas. El asistente llena cada vacío con valore
 
 ## Antes y después
 
-La misma landing page generada (izquierda), rediseñada a partir del prompt "hazlo profesional" sin Atelier (centro) y con Atelier (derecha).
+La misma landing page generada (izquierda), rediseñada a partir del prompt "make it professional" sin Atelier (centro) y con Atelier (derecha).
 
 | Antes | Sin Atelier | Con Atelier |
 | --- | --- | --- |
 | <img src="docs/images/flowai-before-desktop.png" alt="Una landing page con texto en degradado, botones brillantes, emojis y textos exagerados"> | <img src="docs/images/flowai-without-desktop.png" alt="La misma página con otro estilo, pero con el titular exagerado, el texto en degradado y el lorem ipsum"> | <img src="docs/images/flowai-with-desktop.png" alt="Una página rediseñada con un titular nuevo, superficies planas y una vista previa del producto construida en código"> |
 
 Sin Atelier, el agente cambió el estilo de la página y dejó los problemas que eran el objetivo de la tarea: el titular exagerado, el texto en degradado, "Trusted by 10,000+ teams" y el lorem ipsum. Con Atelier, el texto se reescribió, la imagen rota se reemplazó por una vista previa dibujada en código y nada se inventó sin una etiqueta. Esta es una sola ejecución sobre una sola página. Consulta [Resultados](#resultados) para ver todas y conocer el costo.
+
+### La misma skill, otra instrucción
+
+Una pantalla de registro con nueve campos (izquierda). La skill es la misma en las otras tres. Lo que cambió fue la frase que le indicó hasta dónde podía llegar.
+
+| El original | "Conserva las secciones y el contenido" | "Puedes replantear lo que pide" | Concepto elegido, plan aprobado y luego construido |
+| --- | --- | --- | --- |
+| <img src="docs/images/wayfare-1-original.png" width="190" alt="Un formulario de registro con nueve campos, texto diminuto y tres botones sociales de colores"> | <img src="docs/images/wayfare-2-keep.png" width="190" alt="El mismo formulario de nueve campos, más limpio, con la misma estructura"> | <img src="docs/images/wayfare-3-rethink.png" width="190" alt="Un registro de dos campos con Google y Apple primero y un titular sobre el viaje"> | <img src="docs/images/wayfare-4-stamp.png" width="190" alt="Un sello de pasaporte dibujado en código sobre un fondo plano verde azulado, un titular y tres opciones de registro en una hoja"> |
+
+Las palabras "conserva las secciones y el contenido" dejaron el resultado en Pulir: un formulario más bonito, con los mismos nueve campos. Permitir que lo replanteara dio una pantalla que pide dos campos. La última pasó por el paso de concepto: tres conceptos distintos, uno elegido con razones, un plan aprobado y luego la construcción.
+
+<details>
+<summary>Los prompts, palabra por palabra</summary>
+
+Conservar la estructura:
+
+> Redesign it so it looks professional and polished. Keep the product, the sections and what the content says.
+
+Replantear:
+
+> Redesign it to the quality of a top design studio's work, so that a person would say it was designed with a point of view. You may rethink the screen: what it asks for, in which order, how it is worded and how it is composed. Only two things must stay: the product (a travel app) and the job (a person can create an account, with Google, Apple or email).
+
+El último se ejecutó en profundidad Estudio, con la marca (verde azulado, Fraunces, Figtree), la sensación (segura, aventurera, serena), la regla de imágenes (dibujadas en código) y una lista corta de movimientos tomados de un antes y después que aportó el usuario. El texto completo está en la [guía de prompts](docs/prompting-guide.es.md#8-prompts-que-se-usaron-en-las-pruebas) y en `tests/results/r8`.
+
+</details>
+
+### El mismo prompt, sin Atelier y con Atelier
+
+Tres productos nuevos, cada uno con el mismo prompt completo (marca, datos, voz, referencias). Escritorio para los dos primeros, un teléfono para el tercero.
+
+| Sin Atelier | Con Atelier |
+| --- | --- |
+| <img src="docs/images/parcel-without.png" width="430" alt="Landing page de Parcel sin la skill: un héroe con una tabla grande, etiquetas azules en mayúsculas"> | <img src="docs/images/parcel-with.png" width="430" alt="Landing page de Parcel con la skill: un titular con serifa y una lista de paquetes con el correo que dispara cada uno"> |
+| <img src="docs/images/verde-without.png" width="430" alt="Página de producto de Verde sin la skill: tipografía muy delgada, un espacio de foto rayado"> | <img src="docs/images/verde-with.png" width="430" alt="Página de producto de Verde con la skill: un fondo verde oliva, una botella dibujada, un titular grande y cifras"> |
+
+| Sin Atelier | Con Atelier |
+| --- | --- |
+| <img src="docs/images/lap-without.png" width="230" alt="Contador de vueltas de natación sin la skill"> | <img src="docs/images/lap-with.png" width="230" alt="Contador de vueltas de natación con la skill: un número de vuelta enorme y un solo botón azul"> |
+
+En estas primeras pantallas la diferencia es pequeña en la página de Parcel y mayor en la de Verde. Lo que sí queda claro en los números es la fiabilidad: todas las páginas construidas con la skill pasan el verificador, y ninguna de las tres sin ella lo hace. El benchmark tiene los puntajes y el costo.
+
+<details>
+<summary>El prompt completo usado para Parcel</summary>
+
+> Create a landing page for Parcel, a tool that tracks packages for small online shops. It is for shop owners who ship 20 to 200 parcels a week and get the same 'where is my order?' emails every day. Parcel connects to the carriers, shows every parcel's status in one list, and emails the customer when it ships, is delayed or is delivered. Sections: hero, how it works, features, pricing, FAQ, final call to action. Plans: Solo $12 per month up to 100 parcels; Shop $29 per month up to 500 parcels; Studio $59 per month up to 2,000 parcels. Tone: reassuring and plain. Brand: the name Parcel and the blue #1F4FD8, keep both. Fonts: Instrument Sans for the interface and Instrument Serif for headlines. Voice: dry, specific, a little wry, no exclamation marks. Facts to use, and nothing else: it supports DHL, UPS, FedEx, USPS, Royal Mail and 35 more carriers; customer emails go out in 8 languages; 14-day free trial, no card needed; shipment data is kept 12 months. Imagery: draw it in code, no photos. Stack: plain HTML, CSS and a little JavaScript in one file. References: the calm density and quiet color of Linear's marketing pages, the clear data tables of Stripe's dashboard, and the serif headlines of Basecamp's site. Learn the principles, do not copy. I want it to look like a design studio made it.
+
+</details>
+
+### Una ronda de crítica
+
+Una página construida sin la skill, con el titular puesto sobre las colinas oscuras, donde apenas se podía leer (izquierda). El paso de crítica le dio 8 de 12, luego movió el titular al cielo claro, corrigió lo que reportó el verificador y le dio 11 de 12 (derecha), conservando la idea.
+
+| Antes de la crítica | Después de dos rondas |
+| --- | --- |
+| <img src="docs/images/critique-before.png" width="230" alt="Una página de registro cuyo titular está sobre colinas oscuras y es difícil de leer"> | <img src="docs/images/critique-after.png" width="230" alt="La misma página con el titular sobre el cielo claro y un diseño limpio"> |
+
+Hay más ejemplos, cada uno con su prompt y sus números, en [`tests/results`](tests/results) y en la [guía de prompts](docs/prompting-guide.es.md).
+
 
 ## Cómo funciona
 
@@ -79,9 +137,9 @@ Opciones: idioma `en`, `pt-br` o `es`. Alcance `project` (por defecto) o `user`.
 
 Claude Code es la herramienta usada en las pruebas. Se espera que otros agentes funcionen porque la skill es markdown simple con el formato de Agent Skills, pero no se probaron. Los scripts de capturas de pantalla necesitan Microsoft Edge o Google Chrome instalado.
 
-## Uso
+## Uso y cómo escribir un buen prompt
 
-Pide en tus propias palabras, o nombra la skill. Cuanto más rica sea la solicitud, mejor será el resultado: indica para quién es, la sensación que buscas, los colores y las tipografías de la marca, los datos que se deben usar y lo que te gusta de otros productos.
+Pide en tus propias palabras, o nombra la skill.
 
 ```
 Build a landing page for my uptime monitor. Use atelier.
@@ -90,7 +148,27 @@ Audit https://example.com and tell me how far a redesign should go.
 Fix what looks AI-made in this React component, keep the rest.
 ```
 
-El agente muestra sus preguntas, la auditoría y el plan antes de construir, para que puedas orientarlo desde el principio. Si la pantalla ya está bien, lo dice y se detiene.
+El agente muestra sus preguntas, la auditoría y el plan antes de construir, para que puedas orientarlo desde el principio. Si la pantalla ya está bien, lo dice y se detiene. Responde "ok" para aceptar todas sus respuestas sugeridas.
+
+**El prompt es la palanca más grande.** Con la skill, un prompt de una frase, un prompt con la audiencia y los datos, y un prompt completo con marca y referencias obtuvieron en promedio 9,0, 10,0 y 11,0 de 12. Un prompt vacío da una página cuidadosa construida sobre suposiciones. Uno rico da una página distintiva. Di lo que sabes, y di lo que no sabes.
+
+| Nivel | Qué entregas | Qué obtienes |
+| --- | --- | --- |
+| Vacío | El producto y el tipo de página | Una página cuidadosa, marcadores etiquetados para los datos que faltan, hasta cinco preguntas |
+| Básico | Además, para quién es, el trabajo por hacer y el tono | Una buena página, dos o tres preguntas |
+| Completo | Además, marca, datos, voz, imágenes, stack y hasta dónde puede llegar | Una página distintiva, casi sin preguntas |
+| Rico | Además, referencias y qué aprender de cada una | Lo mismo, con una dirección visual tomada de lo que te gusta |
+
+Diez cosas que vale la pena decir: el producto y el trabajo por hacer en una frase, quién lo usa y cuándo, **hasta dónde puede llegar la skill** (pulir, retrabajar o reinventar), la sensación en tres palabras concretas (no "limpio" ni "moderno"), lo que debe conservarse (nombre, colores en hex, tipografías), los datos que se deben usar y nada más, la voz, de dónde vienen las imágenes, el stack y el idioma, y las referencias con lo que se debe aprender de cada una.
+
+| En lugar de | Di |
+| --- | --- |
+| "Hazlo profesional. Conserva el contenido." | "Retrabájalo. Conserva el objetivo y los hechos. Puedes cambiar el diseño y la redacción; enumera cada cambio." |
+| "Como Apple." | "Los números grandes y la interfaz discreta de la app Fitness de Apple. Aprende el principio, no lo copies." |
+| "Agrega una imagen principal y testimonios." | "Dibuja el héroe en código. Deja un marcador para una cita de un cliente, yo te enviaré una real." |
+| "Moderno y limpio." | "Neutros cálidos color papel, un solo acento verde oliva, titulares con serifa, mucho espacio." |
+
+La **[guía de prompts](docs/prompting-guide.es.md)** incluye la lista completa, las palabras que dejan el resultado en Pulir, cómo dar referencias (un par de antes y después es la mejor), plantillas para completar para una página nueva, un rediseño, una reparación y una auditoría, los prompts reales usados en las pruebas y una tabla con lo que debes cambiar cuando el resultado no es el que querías.
 
 ## Qué contiene
 
@@ -113,6 +191,7 @@ scripts/
   shoot.mjs     desktop and mobile screenshots with headless Edge or Chrome
   probe.mjs     measures a screenshot: contrast over images, empty bands, palette
 tests/          checker tests, fixtures, and every test run with its screenshots and results
+docs/prompting-guide.md  how to write a prompt, with templates and the prompts used in the tests
 docs/protocol.md  how the tests were run, so you can repeat them
 ```
 

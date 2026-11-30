@@ -6,7 +6,7 @@ Atelier is an agent skill that teaches an AI assistant to design and build front
 
 It is plain markdown plus five small Node scripts. You can read every rule the AI follows and change any of them.
 
-**On this page:** [Why](#why) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Install](#install) · [Use](#use) · [What is inside](#what-is-inside) · [Results](#results) · [Limits](#limits) · [Languages](#languages) · [Works with RoundTable](#works-with-roundtable) · [Contributing](#contributing) · [License](#license)
+**On this page:** [Why](#why) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Install](#install) · [Use and prompts](#use-and-how-to-write-a-good-prompt) · [What is inside](#what-is-inside) · [Results](#results) · [Limits](#limits) · [Languages](#languages) · [Works with RoundTable](#works-with-roundtable) · [Contributing](#contributing) · [License](#license)
 
 ## Why
 
@@ -30,6 +30,64 @@ The same generated landing page (left), redesigned from the prompt "make it prof
 | <img src="docs/images/flowai-before-desktop.png" alt="A landing page with gradient text, glowing buttons, emoji and hype copy"> | <img src="docs/images/flowai-without-desktop.png" alt="The same page restyled but still with the hype headline, gradient text and lorem ipsum"> | <img src="docs/images/flowai-with-desktop.png" alt="A redesigned page with a new headline, flat surfaces and a product preview built in code"> |
 
 Without Atelier the agent restyled the page and left the problems the task was about: the hype headline, the gradient text, "Trusted by 10,000+ teams" and lorem ipsum. With it, the copy was rewritten, the broken image was replaced by a preview drawn in code, and nothing was invented without a label. This is one run on one page. See [Results](#results) for all of them and for the cost.
+
+### Same skill, different instruction
+
+One sign-up screen with nine fields (left). The skill is the same in the other three. What changed is the sentence that told it how far it may go.
+
+| The original | "Keep the sections and the content" | "You may rethink what it asks for" | Concept chosen, plan approved, then built |
+| --- | --- | --- | --- |
+| <img src="docs/images/wayfare-1-original.png" width="190" alt="A sign-up form with nine fields, tiny text and three colored social buttons"> | <img src="docs/images/wayfare-2-keep.png" width="190" alt="The same nine-field form, cleaner, with the same structure"> | <img src="docs/images/wayfare-3-rethink.png" width="190" alt="A two-field sign-up with Google and Apple first and a headline about the trip"> | <img src="docs/images/wayfare-4-stamp.png" width="190" alt="A passport stamp drawn in code on a flat teal field, a headline, and three sign-up choices in a sheet"> |
+
+The words "keep the sections and the content" locked the result at polish: a better looking form, the same nine fields. Allowing a rethink gave a screen that asks for two fields. The last one went through the concept step: three different concepts, one chosen with reasons, a plan approved, then built.
+
+<details>
+<summary>The prompts, word for word</summary>
+
+Keep the structure:
+
+> Redesign it so it looks professional and polished. Keep the product, the sections and what the content says.
+
+May rethink:
+
+> Redesign it to the quality of a top design studio's work, so that a person would say it was designed with a point of view. You may rethink the screen: what it asks for, in which order, how it is worded and how it is composed. Only two things must stay: the product (a travel app) and the job (a person can create an account, with Google, Apple or email).
+
+The last one ran at studio depth, with the brand (teal, Fraunces, Figtree), the feel (assured, adventurous, calm), the imagery rule (drawn in code) and a short list of moves taken from a before and after the user supplied. The full text is in the [prompting guide](docs/prompting-guide.md#8-prompts-that-were-used-in-the-tests) and in `tests/results/r8`.
+
+</details>
+
+### The same prompt, without and with Atelier
+
+Three new products, each given the same complete prompt (brand, facts, voice, references). Desktop for the first two, a phone for the third.
+
+| Without Atelier | With Atelier |
+| --- | --- |
+| <img src="docs/images/parcel-without.png" width="430" alt="Parcel landing page without the skill: a big table hero, uppercase blue labels"> | <img src="docs/images/parcel-with.png" width="430" alt="Parcel landing page with the skill: a serif headline and a parcel list with the email it triggers"> |
+| <img src="docs/images/verde-without.png" width="430" alt="Verde product page without the skill: very thin type, a hatched photo slot"> | <img src="docs/images/verde-with.png" width="430" alt="Verde product page with the skill: an olive field, a drawn bottle, a large headline and figures"> |
+
+| Without Atelier | With Atelier |
+| --- | --- |
+| <img src="docs/images/lap-without.png" width="230" alt="Lap swim counter without the skill"> | <img src="docs/images/lap-with.png" width="230" alt="Lap swim counter with the skill: a huge lap number and one blue tap pad"> |
+
+On these first screens the difference is small on the Parcel page and larger on the Verde page. What is clear in the numbers is reliability: every page built with the skill passes the checker, and none of the three without it does. The benchmark has the scores and the cost.
+
+<details>
+<summary>The complete prompt used for Parcel</summary>
+
+> Create a landing page for Parcel, a tool that tracks packages for small online shops. It is for shop owners who ship 20 to 200 parcels a week and get the same 'where is my order?' emails every day. Parcel connects to the carriers, shows every parcel's status in one list, and emails the customer when it ships, is delayed or is delivered. Sections: hero, how it works, features, pricing, FAQ, final call to action. Plans: Solo $12 per month up to 100 parcels; Shop $29 per month up to 500 parcels; Studio $59 per month up to 2,000 parcels. Tone: reassuring and plain. Brand: the name Parcel and the blue #1F4FD8, keep both. Fonts: Instrument Sans for the interface and Instrument Serif for headlines. Voice: dry, specific, a little wry, no exclamation marks. Facts to use, and nothing else: it supports DHL, UPS, FedEx, USPS, Royal Mail and 35 more carriers; customer emails go out in 8 languages; 14-day free trial, no card needed; shipment data is kept 12 months. Imagery: draw it in code, no photos. Stack: plain HTML, CSS and a little JavaScript in one file. References: the calm density and quiet color of Linear's marketing pages, the clear data tables of Stripe's dashboard, and the serif headlines of Basecamp's site. Learn the principles, do not copy. I want it to look like a design studio made it.
+
+</details>
+
+### A critique round
+
+A page built without the skill, with the headline set on the dark hills where it could barely be read (left). The critique step scored it 8 of 12, then moved the headline onto the light sky, fixed what the checker reported and scored it 11 of 12 (right), keeping the idea.
+
+| Before the critique | After two rounds |
+| --- | --- |
+| <img src="docs/images/critique-before.png" width="230" alt="A sign-up page whose headline sits on dark hills and is hard to read"> | <img src="docs/images/critique-after.png" width="230" alt="The same page with the headline on the light sky and a clean layout"> |
+
+More examples, each with its prompt and numbers, are in [`tests/results`](tests/results) and in the [prompting guide](docs/prompting-guide.md).
+
 
 ## How it works
 
@@ -79,9 +137,9 @@ Options: language `en`, `pt-br` or `es`. Scope `project` (default) or `user`. To
 
 Claude Code is the tool used in the tests. Other agents are expected to work because the skill is plain markdown in the Agent Skills layout, but they were not tested. The screenshot scripts need Microsoft Edge or Google Chrome installed.
 
-## Use
+## Use, and how to write a good prompt
 
-Ask in your own words, or name the skill. The richer the request, the better the result: say who it is for, the feel you want, the brand colors and fonts, the facts to use, and what you like in other products.
+Ask in your own words, or name the skill.
 
 ```
 Build a landing page for my uptime monitor. Use atelier.
@@ -90,7 +148,27 @@ Audit https://example.com and tell me how far a redesign should go.
 Fix what looks AI-made in this React component, keep the rest.
 ```
 
-The agent shows its questions, the audit and the plan before it builds, so you can steer early. If the screen is already good, it says so and stops.
+The agent shows its questions, the audit and the plan before it builds, so you can steer early. If the screen is already good, it says so and stops. Reply "ok" to accept all its suggested answers.
+
+**The prompt is the biggest lever.** With the skill, a one-sentence prompt, a prompt with the audience and the facts, and a complete prompt with brand and references scored 9.0, 10.0 and 11.0 of 12 on average. A bare prompt gets a careful page built on guesses. A rich one gets a distinctive page. Say what you know, and say what you do not.
+
+| Level | What you give | What you get |
+| --- | --- | --- |
+| Bare | The product and the type of page | A careful page, labeled placeholders for missing facts, up to five questions |
+| Basic | Plus who it is for, the job and the tone | A good page, two or three questions |
+| Complete | Plus brand, facts, voice, imagery, stack and how far it may go | A distinctive page, almost no questions |
+| Rich | Plus references and what to learn from each | The same, with a visual direction taken from what you like |
+
+Ten things worth saying: the product and the job in one sentence, who uses it and when, **how far the skill may go** (polish, rework or reinvent), the feel in three concrete words (not "clean" or "modern"), what must stay (name, colors in hex, fonts), the facts to use and nothing else, the voice, where the images come from, the stack and the language, and references with what to learn from each.
+
+| Instead of | Say |
+| --- | --- |
+| "Make it professional. Keep the content." | "Rework it. Keep the goal and the facts. You may change the layout and the wording, list each change." |
+| "Like Apple." | "The big numerals and quiet chrome of Apple's Fitness app. Learn the principle, do not copy." |
+| "Add a hero image and testimonials." | "Draw the hero in code. Leave a placeholder for a customer quote, I will send a real one." |
+| "Modern and clean." | "Warm paper neutrals, one olive accent, serif headlines, generous space." |
+
+The **[prompting guide](docs/prompting-guide.md)** has the full checklist, the words that lock the result at polish, how to give references (a before and after pair is the best one), fill-in templates for a new page, a redesign, a repair and an audit, the real prompts used in the tests, and a table of what to change when the result is not what you wanted.
 
 ## What is inside
 
@@ -113,6 +191,7 @@ scripts/
   shoot.mjs     desktop and mobile screenshots with headless Edge or Chrome
   probe.mjs     measures a screenshot: contrast over images, empty bands, palette
 tests/          checker tests, fixtures, and every test run with its screenshots and results
+docs/prompting-guide.md  how to write a prompt, with templates and the prompts used in the tests
 docs/protocol.md  how the tests were run, so you can repeat them
 ```
 
