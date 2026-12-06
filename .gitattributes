@@ -1,1 +1,8 @@
 * text=auto eol=lf
+
+# Keep the language bar honest: test runs, fixtures, screenshots and docs are not the project's code.
+tests/results/** linguist-vendored
+tests/fixtures/** linguist-vendored
+tests/stack-fixtures/** linguist-vendored
+tests/**/*.html linguist-generated
+docs/** linguist-documentation
